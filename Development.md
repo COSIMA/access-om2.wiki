@@ -42,8 +42,6 @@ esmgrids/test/test_data/output/cice_mask.nc
 
 ### OASIS3-MCT grids
 
-This step should be skipped when coupling high resolution models. See the discussion below on ESMF for the preferred approach.
-
 The standard OASIS3-MCT configuration involves creating grids.nc, masks.nc and areas.nc files. These files contain the specifications for all grids in the OASIS format. OASIS will use these files and its namcouple configuration file to create the remapping weights. For this it uses the [SCRIP](http://oceans11.lanl.gov/trac/SCRIP) library. The remapping weights are automatically created if they don't exist when OASIS starts.
 
 The oasis-grids repository contains a tool ```oasisgrids.py``` that can be used to make the above files using model grid definitions. The easiest way to see how this tool works is to look at the tests. The following test makes the OASIS configs for our 0.1 degree configuration. Tests also exist for a one degree configuration. 
@@ -114,7 +112,7 @@ The OASIS3-MCT/SCRIP error looks high. It might be worth further investigation i
 
 This section introduced new Python tools and packages that can:
  * Create a programmatic representation of Earth System Model grids and translate between grids. We used this to translate a MOM grid to a format understood by the CICE model.
- * Generate the OASIS3-MCT grid specification files grids.nc, masks.nc, areas.nc from the model grids that are to be coupled.
+ * Generate the OASIS3-MCT grid specification files grids.nc, masks.nc, areas.nc from the model grids that are to be coupled. 
  * Generate weight files using the ESMF_RegridWeightGen tool. Using this overcomes performance limitation with OASIS3-MCT/SCRIP and makes it possible to easily build weights files for high resolution grids. 
  * Compare how well ESMF and SCRIP conserve fields passed between atmosphere and ocean grids. This shows that there is no downside to using ESMF over SCRIP.
 
