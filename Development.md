@@ -48,13 +48,13 @@ The standard OASIS3-MCT configuration involves creating grids.nc, masks.nc and a
 
 The oasis-grids repository contains a tool ```oasisgrids.py``` that can be used to make the above files using original model grid definitions. The easiest way to see how this tool works is to look at the tests. The following test makes the OASIS configs for our 0.1 degree configuration. Tests also exist for a one degree configuration. 
 
-```
+```bash
 python -m pytest -m accessom_tenth test/test_grids.py
 ```
 
 The resulting files are at:
 
-```
+```bash
 test/test_data/output/grids.nc
 test/test_data/output/masks.nc
 test/test_data/output/areas.nc
@@ -65,6 +65,25 @@ test/test_data/output/areas.nc
 OASIS3-MCT/SCRIP has limitations when creating remapping weights files. The main limitation is that it is very slow for large grids. It can take hours to make the weights for a 0.25 degree grid, working with a 0.1 degree grid is impractical. 
 
 Fortunately [ESMF](https://www.earthsystemcog.org/projects/regridweightgen/) can be used instead. It supports multiprocessing and outputs weights files in a format that OASIS can use during runtime. In effect we are just replacing the SCRIP part of OASIS with ESMF.
+
+A tool, remapweights.py, is included in the oasis-grids repository that uses ESMF to create weights files. A test has been written to create the remapping weights for the 0.1 degree model:
+
+```bash
+python -m test -s -m accessom_tenth test/test_remap.py
+```
+
+In order to run this an installations of MPI and ESMF_RegridWeightGen are needed. On raijin this is satisfied with:
+
+```bash
+module load openmpi
+module load esmf/6.3.0rp1-intel
+``` 
+
+See the output in:
+
+```
+test/test_data/output/{SRC}_{DEST}_conserve.nc
+```
 
 ### Comparison of OASIS3-MCT/SCRIP and ESMF weight files
 
