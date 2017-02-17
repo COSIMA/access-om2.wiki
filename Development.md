@@ -58,6 +58,8 @@ test/test_data/output/masks.nc
 test/test_data/output/areas.nc
 ```
 
+In practice it's unlikely that these files will be used for ACCESS-OM 0.1 deg. However they are needed to test the performance of OASIS3-MCT/SCRIP remapping weights generation and to compare it with the probable alternative, ESMF.  
+
 ### ESMF remapping weights files 
 
 OASIS3-MCT/SCRIP has limitations when creating remapping weights files. The main limitation is that it is very slow for large grids. It can take hours to make the weights for a 0.25 degree grid, working with a 0.1 degree grid is impractical. 
