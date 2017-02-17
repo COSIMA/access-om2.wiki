@@ -81,12 +81,27 @@ module load esmf/6.3.0rp1-intel
 
 See the output in:
 
-```
+```bash
 test/test_data/output/{SRC}_{DEST}_conserve.nc
 ```
 
 ### Comparison of OASIS3-MCT/SCRIP and ESMF weight files
 
-## Model Programming interfaces
+Simple test cases have been developed to compare OASIS-MCT/SCRIP with ESMF. They pass a field from from a CORE2 grid to a MOM 1 degree grid and calculate the conservativeness of the remapping. They can be run with:
 
-## Credits
+```bash
+python -m pytest -s -m conservation test/test_oasis.py
+python -m purest -s -m conservation test/test_remap.py
+```  
+
+These test show that the OASIS3-MCT/SCRIP conservative remapping has a relative error of around 1e-09. ESMF has a relative error of 1e-15. 
+
+### Problems?
+
+If there are any problems or questions about running the above commands:
+
+1. Please take a look at the .travis.yml file in the oasis-grids repository. This contains the list of commands need to run all tests on the cloud. The run on a recent Ubuntu machine. 
+2. Lodge an issue on [GitHub](https://github.com/DoublePrecision/oasis-grids/issues)
+3. Contact nic@doubleprecision.com
+
+## Model Programming interfaces
