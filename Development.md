@@ -111,6 +111,6 @@ If there are any problems or questions about running the above commands:
 
 1. Please take a look at the .travis.yml file in the oasis-grids repository. This contains the list of commands needed to run all tests on the cloud. They run on a recent Ubuntu machine. The status of tests can be found on [Travis](https://travis-ci.org/DoublePrecision/oasis-grids)
 2. Lodge an issue on [GitHub](https://github.com/DoublePrecision/oasis-grids/issues)
-3. Contact nic@doubleprecision.com
+3. Contact nic@doubleprecision.com.au
 
 ## Model Programming interfaces
