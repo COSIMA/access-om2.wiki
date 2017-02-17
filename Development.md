@@ -118,9 +118,7 @@ This section introduced new Python tools and packages that can:
  * Generate weight files using the ESMF_RegridWeightGen tool. Using this overcomes performance limitation with OASIS3-MCT/SCRIP and makes it possible to easily build weights files for high resolution grids. 
  * Compare how well ESMF and SCRIP conserve fields passed between atmosphere and ocean grids. This shows that there is no downside to using ESMF over SCRIP.
 
-For further information and the testing status of the tools see the Github pages at [oasis-grids](https://github.com/DoublePrecision/oasis-grids) and [esmgrids](https://github.com/DoublePrecision/esmgrids)
-
-All of the commands/tests given above are run routinely.  
+For further information and the testing status of the tools see the Github pages at [oasis-grids](https://github.com/DoublePrecision/oasis-grids) and [esmgrids](https://github.com/DoublePrecision/esmgrids). 
 
 ### Problems?
 
