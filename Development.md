@@ -30,29 +30,41 @@ A test has been written that demonstrates a translation between MOM and CICE gri
 ```bash
 cd esmgrids
 python -m pytest -m cice test/test_grids.py
+cd ../
 ``` 
 
 The CICE grid and mask can then be found at:
 
 ```bash
-oasis-grids/esmgrids/test/test_data/output/cice_grid.nc
-oasis-grids/esmgrids/test/test_data/output/cice_mask.nc
+esmgrids/test/test_data/output/cice_grid.nc
+esmgrids/test/test_data/output/cice_mask.nc
 ```
 
 ### OASIS3-MCT grids
 
 This step should be skipped when coupling high resolution models. See the discussion below on ESMF for the preferred approach.
 
-The standard OASIS3-MCT configuration involves creating grids.nc, masks.nc and areas.nc files. These files contain the specifications for all grids being coupled in the OASIS format. OASIS will use these files and its namcouple configuration file to create the remapping weights files. For this it uses the [SCRIP](http://oceans11.lanl.gov/trac/SCRIP) library. The remapping weights are automatically created if they don't exist when OASIS starts.
+The standard OASIS3-MCT configuration involves creating grids.nc, masks.nc and areas.nc files. These files contain the specifications for all grids being coupled in the OASIS format. OASIS will use these files and its namcouple configuration file to create the remapping weights. For this it uses the [SCRIP](http://oceans11.lanl.gov/trac/SCRIP) library. The remapping weights are automatically created if they don't exist when OASIS starts.
 
-The oasis-grids repository contains a tool ```oasisgrids.py``` that can be used to make the above files using original model grid definitions. The easiest way to see how this tool works is to look at the tests. The following test makes the grids.nc, masks.nc and areas.nc needed to couple JRA55 with MOM and CICE at 0.1 degree. Tests also exist for a one degree configuration. 
+The oasis-grids repository contains a tool ```oasisgrids.py``` that can be used to make the above files using original model grid definitions. The easiest way to see how this tool works is to look at the tests. The following test makes the OASIS configs for our 0.1 degree configuration. Tests also exist for a one degree configuration. 
 
 ```
+python -m pytest -m accessom_tenth test/test_grids.py
 ```
 
-### Remapping weights files 
+The resulting files are at:
 
-Using OASIS3-MCT/SCRIP to create remapping weights files  
+```
+test/test_data/output/grids.nc
+test/test_data/output/masks.nc
+test/test_data/output/areas.nc
+```
+
+### ESMF remapping weights files 
+
+OASIS3-MCT/SCRIP has limitations when creating remapping weights files. The main limitation is that it is very slow for large grids. It can take hours to make the weights for a 0.25 degree grid, working with a 0.1 degree grid is impractical. 
+
+Fortunately [ESMF](https://www.earthsystemcog.org/projects/regridweightgen/) can be used instead. It supports multiprocessing and outputs weights files in a format that OASIS can use during runtime. In effect we are just replacing the SCRIP part of OASIS with ESMF.
 
 ### Comparison of OASIS3-MCT/SCRIP and ESMF weight files
 
