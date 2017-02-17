@@ -8,7 +8,7 @@ The ACCESS-OM model setup is described in detail [here]().
 
 This section of the wiki is intended to describe how the 0.1 degree configuration was made. This may serve as a guide for development of future configurations.
 
-## Grid, mask and remapping weights
+## Grids and remapping weights
 
 The first step in coupling models together is the specification of their grids and generation of a remapping weights file. The weights file is used by the coupler (OASIS3-MCT or [Tango](https://github.com/DoublePrecision/tango)) at runtime to transfer the coupling fields. 
 
@@ -126,4 +126,4 @@ If there are any problems or questions about running the above commands:
 2. Lodge an issue on [GitHub](https://github.com/DoublePrecision/oasis-grids/issues)
 3. Contact nic@doubleprecision.com.au
 
-## Model Programming interfaces
+## Programming interfaces
