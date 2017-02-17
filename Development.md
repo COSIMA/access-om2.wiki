@@ -112,10 +112,10 @@ The OASIS3-MCT/SCRIP error looks high. It might be worth further investigation i
 
 ### Summary
 
-This section introduced a new Python tools and packages that can:
+This section introduced new Python tools and packages that can:
  * Create a programmatic representation of Earth System Model grids and translate between grids. We used this to translate a MOM grid to a format understood by the CICE model.
  * Generate the OASIS3-MCT grid specification files grids.nc, masks.nc, areas.nc from the model grids that are to be coupled.
- * Generate regrinding weight files using the ESMF_RegridWeightGen tool. Using this overcomes performance limitation with OASIS3-MCT/SCRIP and makes it possible to easily build weights files for high resolution grids. 
+ * Generate weight files using the ESMF_RegridWeightGen tool. Using this overcomes performance limitation with OASIS3-MCT/SCRIP and makes it possible to easily build weights files for high resolution grids. 
  * Compare how well ESMF and SCRIP conserve fields passed between atmosphere and ocean grids. This shows that there is no downside to using ESMF over SCRIP.
 
 ### Problems?
