@@ -94,14 +94,14 @@ cd contrib
 
 ### Comparison of OASIS3-MCT/SCRIP and ESMF weight files
 
-Simple test cases have been developed to compare OASIS-MCT/SCRIP with ESMF. They pass a field from a CORE2 grid to a MOM 1 degree grid and calculate the conservativeness of the remapping. They can be run with:
+Test cases have been developed to compare OASIS-MCT/SCRIP with ESMF. They pass a field from a CORE2 grid to a MOM 1 degree grid and calculate the conservativeness of the remapping. They can be run with:
 
 ```bash
 python -m pytest -s -m conservation test/test_oasis.py
 python -m pyrest -s -m conservation test/test_remap.py
 ```  
 
-These test show that the EMSF is more conservative than OASIS3-MCT/SCRIP:
+The tests show that EMSF is more conservative than OASIS3-MCT/SCRIP:
 
 | Remapper | Relative Error |
 |----------|----------------|
