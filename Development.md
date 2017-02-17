@@ -23,7 +23,7 @@ source activate grids
     
 ### Ocean, ice and atmosphere grids
 
-This configuration uses the 0.1, 75 level MOM5 grid described [here](). It also use the CORE2 or JRA55 grids in the atmosphere. No 0.1 degree CICE horizontal grid exists and needs to be created. This grid is created based on the MOM grid, i.e. the t, u cells and the land-sea mask are the same. The [esmgrids](https://github.com/DoublePrecision/esmgrids) package which is included in the oasis-grids repository has the ability to translate between any supported grids. 
+This configuration uses the 0.1, 75 level MOM5 grid described [here](). It also use the CORE2 or JRA55 grids in the atmosphere. This CICE horizontal grid is created based on the MOM grid, i.e. the t, u cells and the land-sea mask are the same. The [esmgrids](https://github.com/DoublePrecision/esmgrids) package which is included in the oasis-grids repository has the ability to translate between any supported grids. 
 
 A test has been written that demonstrates a translation between MOM and CICE grids. The test outputs a 0.1 degree CICE grid:  
 
@@ -44,7 +44,7 @@ esmgrids/test/test_data/output/cice_mask.nc
 
 This step should be skipped when coupling high resolution models. See the discussion below on ESMF for the preferred approach.
 
-The standard OASIS3-MCT configuration involves creating grids.nc, masks.nc and areas.nc files. These files contain the specifications for all grids being coupled in the OASIS format. OASIS will use these files and its namcouple configuration file to create the remapping weights. For this it uses the [SCRIP](http://oceans11.lanl.gov/trac/SCRIP) library. The remapping weights are automatically created if they don't exist when OASIS starts.
+The standard OASIS3-MCT configuration involves creating grids.nc, masks.nc and areas.nc files. These files contain the specifications for all grids in the OASIS format. OASIS will use these files and its namcouple configuration file to create the remapping weights. For this it uses the [SCRIP](http://oceans11.lanl.gov/trac/SCRIP) library. The remapping weights are automatically created if they don't exist when OASIS starts.
 
 The oasis-grids repository contains a tool ```oasisgrids.py``` that can be used to make the above files using original model grid definitions. The easiest way to see how this tool works is to look at the tests. The following test makes the OASIS configs for our 0.1 degree configuration. Tests also exist for a one degree configuration. 
 
@@ -72,17 +72,24 @@ A tool, remapweights.py, is included in the oasis-grids repository that uses ESM
 python -m test -s -m accessom_tenth test/test_remap.py
 ```
 
-In order to run this an installations of MPI is recommended and ESMF_RegridWeightGen are needed. On raijin this is satisfied with:
+See the output in:
+
+```bash
+test/test_data/output/{SRC}_{DEST}_conserve.nc
+```
+
+In order to run this an installations of MPI is recommended and ESMF_RegridWeightGen is needed. On raijin this is satisfied with:
 
 ```bash
 module load openmpi
 module load esmf/6.3.0rp1-intel
 ``` 
 
-See the output in:
+Alternatively, and an Ubuntu or Debian system, ESMF_RegridWeightGen can be built using a script provided in the oasis-grids repository:
 
-```bash
-test/test_data/output/{SRC}_{DEST}_conserve.nc
+```
+cd contrib
+./build_esmf.sh
 ```
 
 ### Comparison of OASIS3-MCT/SCRIP and ESMF weight files
@@ -94,13 +101,15 @@ python -m pytest -s -m conservation test/test_oasis.py
 python -m purest -s -m conservation test/test_remap.py
 ```  
 
-These test show that the OASIS3-MCT/SCRIP conservative remapping has a relative error of around 1e-09. ESMF has a relative error of 1e-15. 
+These test show that the OASIS3-MCT/SCRIP conservative remapping has a relative error of 9.5e-10. ESMF has a relative error of 3.4e-16. 
+
+The OASIS3-MCT/SCRIP error looks high. It might be worth further investigation if this remapping approach is to be used.  
 
 ### Problems?
 
 If there are any problems or questions about running the above commands:
 
-1. Please take a look at the .travis.yml file in the oasis-grids repository. This contains the list of commands need to run all tests on the cloud. The run on a recent Ubuntu machine. 
+1. Please take a look at the .travis.yml file in the oasis-grids repository. This contains the list of commands needed to run all tests on the cloud. They run on a recent Ubuntu machine. The status of tests can be found on [Travis](https://travis-ci.org/DoublePrecision/oasis-grids)
 2. Lodge an issue on [GitHub](https://github.com/DoublePrecision/oasis-grids/issues)
 3. Contact nic@doubleprecision.com
 
