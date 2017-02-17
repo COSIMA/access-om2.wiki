@@ -23,7 +23,7 @@ source activate grids
     
 ### Ocean, ice and atmosphere grids
 
-This configuration uses the 0.1, 75 level MOM5 grid described [here](). It also use the CORE2 or JRA55 grids in the atmosphere. This CICE horizontal grid is created based on the MOM grid, i.e. the t, u cells and the land-sea mask are the same. The [esmgrids](https://github.com/DoublePrecision/esmgrids) package which is included in the oasis-grids repository has the ability to translate between any supported grids. 
+This configuration uses the 0.1, 75 level MOM5 grid described [here](). The atmosphere grid is CORE2 or JRA55. This CICE horizontal grid is created based on the MOM grid, i.e. the t, u cells and the land-sea mask are the same. The [esmgrids](https://github.com/DoublePrecision/esmgrids) package (included as a submodule in the oasis-grids repository) has the ability to translate between any supported grids. 
 
 A test has been written that demonstrates a translation between MOM and CICE grids. The test outputs a 0.1 degree CICE grid:  
 
@@ -46,7 +46,7 @@ This step should be skipped when coupling high resolution models. See the discus
 
 The standard OASIS3-MCT configuration involves creating grids.nc, masks.nc and areas.nc files. These files contain the specifications for all grids in the OASIS format. OASIS will use these files and its namcouple configuration file to create the remapping weights. For this it uses the [SCRIP](http://oceans11.lanl.gov/trac/SCRIP) library. The remapping weights are automatically created if they don't exist when OASIS starts.
 
-The oasis-grids repository contains a tool ```oasisgrids.py``` that can be used to make the above files using original model grid definitions. The easiest way to see how this tool works is to look at the tests. The following test makes the OASIS configs for our 0.1 degree configuration. Tests also exist for a one degree configuration. 
+The oasis-grids repository contains a tool ```oasisgrids.py``` that can be used to make the above files using model grid definitions. The easiest way to see how this tool works is to look at the tests. The following test makes the OASIS configs for our 0.1 degree configuration. Tests also exist for a one degree configuration. 
 
 ```bash
 python -m pytest -m accessom_tenth test/test_grids.py
@@ -85,7 +85,7 @@ module load openmpi
 module load esmf/6.3.0rp1-intel
 ``` 
 
-Alternatively, and an Ubuntu or Debian system, ESMF_RegridWeightGen can be built using a script provided in the oasis-grids repository:
+Alternatively, on Ubuntu or Debian system, ESMF_RegridWeightGen can be built using a script provided in the oasis-grids repository:
 
 ```
 cd contrib
@@ -117,6 +117,10 @@ This section introduced new Python tools and packages that can:
  * Generate the OASIS3-MCT grid specification files grids.nc, masks.nc, areas.nc from the model grids that are to be coupled.
  * Generate weight files using the ESMF_RegridWeightGen tool. Using this overcomes performance limitation with OASIS3-MCT/SCRIP and makes it possible to easily build weights files for high resolution grids. 
  * Compare how well ESMF and SCRIP conserve fields passed between atmosphere and ocean grids. This shows that there is no downside to using ESMF over SCRIP.
+
+For further information and the testing status of the tools see the Github pages at [oasis-grids](https://github.com/DoublePrecision/oasis-grids) and [esmgrids](https://github.com/DoublePrecision/esmgrids)
+
+All of the commands/tests given above are run routinely.  
 
 ### Problems?
 
