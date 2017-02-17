@@ -101,7 +101,12 @@ python -m pytest -s -m conservation test/test_oasis.py
 python -m pyrest -s -m conservation test/test_remap.py
 ```  
 
-These test show that the OASIS3-MCT/SCRIP conservative remapping has a relative error of 9.5e-10. ESMF has a relative error of 3.4e-16. 
+These test show that the OASIS3-MCT/SCRIP conservative remapping has a relative error of 9.5e-10. ESMF has a relative error of 3.4e-16.
+
+| Remapper | Relative Error |
+|----------|----------------|
+| OASIS-MCT/SCRIP | 9.5e-10 |
+| ESMF            | 3.4e-16 | 
 
 The OASIS3-MCT/SCRIP error looks high. It might be worth further investigation if this remapping approach is to be used. For the 0.1 degree configuration we are restricted to ESMF in any case for performance reasons.   
 
