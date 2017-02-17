@@ -72,7 +72,7 @@ A tool, remapweights.py, is included in the oasis-grids repository that uses ESM
 python -m test -s -m accessom_tenth test/test_remap.py
 ```
 
-In order to run this an installations of MPI and ESMF_RegridWeightGen are needed. On raijin this is satisfied with:
+In order to run this an installations of MPI is recommended and ESMF_RegridWeightGen are needed. On raijin this is satisfied with:
 
 ```bash
 module load openmpi
