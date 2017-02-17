@@ -1,8 +1,6 @@
-# My menu
-* [Home][home]
-* [Technical documentation][techdocs]
-* [User manual][usermanual]
+**[[Home]]**
 
-[home]: https://github.com/myproject/wiki/Home
-[techdocs]: https://github.com/myproject/wiki/Technical-documentation
-[usermanual]: https://github.com/myproject/wiki/User-manual
+**[[Development]]**
+
+* [[Grids and remapping weights|Development#grids-and-remapping-weights]]
+* [[Programming interfaces|Development#programming-interfaces]]
