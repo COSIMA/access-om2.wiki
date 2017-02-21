@@ -68,15 +68,15 @@ test/test_data/output/masks.nc
 test/test_data/output/areas.nc
 ```
 
-We expect that these files won't be used for ACCESS-OM 0.1 deg because SCRIP is slow for large grids and can not be parallelised. However they are needed to test this hunch and to compare with the alternative, ESMF.  
+We expect that these files won't be used for ACCESS-OM 0.1 deg because SCRIP is slow and can't be parallelised. However they are needed to test the hunch and to compare with the alternative, ESMF.  
 
 ### ESMF remapping weights files 
 
-As mentioned above OASIS3-MCT/SCRIP has limitations when creating remapping weights files. The main limitation is that it is very slow for large grids. It can take hours to make the weights for a 0.25 degree grid, working with a 0.1 degree grid is impractical. 
+As mentioned above OASIS3-MCT/SCRIP has limitations when creating remapping weights files. The main limitation is that it is very slow for large grids. It can take hours to make the weights for a 0.25 degree grid, working with a 0.1 degree grid is likely impractical. 
 
 Fortunately [ESMF](https://www.earthsystemcog.org/projects/regridweightgen/) can be used instead. It supports multiprocessing and outputs weights files in a format that OASIS can use during runtime. In effect we are just replacing the SCRIP part of OASIS with ESMF.
 
-A tool, remapweights.py, is included in the oasis-grids repository that uses ESMF to create weights files. A test has been written to create the remapping weights for the 0.1 degree model:
+A tool, remapweights.py, is included within oasis-grids that uses ESMF to create weights files. A test has been written to this for the 0.1 degree model:
 
 ```bash
 python -m test -s -m accessom_tenth test/test_remap.py
@@ -97,7 +97,7 @@ cd contrib
 
 ### Comparison of OASIS3-MCT/SCRIP and ESMF weight files
 
-Test cases have been developed to compare OASIS-MCT/SCRIP with ESMF. They pass a field from a CORE2 grid to a MOM 1 degree grid and calculate the conservativeness of the remapping. They can be run with:
+Test cases have been developed to compare OASIS-MCT/SCRIP with ESMF. They pass a field from a CORE2 grid to a MOM 1 degree grid and calculate the conservativeness and runtime of the remapping. They can be run with:
 
 ```bash
 python -m pytest -s -m conservation test/test_oasis.py
@@ -111,7 +111,7 @@ The tests on the 1 degree grid show that EMSF is more conservative than OASIS3-M
 | OASIS-MCT/SCRIP | 9.5e-10 |  118.5      |
 | ESMF            | 3.4e-16 |  23.2       |
 
-The runtimes give the time it takes to build the weights file and remap a single field. They are rough and unoptimised. The OASIS remapping is done in Fortran, while the ESMF one uses Python.
+The runtimes give the time it takes to build the weights file and remap a single field. They are rough and unoptimised, for example, the OASIS remapping is done in Fortran, while the ESMF one uses Python.
 
 The OASIS3-MCT/SCRIP error looks high. It might be worth further investigation if this remapping approach is to be used. For the 0.1 degree configuration we are restricted to ESMF in any case for performance reasons.   
 
