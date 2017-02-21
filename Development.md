@@ -29,6 +29,14 @@ module load netcdf
 module load esmf/6.3.0rp1-intel
 ``` 
 
+If tools are to be run on a machine without internet access, e.g. a Raijin compute node, then it's necessary to download the test inputs first. Otherwise it will be downloaded automatically by the tests.
+
+```bash
+cd test
+wget http://s3-ap-southeast-2.amazonaws.com/dp-drop/esmgrids/test/test_data.tar.gz
+cp test_data.tar.gz ../esmgrids/test/
+```
+
 The oasis-grids repository can be thought of as a toolbox for creating the files need to couple models using OASIS3-MCT.    
 
 ### Ocean, ice and atmosphere grids
