@@ -4,7 +4,7 @@ This page documents the development of the 0.1 degree ACCESS-OM model configurat
 
 The 0.1 degree ACCESS-OM is a new model configuration being developed by the [COSIMA](http://cosima.org.au) group. It builds on previous work, including the 0.25 degree configuration developed at [ARCCSS](http://arcccss.org.au), and the 1.0 degree from [CSIRO](http://csiro.au) and [BOM](http://bom.gov.au).
 
-The ACCESS-OM model setup is described in detail [here]().
+The ACCESS-OM model setup is described in detail [here](https://publications.csiro.au/rpr/pub?pid=csiro:EP125880).
 
 This section of the wiki is intended to describe how the 0.1 degree configuration was made. This may serve as a guide for development of future configurations.
 
@@ -20,7 +20,17 @@ cd oasis-grids
 conda env create -f esmgrids/grids.yml
 source activate grids
 ```   
-    
+
+On Raijin, additional dependencies are resolved with:
+
+```bash
+module load openmpi
+module load netcdf
+module load esmf/6.3.0rp1-intel
+``` 
+
+The oasis-grids repository can be thought of as a toolbox for creating the files need to couple models using OASIS3-MCT.    
+
 ### Ocean, ice and atmosphere grids
 
 This configuration uses the 0.1, 75 level MOM5 grid described [here](). The atmosphere grid is CORE2 or JRA55. This CICE horizontal grid is created based on the MOM grid, i.e. the t, u cells and the land-sea mask are the same. The [esmgrids](https://github.com/DoublePrecision/esmgrids) package (included as a submodule in the oasis-grids repository) has the ability to translate between any supported grids. 
@@ -58,11 +68,11 @@ test/test_data/output/masks.nc
 test/test_data/output/areas.nc
 ```
 
-In practice it's unlikely that these files will be used for ACCESS-OM 0.1 deg. However they are needed to test the performance of OASIS3-MCT/SCRIP remapping weights generation and to compare it with the probable alternative, ESMF.  
+We expect that these files won't be used for ACCESS-OM 0.1 deg because SCRIP is slow for large grids and can not be parallelised. However they are needed to test this hunch and to compare with the alternative, ESMF.  
 
 ### ESMF remapping weights files 
 
-OASIS3-MCT/SCRIP has limitations when creating remapping weights files. The main limitation is that it is very slow for large grids. It can take hours to make the weights for a 0.25 degree grid, working with a 0.1 degree grid is impractical. 
+As mentioned above OASIS3-MCT/SCRIP has limitations when creating remapping weights files. The main limitation is that it is very slow for large grids. It can take hours to make the weights for a 0.25 degree grid, working with a 0.1 degree grid is impractical. 
 
 Fortunately [ESMF](https://www.earthsystemcog.org/projects/regridweightgen/) can be used instead. It supports multiprocessing and outputs weights files in a format that OASIS can use during runtime. In effect we are just replacing the SCRIP part of OASIS with ESMF.
 
@@ -78,14 +88,7 @@ See the output in:
 test/test_data/output/{SRC}_{DEST}_conserve.nc
 ```
 
-In order to run this an installations of MPI is recommended and ESMF_RegridWeightGen is needed. On raijin this is satisfied with:
-
-```bash
-module load openmpi
-module load esmf/6.3.0rp1-intel
-``` 
-
-Alternatively, on Ubuntu or Debian system, ESMF_RegridWeightGen can be built using a script provided in the oasis-grids repository:
+In order to run this an installations of MPI is recommended and ESMF_RegridWeightGen is needed. On raijin this is satisfied with the modules loaded earlier. Alternatively, on Ubuntu or Debian system, ESMF_RegridWeightGen can be built using a script provided in the oasis-grids repository:
 
 ```
 cd contrib
@@ -101,12 +104,14 @@ python -m pytest -s -m conservation test/test_oasis.py
 python -m pyrest -s -m conservation test/test_remap.py
 ```  
 
-The tests show that EMSF is more conservative than OASIS3-MCT/SCRIP:
+The tests on the 1 degree grid show that EMSF is more conservative than OASIS3-MCT/SCRIP:
 
-| Remapper | Relative Error |
-|----------|----------------|
-| OASIS-MCT/SCRIP | 9.5e-10 |
-| ESMF            | 3.4e-16 | 
+| Remapper | Relative Error | Runtime (s) |
+|----------|----------------|-------------|
+| OASIS-MCT/SCRIP | 9.5e-10 |  118.5      |
+| ESMF            | 3.4e-16 |  23.2       |
+
+The runtimes are rough and unoptimised. The OASIS remapping is done in Fortran, while the ESMF one uses Python.
 
 The OASIS3-MCT/SCRIP error looks high. It might be worth further investigation if this remapping approach is to be used. For the 0.1 degree configuration we are restricted to ESMF in any case for performance reasons.   
 
