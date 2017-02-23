@@ -152,3 +152,6 @@ If there are any problems or questions about running the above commands:
 3. Contact nic@doubleprecision.com.au
 
 ## Programming interfaces
+
+This section describes updates and optimisations made to the model coupling interfaces.
+
