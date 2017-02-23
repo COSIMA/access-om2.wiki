@@ -119,7 +119,15 @@ The tests on the 1 degree grid show that EMSF is more conservative than OASIS3-M
 | OASIS-MCT/SCRIP | 9.5e-10 |  118.5      |
 | ESMF            | 3.4e-16 |  23.2       |
 
-The runtimes give the time it takes to build the weights file and remap a single field. They are rough and unoptimised, for example, the OASIS remapping is done in Fortran, while the ESMF one uses Python.
+From the CORE2 to a MOM 0.1 degree grid:
+
+| Remapper | Relative Error | Runtime (s) |
+|----------|----------------|-------------|
+| OASIS-MCT/SCRIP | -       |  -          |
+| ESMF            | 1.6e-14 |  169.7      |
+
+
+The runtimes give the time it takes to build the weights file and remap a single field. They are rough and unoptimised, for example, the OASIS remapping is done in Fortran, while the ESMF one uses Python. There are no numbers for OASIS on the 0.1 degree grid, this did not complete after several hours. 
 
 The OASIS3-MCT/SCRIP error looks high. It might be worth further investigation if this remapping approach is to be used. For the 0.1 degree configuration we are restricted to ESMF in any case for performance reasons.   
 
