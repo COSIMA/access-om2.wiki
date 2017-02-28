@@ -151,7 +151,39 @@ If there are any problems or questions about running the above commands:
 2. Lodge an issue on [GitHub](https://github.com/DoublePrecision/oasis-grids/issues)
 3. Contact nic@doubleprecision.com.au
 
+## Model Timestepping
+
+This section describes the steps taken to get the model to timestep. The goal is not to make the model functional, just get it ticking over, producing checksums and completing a one day run.  
+
+- Configure CICE build for new resolution.
+- Compile models
+- Position newly created input files
+- Setup MOM input.nml
+- Setup OASIS namcouple
+    * Use new weights files
+    * Update grid dimensions
+    * Enable debug output
+
+mpirun -np 2698 $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x : -np 192 $ACCESS_OM_DIR/src/cice4/build_access-om_3600x2700_192p/cice_access-om_3600x2700_192p.exe : -np 1 $ACCESS_OM_DIR/src/matm/build_nt62/matm_nt62.exe |& mom.out
+
+```
+MCT::m_SparseMatrixPlus:: FATAL--length of vector y different from row count of sMat.Length of y = ******** Number of rows in sMat = ********
+B4A.MCT(MPEU)::die.: from MCT::m_SparseMatrixPlus::initDistributed_()
+--------------------------------------------------------------------------
+MPI_ABORT was invoked on rank 2890 in communicator MPI_COMM_WORLD
+with errorcode 2.
+```
+
+### The output files
+
+A description of all the output files from the models and what they contain.
+
 ## Programming interfaces
 
-This section describes updates and optimisations made to the model coupling interfaces.
+This section describes updates, fixes and optimisations made to the model coupling interfaces. 
+
+Todo:
+- Address GitHub issues
+- Code review
+
 
