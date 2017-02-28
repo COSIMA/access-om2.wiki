@@ -151,13 +151,14 @@ If there are any problems or questions about running the above commands:
 2. Lodge an issue on [GitHub](https://github.com/DoublePrecision/oasis-grids/issues)
 3. Contact nic@doubleprecision.com.au
 
-## Model Timestepping
+## Basic Model Timestepping
 
-This section describes the steps taken to get the model to timestep. The goal is not to make the model functional, just get it ticking over, producing checksums and completing a one day run.  
+This section describes the steps taken to get the model to timestep. The goal is not to make the model functional, rather to get it ticking over, producing checksums and completing a single day run. The checksums can then be used to ensure there are no regressions when code changes are made later in the development.  
 
-- Configure CICE build for new resolution.
-- Compile models
-- Position newly created input files
+- Set up a ACCESS-OM experiment workspace for the new resolution. This is based on the [ACCESS-OM run instructions](https://github.com/OceansAus/access-om). Hereafter the environment variable $ACCESS_OM_DIR refers to the top-level directory of the access-om repository checkout. 
+- Configure CICE build for new resolution. The CICE build is resolution dependent, so new options are added to the build script as well as a new configuration file in $ACCESS_OM_DIR/src/cice4/build.
+- Compile all models as described [here](https://github.com/OceansAus/access-om). Not the special compile step for CICE at 0.1 degree resolution. 
+- Create new model input. Input for all models needs to be collected together and placed in  $ACCESS_OM_DIR
 - Setup MOM input.nml
 - Setup OASIS namcouple
     * Use new weights files
@@ -185,5 +186,4 @@ This section describes updates, fixes and optimisations made to the model coupli
 Todo:
 - Address GitHub issues
 - Code review
-
 
