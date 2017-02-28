@@ -155,15 +155,28 @@ If there are any problems or questions about running the above commands:
 
 This section describes the steps taken to get the model to timestep. The goal is to get it ticking over, producing checksums and completing a single day run. The checksums can then be used to ensure there are no regressions when code changes are made later in the development.  
 
-- Set up a ACCESS-OM experiment workspace for the new resolution. This is based on the [ACCESS-OM run instructions](https://github.com/OceansAus/access-om). Hereafter the environment variable $ACCESS_OM_DIR refers to the top-level directory of the access-om repository checkout. 
-- Configure CICE build for new resolution. The CICE build is resolution dependent, so new options are added to the build script as well as a new configuration file in $ACCESS_OM_DIR/src/cice4/build.
-- Compile all models as described [here](https://github.com/OceansAus/access-om). Note the special compile step for CICE at 0.1 degree resolution. 
-- Create new model input. Input for all models needs to be collected together and placed in $ACCESS_OM_DIR/input/01deg. The MOM inputs are taken from [this MOM+SIS configuration](https://github.com/aidanheerdegen/mom01v5_kds75.git). The MATM inputs can be copied from the 1 or 0.25 degree ACCESS-OM configuration. The CICE inputs are created from the output of the tests run in the previous section:
-```bash
-python -m test -s -m accessom test/test_remap.py
-```
-- Setup MOM input.nml
-- Setup OASIS namcouple
+### Set up a ACCESS-OM experiment
+The new workspace is based on the [ACCESS-OM run instructions](https://github.com/OceansAus/access-om). Hereafter the environment variable $ACCESS_OM_DIR refers to the top-level directory of the access-om repository checkout.
+ 
+### Configure CICE build 
+The CICE build is resolution dependent, so new options are added to the build script as well as a new configuration file in $ACCESS_OM_DIR/src/cice4/build.
+
+### Compile all models
+Instructions for this are [here](https://github.com/OceansAus/access-om). Note the special compile step for CICE at 0.1 degree resolution.
+
+### Create new model input. 
+Input for all models needs to be collected together and placed in $ACCESS_OM_DIR/input/01deg. 
+  - The MOM inputs are taken from [this MOM+SIS configuration](https://github.com/aidanheerdegen/mom01v5_kds75.git). 
+  - The MATM inputs can be copied from the 1 or 0.25 degree ACCESS-OM configuration, e.g at $ACCESS_OM_DIR/input/025deg. 
+  - The CICE inputs are created from the output of the tests run in the previous section:
+    ```bash
+    python -m test -s -m accessom test/test_remap.py
+    ```
+
+### Setup MOM configuration (input.nml)
+
+### Setup OASIS configuration (namcouple)
+
     * Use new weights files
     * Update grid dimensions
     * Enable debug output
