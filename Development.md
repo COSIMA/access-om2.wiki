@@ -168,10 +168,17 @@ Instructions for this are [here](https://github.com/OceansAus/access-om). Note t
 Input for all models needs to be collected together and placed in $ACCESS_OM_DIR/input/01deg. 
   - The MOM inputs are taken from [this MOM+SIS configuration](https://github.com/aidanheerdegen/mom01v5_kds75.git). 
   - The MATM inputs can be copied from the 1 or 0.25 degree ACCESS-OM configuration, e.g at $ACCESS_OM_DIR/input/025deg. 
-  - The CICE inputs are created from the output of the tests run in the previous section:
-    ```bash
-    python -m test -s -m accessom test/test_remap.py
-    ```
+  - The CICE inputs output by the tests run in the previous section:
+```bash
+python -m test -m accessom test/test_remap.py
+cd esmgrids
+python -m pytest -m cice test/test_grids.py
+cd ../
+```
+  - The OASIS inputs are also created with the command from above:
+```bash
+python -m test -m accessom test/test_remap.py
+```
 
 ### Setup MOM configuration (input.nml)
 
