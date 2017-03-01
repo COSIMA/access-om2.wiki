@@ -41,6 +41,8 @@ Update the number of PEs used:
     nprocs = 288
 ```
 
+Change the timestep
+
 ## Setup OASIS configuration (namcouple)
 
 Various lines need to be changed in the OASIS namcouple file:
@@ -53,7 +55,7 @@ $NLOGPRT
 $END
 ```
 
-## Setup the runtime for a single day
+## Setup the runtime and timestep of all models
 
 ## Run the model!
 
