@@ -59,7 +59,7 @@ $END
 
 ```{bash}
 cd $ACCESS_OM_DIR/01_deg
-mpirun -np 2698 $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x : -np 244 $ACCESS_OM_DIR/src/cice4/build_access-om_3600x2700_192p/cice_access-om_3600x2700_192p.exe : -np 1 $ACCESS_OM_DIR/src/matm/build_nt62/matm_nt62.exe |& mom.out
+mpirun -np 2698 $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x : -np 244 $ACCESS_OM_DIR/src/cice4/build_access-om_3600x2700_192p/cice_access-om_3600x2700_288p.exe : -np 1 $ACCESS_OM_DIR/src/matm/build_nt62/matm_nt62.exe |& tee mom.out
 ```
 
 ## Check output 
