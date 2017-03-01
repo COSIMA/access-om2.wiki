@@ -48,7 +48,7 @@ esmgrids/test/test_data/output/cice_mask.nc
 
 ## OASIS3-MCT grids
 
-The standard OASIS3-MCT configuration involves creating grids.nc, masks.nc and areas.nc files. These files contain the specifications for all grids in the OASIS format. OASIS will use these files and its namcouple configuration file to create the remapping weights. For this it uses the [SCRIP](http://oceans11.lanl.gov/trac/SCRIP) library. The remapping weights are automatically created if they don't exist when OASIS starts. [Here is the OASIS3-MCT manual for reference](http://www.cerfacs.fr/oa4web/oasis3-mct_3.0/oasis3mct_UserGuide.pdf)
+The standard OASIS3-MCT configuration involves creating grids.nc, masks.nc and areas.nc files. These files contain the specifications for all grids in the OASIS format. OASIS will use these files and its namcouple configuration file to create the remapping weights. For this it uses the [SCRIP](http://oceans11.lanl.gov/trac/SCRIP) library. The remapping weights are automatically created if they don't exist when OASIS starts. [Here is the OASIS3-MCT manual for further explanation](http://www.cerfacs.fr/oa4web/oasis3-mct_3.0/oasis3mct_UserGuide.pdf).
 
 The oasis-grids repository contains a tool ```oasisgrids.py``` that can be used to make the above files using model grid definitions. The easiest way to see how this tool works is to look at the tests. The following test makes the OASIS configs for our 0.1 degree configuration. Tests also exist for a one degree configuration. 
 
