@@ -179,7 +179,7 @@ cd esmgrids
 python -m pytest -m cice test/test_grids.py
 cd ../
 ```
-  - The OASIS inputs are also created with the command from above:
+  - The OASIS weights and restarts are also created with the command from above:
 ```bash
 python -m test -m accessom test/test_remap.py
 ```
@@ -198,9 +198,17 @@ Update the number of PEs used:
 
 ### Setup OASIS configuration (namcouple)
 
-    * Use new weights files
-    * Update grid dimensions
-    * Enable debug output
+Various lines need to be changed in the OASIS namcouple file:
+    - Make sure the names of the remapping weights files are correct. These are the lines beginning with `rmp_`. 
+    - Update MOM and CICE resolutions. These are lines with numbers like `1440 1080` or `192 94`.
+    - Enable debug output:
+```
+$NLOGPRT
+2
+$END
+```
+
+### Setup the runtime for a single day
 
 ### Run the model!
 
@@ -210,6 +218,8 @@ mpirun -np 2698 $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x : -np 
 ```
 
 ### Check output 
+
+A successful 1 day run.
 
 A description of all the output files from the models and what they contain.
 
