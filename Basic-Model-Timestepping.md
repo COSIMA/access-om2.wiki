@@ -46,9 +46,12 @@ Change the timestep
 ## Setup OASIS configuration (namcouple)
 
 Various lines need to be changed in the OASIS namcouple file:
-    - Make sure the names of the remapping weights files are correct. These are the lines beginning with `rmp_`. 
-    - Update MOM and CICE resolutions. These are lines with numbers like `1440 1080` or `192 94`.
-    - Enable debug output:
+  - Make sure the names of the remapping weights files are correct. These are the lines beginning with `rmp_`. 
+  - Update MOM and CICE resolutions. These are lines with numbers like `1440 1080` or `192 94`.
+  - Update the coupling timestep between ocean and ice.
+  - Update the lag between ice and atmosphere.
+  - Enable various kinds of debug output:
+
 ```
 $NLOGPRT
 2
