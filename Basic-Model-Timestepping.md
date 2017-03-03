@@ -60,6 +60,11 @@ $END
 
 ## Setup the runtime and timestep of all models
 
+## Other changes/fixes
+
+- Don't dump coupling fields, MOM crashes in the mpp_global ops.
+- Remove conservative field smoothing. (Aidan has fixed this in mainline). 
+
 ## Run the model!
 
 ```{bash}
