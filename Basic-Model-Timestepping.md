@@ -72,7 +72,10 @@ Inconsistencies in model timesteps will lead to very strange and hard to diagnos
 For the runtimes this needs to be set in seconds and of course be consistent across all models and the coupler. Any inconsistencies here will most likely lead to deadlock at the end of the run. 
 
 1. In `input.nml` set `days = 1` in `ocean_solo_nml`
-2. In `input_ice.nml`
+2. In `input_ice.nml` set `runtime = 86400`
+3. In `cice_in.nml` set `ntp = 864`. In this file the total runtime is counted in timesteps.
+4. In `input_atm.nml` set `runtime = 86400`
+5. In the `namcouple` set `$RUNTIME` to 86400
 
 ## Other changes/fixes
 
@@ -85,10 +88,21 @@ For the runtimes this needs to be set in seconds and of course be consistent acr
 cd $ACCESS_OM_DIR/01_deg
 mpirun -np 2698 $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x \
 : -np 1440 $ACCESS_OM_DIR/src/cice4/build_access-om_3600x2700_1440p/cice_access-om_3600x2700_1440p.exe \
-: -np 1 $ACCESS_OM_DIR/src/matm/build_nt62/matm_nt62.exe |& tee mom.out
+: -np 1 $ACCESS_OM_DIR/src/matm/build_nt62/matm_nt62.exe |& tee accessom.out
 ```
 
-## Check output 
+## Check output
+
+With the various debugging options turned on the models will have a large amount of output in a multitude of different files. Here's a brief description of each:
+
+- accessom.out: this is stdout and stderr from all models combined together. This is the first place to look for model status, errors etc. 
+- iceout<number>: these are per-PE output files from CICE. Generally it contains output from the coupling interfaces and ACCESS-OM specific parts of CICE. 
+- oceout<number>: as above except for MOM. Presently almost nothing is written to these files.
+- atmout85: as above for MATM.
+- debug.<model number>.<PE number>: These are per-model, per-PE output files coming from OASIS. There is a summary at the top of each file indicating which model it comes from. In the current configuration `debug.01.<number>` if from CICE, `debug.02.<number>` is from MATM and `debug.03.<number>` is MOM. These files show which coupling fields and being transferred and when.
+- nout.000000: a central output from OASIS. Somtimes OASIS errors get printed here. 
+- ice_diag.d and ice_diag_out: diagnostic output from CICE.
+- logfile.000000.out: a record of all namelist options read in by MOM.
 
 ## Future work
 
