@@ -6,9 +6,9 @@ The new workspace is based on the [ACCESS-OM run instructions](https://github.co
 ## Configure CICE build 
 The CICE build is grid and processor tile resolution dependent. To support our change of grid resolution (and subsequent processor resolution) the build configuration needs to be extended. Options are added to $ACCESS_OM_DIR/src/cice4/bld/build.sh and a new config if placed in $ACCESS_OM_DIR/src/cice4/ which specifies the number of PEs to use in x and y directions. 
 
-In ACCESS-OM CICE uses a grid tiling layout called SlenderX2 (details can be found in the [CICE manual](http://csdms.colorado.edu/w/images/CICE_documentation_and_software_user's_manual.pdf) and [Performance analysis](http://www.cesm.ucar.edu/events/workshops/ws.2012/presentations/sewg/craig.pdf). This setting tells CICE which PEs are responsible for which grid points. When setting the number of PEs it's important to make sure that the number of PEs in the x,y directions equally divides the resolution on that axis. So, for example, with the 1440x1080 grid we used 96x2 PEs. However the same number of PEs cannot be used for the 3600x2700 grid because 96 is not a factor of 3600.   
+In ACCESS-OM CICE uses a grid tiling layout called SlenderX2 (details can be found in the [CICE manual](http://csdms.colorado.edu/w/images/CICE_documentation_and_software_user's_manual.pdf) and [Performance analysis](http://www.cesm.ucar.edu/events/workshops/ws.2012/presentations/sewg/craig.pdf)). This setting tells CICE which PEs are responsible for which grid points. When configuring SlenderX2 it's important to make sure that the number of PEs in the x,y directions equally divides the resolution on that axis. So, for example, with the 1440x1080 grid we used 96x2 PEs. However the same number of PEs cannot be used for the 3600x2700 grid because 96 is not a factor of 3600.   
 
-To further complicate matters, it makes sense for the total number of CICE PEs to be a multiple of 16 because this is the size of the Raijin nodes. Another major consideration is to give CICE sufficient compute resources so that it is not slower than MOM. For the time being we ignore performance considerations and set the CICE processor layout to 2x720. 
+To further complicate matters, it makes sense for the total number of CICE PEs to be a multiple of 16 because this is the Raijin node size. Another major consideration is to give CICE sufficient compute resources so that it is not slower than MOM. For the time being we ignore performance considerations and set the CICE processor layout to 2x720. 
 
 ## Compile all models
 Instructions for this are [here](https://github.com/OceansAus/access-om). Note the special compile step for CICE at 0.1 degree resolution.
@@ -31,7 +31,7 @@ python -m test -m accessom test/test_remap.py
 
 ## Setup MOM configuration (input.nml)
 
-Broadly speaking the approach here is leave all ocean physics related options to be the same as for the MOM+SIS 0.1 degree config, remove all MOM+SIS coupling and SIS (ice) options, and add all ACCESS-OM coupling and time management options from the 0.25 degree ACCESS-OM MOM input.nml.
+Broadly speaking the approach here is leave all ocean physics related options to be the same as for the MOM+SIS 0.1 degree config, remove all MOM+SIS coupling and SIS (ice) options, and add all ACCESS-OM coupling and time management options from the 0.25 degree ACCESS-OM MOM input.nml. The fresh water treatment also needs to be the same as for ACCESS-OM. 
 
 ## Setup CICE configuration (cice_in.nml)
 
@@ -43,7 +43,7 @@ Update the number of PEs used:
 
 ## Setup OASIS configuration (namcouple)
 
-Various lines need to be changed in the OASIS namcouple file:
+Various changes are needed in the OASIS namcouple file:
   - Make sure the names of the remapping weights files are correct. These are the lines beginning with `rmp_`. 
   - Update MOM and CICE resolutions. These are lines with numbers like `1440 1080` or `192 94`.
   - Enable debug output: 
@@ -59,7 +59,7 @@ $END
 
 To begin with we start with a very short timestep of 100 seconds for the ocean and ice. The coupling timestep between these models also needs to be 100 seconds. 
 
-Changing this is a tricky step! There are not less than about 20 edits over 5 files! 
+Changing this is tricky, there are not less than about 20 edits over 5 files! 
 
 1. There are 3 changes needed in `input.nml` used by the ocean. Change `dt_ocean`, `dt_cpl` and `dt_cpld`.
 2. In `input_ice.nml` change `dt_cpl_io` and `dt_cice`
@@ -79,7 +79,7 @@ For the runtimes this needs to be set in seconds and of course be consistent acr
 
 ## Other changes/fixes
 
-- Don't dump coupling fields, MOM crashes in the mpp_global ops. This could be a known problem on Raijin. There were similar problems with MOM+SIS+FMS initialisation when we first tried to run the 10th degree.
+- Don't dump coupling fields, MOM crashes in the mpp_global ops. This could be a known problem on Raijin. There were similar problems with MOM+SIS+FMS initialisation when we first tried to run the 10th degree. FIXME: explain this further.
 - Remove conservative field smoothing. (Aidan has fixed this in CICE mainline). 
 
 ## Run the model!
@@ -93,7 +93,7 @@ mpirun -np 2698 $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x \
 
 ## Check output
 
-With the various debugging options turned on the models will have a large amount of output in a multitude of different files. Here's a brief description of each:
+With debugging options switched on the models produce a large amount of output in a multitude of different files. Here's a brief description of each:
 
 - accessom.out: this is stdout and stderr from all models combined together. This is the first place to look for model status, errors etc. 
 - iceout<number>: these are per-PE output files from CICE. Generally it contains output from the coupling interfaces and ACCESS-OM specific parts of CICE. 
