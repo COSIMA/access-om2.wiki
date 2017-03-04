@@ -8,7 +8,7 @@ The CICE build is grid and processor tile resolution dependent. To support our c
 
 In ACCESS-OM CICE uses a grid tiling layout called SlenderX2 (details can be found in the [CICE manual](http://csdms.colorado.edu/w/images/CICE_documentation_and_software_user's_manual.pdf) and [Performance analysis](http://www.cesm.ucar.edu/events/workshops/ws.2012/presentations/sewg/craig.pdf). This setting tells CICE which PEs are responsible for which grid points. When setting the number of PEs it's important to make sure that the number of PEs in the x,y directions equally divides the resolution on that axis. So, for example, with the 1440x1080 grid we used 96x2 PEs. However the same number of PEs cannot be used for the 3600x2700 grid because 96 is not a factor of 3600.   
 
-To further complicate matters, it makes sense for the total number of CICE PEs to be a multiple of 16 because this is the size of the Raijin nodes. Another major consideration is to give CICE sufficient compute resources so that it is not slower than MOM. For the time being we ignore performance considerations and set the CICE processor layout to 2x144. 
+To further complicate matters, it makes sense for the total number of CICE PEs to be a multiple of 16 because this is the size of the Raijin nodes. Another major consideration is to give CICE sufficient compute resources so that it is not slower than MOM. For the time being we ignore performance considerations and set the CICE processor layout to 2x720. 
 
 ## Compile all models
 Instructions for this are [here](https://github.com/OceansAus/access-om). Note the special compile step for CICE at 0.1 degree resolution.
@@ -38,44 +38,58 @@ Broadly speaking the approach here is leave all ocean physics related options to
 Update the number of PEs used:
 ```
 &domain_nml
-    nprocs = 288
+    nprocs = 1440
 ```
-
-Change the timestep
 
 ## Setup OASIS configuration (namcouple)
 
 Various lines need to be changed in the OASIS namcouple file:
   - Make sure the names of the remapping weights files are correct. These are the lines beginning with `rmp_`. 
   - Update MOM and CICE resolutions. These are lines with numbers like `1440 1080` or `192 94`.
-  - Update the coupling timestep between ocean and ice.
-  - Update the lag between ice and atmosphere.
-  - Enable various kinds of debug output:
+  - Enable debug output: 
 
 ```
 $NLOGPRT
 2
 $END
 ```
+  - To print out field statistics use the `CHECKIN` and `CHECKOUT` options explained in the [OASIS manual](http://www.cerfacs.fr/oa4web/oasis3-mct_3.0/oasis3mct_UserGuide.pdf). 
 
-## Setup the runtime and timestep of all models
+## Setup the timestep and runtime of all models
+
+To begin with we start with a very short timestep of 100 seconds for the ocean and ice. The coupling timestep between these models also needs to be 100 seconds. 
+
+Changing this is a tricky step! There are not less than about 20 edits over 5 files! 
+
+1. There are 3 changes needed in `input.nml` used by the ocean. Change `dt_ocean`, `dt_cpl` and `dt_cpld`.
+2. In `input_ice.nml` change `dt_cpl_io` and `dt_cice`
+3. In `cice_in.nml` change `dt`
+4. In `input_atm.nml` change `dt_atm`
+5. In the namecouple change the 4th field of the top configuration line for all fields being passed between the ice and ocean (in both directions). Also change the `LAG=+` for all fields passed between the atmosphere and ice (in both directions).
+
+Inconsistencies in model timesteps will lead to very strange and hard to diagnose behaviour. For example deadlock, arcane OASIS error messages or even corrupted fields. 
+
+For the runtimes this needs to be set in seconds and of course be consistent across all models and the coupler. Any inconsistencies here will most likely lead to deadlock at the end of the run. 
+
+1. In `input.nml` set `days = 1` in `ocean_solo_nml`
+2. In `input_ice.nml`
 
 ## Other changes/fixes
 
-- Don't dump coupling fields, MOM crashes in the mpp_global ops.
-- Remove conservative field smoothing. (Aidan has fixed this in mainline). 
+- Don't dump coupling fields, MOM crashes in the mpp_global ops. This could be a known problem on Raijin. There were similar problems with MOM+SIS+FMS initialisation when we first tried to run the 10th degree.
+- Remove conservative field smoothing. (Aidan has fixed this in CICE mainline). 
 
 ## Run the model!
 
 ```{bash}
 cd $ACCESS_OM_DIR/01_deg
 mpirun -np 2698 $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x \
-: -np 244 $ACCESS_OM_DIR/src/cice4/build_access-om_3600x2700_288p/cice_access-om_3600x2700_288p.exe \
+: -np 1440 $ACCESS_OM_DIR/src/cice4/build_access-om_3600x2700_1440p/cice_access-om_3600x2700_1440p.exe \
 : -np 1 $ACCESS_OM_DIR/src/matm/build_nt62/matm_nt62.exe |& tee mom.out
 ```
 
 ## Check output 
 
-A successful 1 day run.
+## Future work
 
-A description of all the output files from the models and what they contain.
+This page highlights the 
