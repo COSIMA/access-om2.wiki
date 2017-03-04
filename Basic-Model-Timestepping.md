@@ -106,4 +106,4 @@ With the various debugging options turned on the models will have a large amount
 
 ## Future work
 
-This page highlights how convoluted and heterogenous the ACCESS-OM configuration can be. This makes using and developing the model very difficult, error prone and risky. Since the system is also large and complex finding the root cause of a problem is almost always time-consuming. The model is not user friendly. Future work would be to improve this. Such improvements will easily translate to higher scientific productivity. 
+This page highlights how convoluted and heterogenous the ACCESS-OM configuration can be. This makes using and developing the model very difficult, error prone and risky. Since the system is also large and complex finding the root cause of a problem is almost always time-consuming. The model is not user friendly and relies heavily on experts. Future work would be to improve this. Such improvements will easily translate to higher scientific productivity. 
