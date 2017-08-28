@@ -1,6 +1,6 @@
 The first step in coupling models together is the specification of their grids and generation of remapping weights files. The weights files are used by the coupler (OASIS3-MCT or [Tango](https://github.com/DoublePrecision/tango)) at runtime to transfer the coupling fields. 
 
-A collection of Python packages and tools have been developed to create the necessary grid specifications and weights files. The tools depend on Python3 and several scientific packages. [Anaconda](https://www.continuum.io/downloads) is the suggested Python distribution. Note that some of the commands on this page are computationally intensive and need a computer with more that 8Gb or RAM. 
+A collection of Python packages and tools have been developed to create the necessary grid specifications and weights files. The tools depend on Python3 and several scientific packages. [Anaconda](https://www.continuum.io/downloads) is the suggested Python distribution. Note that some of the commands on this page are computationally intensive and need a computer with more than 8Gb of RAM. 
 
 ```bash
 git clone --recursive https://github.com/DoublePrecision/oasis-grids.git
