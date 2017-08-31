@@ -31,19 +31,31 @@ Run the model as you would normally with payu run logging enabled. It might be n
 When the model is at a point where changes need to be contributed back it is necessary to create a new branch with a clean commit history. The recommended steps are:
 
 * Checkout the master branch and get latest updates:
+
     git checkout master
     git pull
+
 * Create a new branch, e.g.
+
     git branch clean
     git checkout clean
+
 * Determine which files have changed in the run directory compared to the master branch
+
     git diff run master
+
 * Get updated files from the run config into the clean branch, do this for each filename. 
+
     git checkout run <filename>
     git add <filename>
+
 * Commit changes to the clean branch. Depending on changes and what users wish to do, do one commit for all the changes, or commit for each changed file
+
     git commit -m "Commit message"
+
 * Push clean branch back to forked repo
+
     git push origin new
+
 * Issue a [pull request from the new branch back to the upstream repo](https://help.github.com/articles/creating-a-pull-request-from-a-fork/)
 
