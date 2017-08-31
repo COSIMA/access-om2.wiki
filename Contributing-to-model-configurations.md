@@ -14,7 +14,8 @@ Navigate to the GitHub page for the model configuration to which you wish to con
 
 Navigate to the GitHub page for the fork made above and [clone it](https://help.github.com/articles/cloning-a-repository/).
 
-Add the original OceansAus repository as a remote:
+Add the original OceansAus model configuration repository that was forked **from** as a remote. In this case it is called upstream:
+
     git remote add upstream <url>
 
 ## 4. Run and test configuration
@@ -44,18 +45,21 @@ Determine which files have changed in the run directory compared to the master b
 
     git diff run master
 
-Get updated files from the run config into the clean branch, do this for each filename. 
+Get updated files from the run branch into the clean branch, do this for each file: 
 
-    git checkout run <filename>
-    git add <filename>
+    git checkout run <file>
+    git add <file>
 
-Commit changes to the clean branch. Depending on changes and what users wish to do, do one commit for all the changes, or commit for each changed file
+Commit changes to the clean branch. 
 
     git commit -m "Commit message"
+
+Depending on changes and what users wish to do one commit for all the changes may suffice, or separate commits after each changed file is staged (the "add" command).
 
 Push clean branch back to forked repo
 
     git push origin new
 
-Issue a [pull request from the new branch on your fork back to the upstream repo](https://help.github.com/articles/creating-a-pull-request-from-a-fork/)
+Issue a [pull request from the clean branch on your fork back to the upstream repo](https://help.github.com/articles/creating-a-pull-request-from-a-fork/).
 
+Please remember that these commits will be to a shared model configuration which should be suitable for anyone to use. For this reason please do not commit anything that uses hard-coded paths to files, or references specific project IDs. In particular be very careful when committing `config.yaml` files. Any changes should be of universal benefit, not specific to one configuration.
