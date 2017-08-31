@@ -57,5 +57,5 @@ Push clean branch back to forked repo
 
     git push origin new
 
-Issue a [pull request from the new branch back to the upstream repo](https://help.github.com/articles/creating-a-pull-request-from-a-fork/)
+Issue a [pull request from the new branch on your fork back to the upstream repo](https://help.github.com/articles/creating-a-pull-request-from-a-fork/)
 
