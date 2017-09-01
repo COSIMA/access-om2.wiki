@@ -58,7 +58,7 @@ Depending on changes and what users wish to do one commit for all the changes ma
 
 Push clean branch back to forked repo
 
-    git push origin new
+    git push origin clean
 
 Issue a [pull request from the clean branch on your fork back to the upstream repo](https://help.github.com/articles/creating-a-pull-request-from-a-fork/).
 
