@@ -25,7 +25,7 @@ Create a new branch and check it out, e.g.
     git branch run
     git checkout run
 
-where 'run' is a descriptive name you give for this configuration. Run the model as you would normally with payu run logging enabled (i.e. put 'runlog: True' at the end of config.yaml). It might be necessary to alter the path to the executable when there are code updates.
+where 'run' is a descriptive name you give for this configuration. Run the model as you would normally with payu run logging enabled (i.e. put 'runlog: True' at the end of config.yaml). It might be necessary to use hashexe.sh to alter the path to the executable when there are code updates.
 
 ## 5. Contributing changes back
 
