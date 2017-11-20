@@ -20,12 +20,12 @@ Add the original OceansAus model configuration repository that was forked **from
 
 ## 4. Run and test configuration
 
-Create a new branch and check it out, e.g.
+Create a new branch for each experiment and check it out, e.g.
 
-    git branch run
-    git checkout run
+    git branch expt
+    git checkout expt
 
-where 'run' is a descriptive name you give for this configuration. Run the model as you would normally with payu run logging enabled (i.e. put 'runlog: True' at the end of config.yaml). It might be necessary to use hashexe.sh to alter the path to the executable when there are code updates.
+where 'expt' is a descriptive name you give for this configuration. Run the model as you would normally with payu run logging enabled (i.e. put 'runlog: True' at the end of config.yaml). It might be necessary to use hashexe.sh to alter the path to the executable when there are code updates.
 
 ## 5. Contributing changes back
 
@@ -41,13 +41,13 @@ Create a new branch, e.g.
     git branch clean
     git checkout clean
 
-Determine which files have changed in the run directory compared to the master branch
+Determine which files have changed in the expt branch compared to the master branch
 
-    git diff run master
+    git diff expt master
 
-Get updated files from the run branch into the clean branch, do this for each file: 
+Get updated files from the expt branch into the clean branch, do this for each file: 
 
-    git checkout run <file>
+    git checkout expt <file>
     git add <file>
 
 Commit changes to the clean branch. 
