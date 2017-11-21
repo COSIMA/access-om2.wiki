@@ -3,17 +3,29 @@ The first step in coupling models together is the generation of remapping weight
 
 ## ESMFRegridWeightGen 
 
-For the 1 and 0.25 degree ACCESS-OM configurations OASIS3-MCT/SCRIP has always been used to generate the remapping weights. This approach does not scale well. At 1 deg the generation step takes several minutes, at 0.25 deg it takes 5-6 hours. Working with a 0.1 degree grid will be impractical.
+For the 1 and 0.25 degree ACCESS-OM configurations OASIS3-MCT/SCRIP has always been used to generate the remapping weights. This approach does not scale well. At 1 deg the generation step takes several minutes, at 0.25 deg it takes 5-6 hours. This approach will be impractical for a 0.1 degree grid .
 
-Fortunately [ESMF](https://www.earthsystemcog.org/projects/regridweightgen/) can be used instead. It supports multiprocessing and outputs weights files in a format that OASIS can use during runtime. In effect we are just replacing the SCRIP part of OASIS with ESMF.
+Fortunately [ESMF](https://www.earthsystemcog.org/projects/regridweightgen/) can be used instead. It supports multiprocessing and outputs weights files in a format that OASIS can use during runtime. In effect we are just replacing the SCRIP part of OASIS with ESMF. Furthermore the latest versions also support higher order interpolation schemes. 
 
 A tool, make_remap_weights, is included within the ACCESS-OM2 repository that uses ESMF to create weights files.
 
-In order to run this an installations of MPI is recommended and ESMF_RegridWeightGen is needed. On raijin this is satisfied with the modules loaded earlier. Alternatively, on Ubuntu or Debian system, ESMF_RegridWeightGen can be built using a script provided in the oasis-grids repository:
+At the time of writing it is necessary to use a development snapshot of ESMF since there is currently no release version that supports the 2nd order conservative remapping scheme. On raijin this is done with:
 
 ```
-cd contrib
-./build_esmf.sh
+cd $ACCESS_OM_DIR/tools/contrib
+./build_esmf_on_raijin.sh
+```
+
+Then request a largish interactive qsub job.
+
+```
+qsub -I -P x77 -v DISPLAY -q express -l ncpus=1008,mem=2000Gb,walltime=5:00:00,jobfs=100GB
+```
+
+Within this job run:
+
+```
+time ./make_remap_weights.py /short/x77/nah599/access-om2/input/ /g/data1/ua8/JRA55-do/RYF/v1-3/ --npes 1008
 ```
 
 ## Comparison of OASIS3-MCT/SCRIP and ESMF weight files
