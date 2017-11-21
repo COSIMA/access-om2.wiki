@@ -3,5 +3,18 @@ This page records the timestep sequence found to successfully spin up various co
 These can be obtained via (for example)
 ```
 cd /g/data3/hh5/tmp/cosima/access-om2-025/025deg_jra55_ryf_spinup7
-for file in output*; do grep -m 1 -A 2 years: "$file"/config.yaml | tr -s '\n' ', '; grep -m 1 timestep: "$file"/config.yaml; done
+echo "## $PWD"; echo -e '| years | months | days | timestep |\n| --- | --- | --- | --- |'; for file in output*; do echo -n '|'; grep -m 1 -A 2 years: "$file"/config.yaml | tr -s '\n' '| '; grep -m 1 timestep: "$file"/config.yaml | tr '\n' ' '; echo '|'; done
 ```
+
+## /g/data3/hh5/tmp/cosima/access-om2-025/025deg_jra55_ryf_spinup7
+| years | months | days | timestep |
+| --- | --- | --- | --- |
+| years: 1| months: 0| days: 0|      timestep: 600 |
+| years: 1| months: 0| days: 0|      timestep: 600 |
+| years: 1| months: 0| days: 0|      timestep: 900 |
+| years: 1| months: 0| days: 0|      timestep: 900 |
+| years: 1| months: 0| days: 0|      timestep: 1350 |
+| years: 1| months: 0| days: 0|      timestep: 1800 |
+| years: 1| months: 0| days: 0|      timestep: 1800 |
+| years: 1| months: 0| days: 0|      timestep: 1800 |
+
