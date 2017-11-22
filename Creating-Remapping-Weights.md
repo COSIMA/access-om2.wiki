@@ -56,7 +56,7 @@ The OASIS3-MCT/SCRIP error looks high. It might be worth further investigation i
 
 ## Test status
 
-Remapping weight creation and remapping error are tested by[ARCCSS Jenkins](https://accessdev.nci.org.au/jenkins/job/ACCESS-OM2/job/remapping/)
+Remapping weight creation and remapping error are tested by [ARCCSS Jenkins](https://accessdev.nci.org.au/jenkins/job/ACCESS-OM2/job/remapping/)
 
 ## Summary
 
