@@ -18,6 +18,15 @@ echo "## $PWD"; echo -e '| run | years | months | days | timestep |\n| --- | ---
 | output006 | years: 1| months: 0| days: 0| timestep: 1800 |
 | output007 | years: 1| months: 0| days: 0| timestep: 1800 |
 
+## /g/data3/hh5/tmp/cosima/access-om2-025/025deg_jra55v13_ryf8485_spinup_A
+| run | years | months | days | timestep |
+| --- | --- | --- | --- | --- |
+| output000 | years: 1| months: 0| days: 0| timestep: 1800 |
+| output001 | years: 1| months: 0| days: 0| timestep: 1800 |
+| output002 | years: 1| months: 0| days: 0| timestep: 1800 |
+| output003 | years: 1| months: 0| days: 0| timestep: 1800 |
+| output004 | years: 1| months: 0| days: 0| timestep: 1800 |
+| output005 | years: 1| months: 0| days: 0| timestep: 1800 |
 
 ## /g/data3/hh5/tmp/cosima/access-om2/1deg_jra55v13_ryf0304_spinup_A
 | run | years | months | days | timestep |
