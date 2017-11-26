@@ -6,6 +6,12 @@ cd /g/data3/hh5/tmp/cosima/access-om2-025/025deg_jra55_ryf_spinup7
 echo "## $PWD"; echo -e '| run | years | months | days | timestep |\n| --- | --- | --- | --- | --- |'; for file in output*; do echo -n "| $file |"; grep -m 1 -A 2 years: "$file"/config.yaml | tr -s '\n' '| '; grep -m 1 timestep: "$file"/config.yaml | tr -s '\n' ' '; echo '|'; done
 ```
 
+## /g/data3/hh5/tmp/cosima/access-om2-01/01deg_jra55v13_ryf8485_spinup2
+| run | years | months | days | timestep |
+| --- | --- | --- | --- | --- |
+| output000 | years: 0| months: 2| days: 0| timestep: 300 |
+| output001 | years: 0| months: 2| days: 0| timestep: 300 |
+
 ## /g/data3/hh5/tmp/cosima/access-om2-025/025deg_jra55_ryf_spinup7
 | run | years | months | days | timestep |
 | --- | --- | --- | --- | --- |
