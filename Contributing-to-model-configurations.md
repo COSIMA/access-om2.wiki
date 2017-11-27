@@ -1,3 +1,5 @@
+# **CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
+
 Each of the ACCESS-OM2 model configurations are in separate repositories.
 
 To contribute changes to a model configuration follow these steps:
