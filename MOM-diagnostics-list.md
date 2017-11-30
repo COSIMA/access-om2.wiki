@@ -2,8 +2,11 @@
 
 ## Background
 
-A comprehensive tabulation of MOM diagnostics does not exist. A script to generate such a list is offered on p413 of
-S. M. Griffies "Elements of the Modular Ocean Model (MOM) 5 (2012 release with updates)" [Technical Report 7, NOAA/Geophysical Fluid Dynamics Laboratory Ocean Group, February 2012] but this does not deal well with diagnostic registrations that span multiple lines. The list offered here is more complete, but not without its own problems. Hopefully it will be of some use.
+A comprehensive tabulation of MOM diagnostics does not exist. 
+
+A set of Unix commands to generate such a list is offered on p413 of S. M. Griffies "Elements of the Modular Ocean Model (MOM) 5 (2012 release with updates)" [Technical Report 7, NOAA/Geophysical Fluid Dynamics Laboratory Ocean Group, February 2012] but this does not deal well with diagnostic registrations that span multiple lines. 
+
+The list offered here is more complete, but not without its own problems. Hopefully it will be of some use.
 
 ## Caveats
 
