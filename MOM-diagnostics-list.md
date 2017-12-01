@@ -1,5 +1,3 @@
-# MOM diagnostics list
-
 ## The list
 [MOM_diags.txt](https://github.com/OceansAus/access-om2/blob/master/MOM_diags.txt)
 
