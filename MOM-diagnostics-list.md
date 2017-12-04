@@ -22,7 +22,7 @@ e:   id_yflux_adv_int_z ( n ) = register_diag_field ( 'ocean_model' , trim ( t_p
 (we are working on dealing with that case)
 
 ## How the list was generated
-The diag list was produced by [marshallward](https://github.com/marshallward) using [flint](https://github.com/marshallward/flint) to parse the entire MOM codebase via this script (named `parse.py`):
+The diag list was produced by [Marshall Ward](https://github.com/marshallward) using [flint](https://github.com/marshallward/flint) to parse the entire MOM codebase via this script (named `parse.py`):
 ```
    from flint.project import Project
 
