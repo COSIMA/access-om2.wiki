@@ -12,6 +12,39 @@ echo "## $PWD"; echo -e '| run | years | months | days | timestep |\n| --- | ---
 | output000 | years: 0| months: 2| days: 0| timestep: 300 |
 | output001 | years: 0| months: 2| days: 0| timestep: 300 |
 
+## /g/data3/hh5/tmp/cosima/access-om2-01/01deg_jra55v13_ryf8485_spinup6
+| run | years | months | days | timestep |
+| --- | --- | --- | --- | --- |
+| output000 | years: 0| months: 2| days: 0| timestep: 300 |
+| output001 | years: 0| months: 2| days: 0| timestep: 300 |
+| output002 | years: 0| months: 2| days: 0| timestep: 300 |
+| output003 | years: 0| months: 2| days: 0| timestep: 300 |
+| output004 | years: 0| months: 2| days: 0| timestep: 300 |
+| output005 | years: 0| months: 2| days: 0| timestep: 300 |
+| output006 | years: 0| months: 2| days: 0| timestep: 300 |
+| output007 | years: 0| months: 2| days: 0| timestep: 300 |
+| output008 | years: 0| months: 2| days: 0| timestep: 300 |
+| output009 | years: 0| months: 2| days: 0| timestep: 300 |
+| output010 | years: 0| months: 2| days: 0| timestep: 300 |
+| output011 | years: 0| months: 2| days: 0| timestep: 300 |
+| output012 | years: 0| months: 2| days: 0| timestep: 300 |
+| output013 | years: 0| months: 2| days: 0| timestep: 300 |
+| output014 | years: 0| months: 2| days: 0| timestep: 300 |
+| output015 | years: 0| months: 1| days: 0| timestep: 240 |
+| output016 | years: 0| months: 1| days: 0| timestep: 240 |
+| output017 | years: 0| months: 1| days: 0| timestep: 240 |
+| output018 | years: 0| months: 1| days: 0| timestep: 240 |
+| output019 | years: 0| months: 2| days: 0| timestep: 300 |
+| output020 | years: 0| months: 2| days: 0| timestep: 300 |
+| output021 | years: 0| months: 2| days: 0| timestep: 300 |
+| output022 | years: 0| months: 2| days: 0| timestep: 300 |
+| output023 | years: 0| months: 1| days: 0| timestep: 240 |
+| output024 | years: 0| months: 1| days: 0| timestep: 240 |
+| output025 | years: 0| months: 2| days: 0| timestep: 300 |
+| output026 | years: 0| months: 2| days: 0| timestep: 300 |
+| output027 | years: 0| months: 2| days: 0| timestep: 450 |
+| output028 | years: 0| months: 2| days: 0| timestep: 450 |
+
 ## /g/data3/hh5/tmp/cosima/access-om2-025/025deg_jra55_ryf_spinup7
 | run | years | months | days | timestep |
 | --- | --- | --- | --- | --- |
