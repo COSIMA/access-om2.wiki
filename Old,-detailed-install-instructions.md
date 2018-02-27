@@ -3,7 +3,6 @@ For a new install:
 cd /short/${PROJECT}/${USER}
 git clone --recursive https://github.com/OceansAus/access-om2.git
 cd access-om2
-./install.sh
 ```
 
 or if you have an existing download and would like to update to the latest version:
