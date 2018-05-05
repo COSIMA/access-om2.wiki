@@ -1,5 +1,5 @@
 ## The list
-is here: [MOM_diags.txt](https://github.com/OceansAus/access-om2/blob/master/MOM_diags.txt)
+is here: [MOM_diags.txt](https://github.com/OceansAus/access-om2/blob/master/MOM_diags.txt) (best viewed as "raw").
 
 ## Background
 
