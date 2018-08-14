@@ -7,7 +7,7 @@ For example, continuing with interannual forcing after spinning up with repeat-y
 4. check that `atmosphere/forcing.json` specifies the right forcing files
 5. check/fix `forcing_start_date` and `forcing_end_date` in `accessom2.nml`
 6. make a directory for the new experiment's output and restarts in `access-om2/archive`, copy the restart directory you want to start from there, and rename it to `restart000`
-7. 
+7. cd to the cloned control directory and create a symlink called `archive` that links to the directory in `access-om2/archive` you just made above
 7. check/fix `FORCING_CUR_DATE` and `EXP_CUR_DATE ` in `archive/restart000/accessom2_restart.nml`
 8. check/fix calendar and current model time in `archive/restart000/ocean/ocean_solo.res`
 
