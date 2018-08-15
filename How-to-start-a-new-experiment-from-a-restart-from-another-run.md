@@ -12,6 +12,8 @@ For example, continuing with interannual forcing after spinning up with repeat-y
 9. check/fix `FORCING_CUR_DATE` and `EXP_CUR_DATE ` in `archive/restart000/accessom2_restart.nml`
 10. check/fix calendar and current model time in `archive/restart000/ocean/ocean_solo.res`
 
-get restart and rename
+For the first run you'll need to set `use_restart_time = .false.` in `ice/cice_in.nml`.
 
-Check `atmosphere/log/matmxx.pe00000.log` to see if the correct forcing files are being read.
+After the first run you'll need to set `use_restart_time = .true.` in `ice/cice_in.nml`.
+
+Check `archive/output*/atmosphere/log/matmxx.pe00000.log` to see if the correct forcing files are being read. Also check that `archive/output*/ice/OUTPUT` file dates are correct and that `archive/output*/ocean/time_stamp.out` is correct.
