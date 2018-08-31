@@ -2,7 +2,7 @@
 
 ACCESS-OM2 is the name given to [model configurations](http://cosima.org.au/index.php/models/) developed by the [Consortium for Ocean-Sea Ice Modelling in Australia (COSIMA)](http://cosima.org.au/)
 
-## How do I compile and run ACCESS-OM?
+## How do I compile and run ACCESS-OM2?
 
 There are [instructions to get the model time-stepping](https://github.com/OceansAus/access-om2/wiki/Basic-Model-Timestepping)
 
