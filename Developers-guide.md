@@ -1,4 +1,10 @@
-# Release history
+# Developers guide
+
+## Testing
+
+These models and the standard experiments are tested routinely. The test status can be seen here: https://accessdev.nci.org.au/jenkins/job/ACCESS-OM2/
+
+## Release history
 
 1. pre-release: 5a1f28d56ab06c12a495c21af10cb55913bdba0b
 2. pre-release bugfix: 8fe4429a46de61c27b74736300cad5998cdc9836
