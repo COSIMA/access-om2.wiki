@@ -25,13 +25,13 @@
 
 **[[Developer's Guide|Developers-guide]]**
 
-* [[Testing|Testing]]
-* [[Release history|Release-history]]
+* [[Testing|Developers-guide#Testing]]
+* [[Release history|Developers-guide#Release-history]]
 
 **[[Technical Documentation]]**
 
-* [[MOM ocean diagnostics|MOM-diagnostics-list]]
-* [[Spinup timestep sequences|Spinup-timestep-sequences]]
-* [[Creating remapping weights|Creating-remapping-weights]]
+* [[Creating remapping weights|Technical-documentation#Creating-remapping-weights]]
+* [[MOM ocean diagnostics|Technical-documentation#MOM-diagnostics-list]]
+* [[Spinup timestep sequences|Technical-documentation#Spinup-timestep-sequences]]
 
 **[[FAQ]]**
