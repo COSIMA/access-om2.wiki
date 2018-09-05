@@ -1,4 +1,27 @@
-# Prerequisites
+# Getting Started
+
+## Quick start
+
+The following 8 steps will run the 0.25 degree JRA55 RYF experiment.
+
+```{bash}
+cd /short/${PROJECT}/${USER}/
+mkdir -p access-om2/control
+cd access-om2/control
+git clone https://github.com/OceansAus/025deg_jra55_ryf.git
+cd 025deg_jra55_ryf
+```
+
+Edit the `shortpath` line in the `config.yaml` to reflect your ${PROJECT}. Then:
+
+```{bash}
+module load payu/dev
+payu run
+```
+
+It may be necessary to add the `module load payu/dev' to your .bashrc
+
+## Prerequisites
 
 The ACCESS-OM2 depends on the following software:
 
@@ -8,7 +31,7 @@ The ACCESS-OM2 depends on the following software:
 * an MPI implementation such as OpenMPI.
 * Python and [pytest](https://docs.pytest.org) to run the tests (optional).
 
-# Install
+## Downloading the source
 
 **CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
 
@@ -44,6 +67,8 @@ setenv ACCESS_OM_DIR `pwd`
 setenv OASIS_ROOT $ACCESS_OM_DIR/src/oasis3-mct/
 ```
 
+## Downloading input data
+
 The next step is to create the 'lab' by downloading experiment input data and creating directories.
 ```{bash}
 ./get_input_data.py
@@ -55,18 +80,18 @@ cp /short/public/access-om2/input_b8053e87.tar.gz ./
 tar zxvf input_b8053e87.tar.gz
 ```
 
-# Compile
+## Compiling the models
 
 Now to build each model. There are several ways to do this. 
 
-## The easy way
+### The easy way
 The easiest is simply
 ```{bash}
 ./install.sh
 ```
 which should will build and install all models, at 1, 1/4 and 1/10th degree resolution, with JA55 forcing. You can then skip to the "Run" section below.
 
-## With payu (currently not working)
+### With payu (currently not working)
 Alternatively, if you have [pytest](https://docs.pytest.org) available, it can compile all models, at 1, 1/4 and 1/10th degree resolution. This is the easiest option if available.
 
 On NCI you can load pytest with: 
@@ -81,7 +106,7 @@ python -m pytest test/test_build.py
 ```
 You can then skip to the "Pre-run setup and checks" section below.
 
-## The hard way
+### The hard way
 Otherwise, the models can be build individually. Start with OASIS because it is needed by the others:
 
 ```
@@ -119,7 +144,7 @@ cd $ACCESS_OM_DIR/src/matm
 make jra55
 ```
 
-# Pre-run setup and checks:
+## Pre-run setup and checks
 You should skip this if you built the model using `install.sh`.
 
 First check that the executables exist:
@@ -175,7 +200,8 @@ cp $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x $ACCESS_OM_DIR/bin/
 cp $ACCESS_OM_DIR/src/matm/build_nt62/matm_nt62.exe $ACCESS_OM_DIR/bin/matm_nt62_b3a80f3b.exe
 ```
 
-# Run
+## Running a test case
+
 [payu](http://payu.readthedocs.io)  needs to be available. On NCI you just do:
 ```{bash}
 module load payu
@@ -213,7 +239,7 @@ Output will be stored in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/archive` if the 
 
 If the run crashes you can find diagnostics in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/access-om2.err` and any output from the run will be in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/work`. To rerun after a crash, do `payu sweep` before `payu run` to clear out all the debris from the crash.
 
-# Use a git branch for each experiment 
+### Use a git branch for each experiment 
 
 Each experiment can be assigned a separate git branch via
 ```

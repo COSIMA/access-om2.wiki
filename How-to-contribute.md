@@ -1,18 +1,33 @@
-# **CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
+# How to Contribute
+
+## How to update this wiki
+
+The wiki attached to a public repository can be edited by anyone. Just navigate to the page you wish to edit and click on the 'edit' button on the top right hand side.
+
+## Understanding the repository layout
+
+This project is arranged into several repositories that are linked together using git [[submodules|http://git-scm.com/docs/git-submodule]]. The access-om2 repository is the parent, with other repositories embedded within it. The parent repository also contains experiment configurations and regression tests.
+
+When you clone access-om2, the matching versions of MOM5, CICE and libaccessom2 are known by git and can be downloaded also.
+
+## Contributing changes to the accessom2 repository
+
+**CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
 
 Each of the ACCESS-OM2 model configurations are in separate repositories.
 
 To contribute changes to a model configuration follow these steps:
 
-## 1. Create GitHub account
+
+### 1. Create GitHub account
 
 If you do not already have an account on GitHub, [follow the instructions to create one](https://help.github.com/articles/signing-up-for-a-new-github-account/).
 
-## 2. Fork repository
+### 2. Fork repository
 
 Navigate to the GitHub page for the model configuration to which you wish to contribute, and [fork it](https://help.github.com/articles/fork-a-repo/).
 
-## 3. Clone repository
+### 3. Clone repository
 
 Navigate to the GitHub page for the fork made above and [clone it](https://help.github.com/articles/cloning-a-repository/).
 
@@ -20,7 +35,7 @@ Add the original OceansAus model configuration repository that was forked **from
 
     git remote add upstream <url>
 
-## 4. Run and test configuration
+### 4. Run and test configuration
 
 Create a new branch for each experiment and check it out, e.g.
 
@@ -29,7 +44,7 @@ Create a new branch for each experiment and check it out, e.g.
 
 where 'expt' is a descriptive name you give for this configuration. Run the model as you would normally with payu run logging enabled (i.e. put 'runlog: True' at the end of config.yaml). It might be necessary to use hashexe.sh to alter the path to the executable when there are code updates.
 
-## 5. Contributing changes back
+### 5. Contributing changes back
 
 When the model is at a point where changes need to be contributed back it is necessary to create a new branch with a clean commit history. The recommended steps are:
 

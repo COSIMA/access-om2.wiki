@@ -1,3 +1,6 @@
+# COSIMA Cookbook
+
+## Integrating with COSIMA cookbook
 
 Here's how you can automatically copy your model output to `/g/data3/` to make it available for analysis via the [COSIMA Cookbook](http://cosima-cookbook.readthedocs.io/en/latest).
 

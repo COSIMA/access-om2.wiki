@@ -1,19 +1,21 @@
+# Tutorials
+
 This section describes the steps taken to get the model to timestep. The goal is to get it ticking over, producing checksums and completing a single day run. The checksums can then be used to ensure there are no regressions when code changes are made later in the development.  
 
-## Set up a ACCESS-OM experiment
+## Creating a new experiment
 The new workspace is based on the [ACCESS-OM run instructions](https://github.com/OceansAus/access-om). Hereafter the environment variable $ACCESS_OM_DIR refers to the top-level directory of the access-om repository checkout.
  
-## Configure CICE build 
+### Configure CICE build
 The CICE build is grid and processor tile resolution dependent. To support our change of grid resolution (and subsequent processor resolution) the build configuration needs to be extended. Options are added to $ACCESS_OM_DIR/src/cice4/bld/build.sh and a new config if placed in $ACCESS_OM_DIR/src/cice4/ which specifies the number of PEs to use in x and y directions. 
 
 In ACCESS-OM CICE uses a grid tiling layout called SlenderX2 (details can be found in the [CICE manual](http://csdms.colorado.edu/w/images/CICE_documentation_and_software_user's_manual.pdf) and [Performance analysis](http://www.cesm.ucar.edu/events/workshops/ws.2012/presentations/sewg/craig.pdf)). This setting tells CICE which PEs are responsible for which grid points. When configuring SlenderX2 it's important to make sure that the number of PEs in the x,y directions equally divides the resolution on that axis. So, for example, with the 1440x1080 grid we used 96x2 PEs. However the same number of PEs cannot be used for the 3600x2700 grid because 96 is not a factor of 3600.   
 
 To further complicate matters, it makes sense for the total number of CICE PEs to be a multiple of 16 because this is the Raijin node size. Another major consideration is to give CICE sufficient compute resources so that it is not slower than MOM. For the time being we ignore performance considerations and set the CICE processor layout to 2x720. 
 
-## Compile all models
+### Compile all models
 Instructions for this are [here](https://github.com/OceansAus/access-om). Note the special compile step for CICE at 0.1 degree resolution.
 
-## Create new model input
+### Create new model input
 Input for all models needs to be collected together and placed in $ACCESS_OM_DIR/input/01deg. 
   - The MOM inputs are taken from [this MOM+SIS configuration](https://github.com/aidanheerdegen/mom01v5_kds75.git). 
   - The MATM inputs can be copied from the 1 or 0.25 degree ACCESS-OM configuration, e.g at $ACCESS_OM_DIR/input/025deg. 
@@ -29,11 +31,11 @@ cd ../
 python -m test -m accessom test/test_remap.py
 ```
 
-## Setup MOM configuration (input.nml)
+### Setup MOM configuration (input.nml)
 
 Broadly speaking the approach here is leave all ocean physics related options to be the same as for the MOM+SIS 0.1 degree config, remove all MOM+SIS coupling and SIS (ice) options, and add all ACCESS-OM coupling and time management options from the 0.25 degree ACCESS-OM MOM input.nml. The fresh water treatment also needs to be the same as for ACCESS-OM. 
 
-## Setup CICE configuration (cice_in.nml)
+### Setup CICE configuration (cice_in.nml)
 
 Update the number of PEs used:
 ```
@@ -41,7 +43,7 @@ Update the number of PEs used:
     nprocs = 1440
 ```
 
-## Setup OASIS configuration (namcouple)
+### Setup OASIS configuration (namcouple)
 
 Various changes are needed in the OASIS namcouple file:
   - Make sure the names of the remapping weights files are correct. These are the lines beginning with `rmp_`. 
@@ -55,7 +57,7 @@ $END
 ```
   - To print out field statistics use the `CHECKIN` and `CHECKOUT` options explained in the [OASIS manual](http://www.cerfacs.fr/oa4web/oasis3-mct_3.0/oasis3mct_UserGuide.pdf). 
 
-## Setup the timestep and runtime of all models
+### Setup the timestep and runtime of all models
 
 To begin with we start with a very short timestep of 100 seconds for the ocean and ice. The coupling timestep between these models also needs to be 100 seconds. 
 
@@ -77,12 +79,12 @@ For the runtimes this needs to be set in seconds and of course be consistent acr
 4. In `input_atm.nml` set `runtime = 86400`
 5. In the `namcouple` set `$RUNTIME` to 86400
 
-## Other changes/fixes
+### Other changes/fixes
 
 - Don't dump coupling fields, MOM crashes in the mpp_global ops. This could be a known problem on Raijin. There were similar problems with MOM+SIS+FMS initialisation when we first tried to run the 10th degree. FIXME: explain this further.
 - Remove conservative field smoothing. (Aidan has fixed this in CICE mainline). 
 
-## Run the model!
+### Run the model!
 
 ```{bash}
 cd $ACCESS_OM_DIR/01_deg
@@ -91,7 +93,7 @@ mpirun -np 2698 $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x \
 : -np 1 $ACCESS_OM_DIR/src/matm/build_nt62/matm_nt62.exe |& tee accessom.out
 ```
 
-## Check output
+### Check output
 
 With debugging options switched on the models produce a large amount of output in a multitude of different files. Here's a brief description of each:
 
@@ -103,7 +105,4 @@ With debugging options switched on the models produce a large amount of output i
 - nout.000000: a central output from OASIS. Somtimes OASIS errors get printed here. 
 - ice_diag.d and ice_diag_out: diagnostic output from CICE.
 - logfile.000000.out: a record of all namelist options read in by MOM.
-
-## Future work
-
 

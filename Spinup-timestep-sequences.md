@@ -1,3 +1,6 @@
+
+# Spinup timestep sequences
+
 This page records the timestep sequence found to successfully spin up various configurations of ACCESS-OM2 and related models.
 
 These can be updated via (for example)

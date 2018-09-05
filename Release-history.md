@@ -1,3 +1,4 @@
+# Release history
 
 1. pre-release: 5a1f28d56ab06c12a495c21af10cb55913bdba0b
 2. pre-release bugfix: 8fe4429a46de61c27b74736300cad5998cdc9836
