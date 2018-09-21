@@ -1,9 +1,11 @@
 
-Welcome to **ACCESS-OM2**. ACCESS-OM2 is the name given to [model configurations](http://cosima.org.au/index.php/models/) developed by the [Consortium for Ocean-Sea Ice Modelling in Australia (COSIMA)](http://cosima.org.au/)
+Welcome to **ACCESS-OM2** &mdash a collection of [model configurations](http://cosima.org.au/index.php/models/) developed by the [Consortium for Ocean-Sea Ice Modelling in Australia (COSIMA)](http://cosima.org.au/).
 
 ## How to run ACCESS-OM2
 
-Start by reading the [[Getting Started\|Getting-started]] page. This includes a Quick start guide followed by more detailed instructions to build and run the model.
+Start by reading the [[Quick start\|Getting-started#quick-start]] guide. If you are using [raijin.nci.org.au](http://nci.org.au/systems-services/peak-system/raijin/) at the [NCI National Facility](http://nci.org.au/) then this should be all you need.
+
+More detailed instructions can be found on the [[Getting Started\|Getting-started] page.
 
 ## Getting help and reporting issues
 
