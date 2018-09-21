@@ -1,5 +1,5 @@
 
-Welcome to **ACCESS-OM2** --- a collection of [model configurations](http://cosima.org.au/index.php/models/) developed by the [Consortium for Ocean-Sea Ice Modelling in Australia (COSIMA)](http://cosima.org.au/).
+Welcome to **ACCESS-OM2** &mdash; a collection of [model configurations](http://cosima.org.au/index.php/models/) developed by the [Consortium for Ocean-Sea Ice Modelling in Australia (COSIMA)](http://cosima.org.au/).
 
 ## How to run ACCESS-OM2
 
