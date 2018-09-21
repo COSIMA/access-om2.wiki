@@ -1,11 +1,14 @@
-## What is ACCESS-OM2?
 
-ACCESS-OM2 is the name given to [model configurations](http://cosima.org.au/index.php/models/) developed by the [Consortium for Ocean-Sea Ice Modelling in Australia (COSIMA)](http://cosima.org.au/)
+Welcome to **ACCESS-OM2**. ACCESS-OM2 is the name given to [model configurations](http://cosima.org.au/index.php/models/) developed by the [Consortium for Ocean-Sea Ice Modelling in Australia (COSIMA)](http://cosima.org.au/)
 
-## How do I compile and run ACCESS-OM2?
+## How to run ACCESS-OM2
 
-There are [instructions to get the model time-stepping](https://github.com/OceansAus/access-om2/wiki/Basic-Model-Timestepping)
+Start by reading the [[Getting Started\|Getting-started]] page. This includes a Quick start guide followed by more detailed instructions to build and run the model.
 
-## How to I contribute back changes to model configurations?
+## Getting help and reporting issues
 
-Contributing changes to model configurations can be more difficult, as the commit history is often not clean when using the automated logging facility in payu. For this reason we have developed a [workflow for doing this](Contributing-to-model-configurations).
+For all help requests and error reports please create a "GitHub issue" at [ACCESS-OM2 issues](https://github.com/OceansAus/access-om2/issues).
+
+### For self-help
+
+Setting up and running the model is primarily supported via the [[ACCESS-OM2 wiki|Home]] (that you are already reading). _It is a "wiki" so feel free to correct and contribute_.
