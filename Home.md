@@ -5,7 +5,7 @@ Welcome to **ACCESS-OM2** &mdash; a collection of [model configurations](http://
 
 Start by reading the [[Quick start\|Getting-started#quick-start]] guide. If you are using [raijin.nci.org.au](http://nci.org.au/systems-services/peak-system/raijin/) at the [NCI National Facility](http://nci.org.au/) then this should be all you need.
 
-More detailed instructions can be found on the [[Getting Started\|Getting-started] page.
+More detailed instructions can be found on the [[Getting Started\|Getting-started]] page.
 
 ## Getting help and reporting issues
 
