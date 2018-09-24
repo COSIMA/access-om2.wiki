@@ -5,12 +5,10 @@
 **[[Getting Started]]**
 
 * [[Quick start|Getting-started#quick-start]]
-* [[Prerequisites|Getting-started#prerequisites]]
-* [[Download source|Getting-started#downloading-the-source-code-and-tools]]
-* [[Download data|Getting-started#downloading-input-data]]
-* [[Compile|Getting-started#compiling-the-models]]
-* [[Pre-run|Getting-started#pre-run-setup-and-checks]]
+* [[Downloading source|Getting-started#downloading-the-source-code-and-tools]]
+* [[Building|Getting-started#building-the-models]]
 * [[Run|Getting-started#running-a-test-case]]
+* [[Check output|Getting-started#checking-model-output]]
 
 **[[Tutorials]]**
 

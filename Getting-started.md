@@ -3,10 +3,9 @@ This page will help you to get to the point of running some basic test cases usi
 
   1. [Quick start for Raijin users](#quick-start)
   1. [Downloading source code](#downloading-source-code)
-  1. [Downloading input data](#downloading-input-data)
   1. [Building the models](#building-the-models)
   1. [Running a test case](#running-a-test-case)
-  1. [Checking your results](#checking-and-examining-your-results)
+  1. [Checking model output](#checking-model-output)
 
 ## Quick start
 
@@ -31,6 +30,8 @@ payu run
 ```
 
 This uses the [payu](https://github.com/marshallward/payu) workflow management tool to prepare the run and submit it as a job to the PBS job queue. See the [Raijin User Guide](https://opus.nci.org.au/display/Help/Raijin+User+Guide) to learn about job management.
+
+You can now skip to the end of this page: [Checking model output](#checking-and-examining-your-results).
 
 ### Standard test cases
 
@@ -70,17 +71,7 @@ export ACCESS_OM2_DIR=$(pwd)
 
 If you already have an existing download and would like to update to the latest version see the tutorial on [updating an experiment](Tutorials#updating-an-experiment).
 
-## Downloading input data
-
-The following will download input data for the standard experiments.
-```{bash}
-cd $ACCESS_OM2_DIR
-./get_input_data.py
-```
-
-The data is placed in the `$ACCESS_OM2_DIR/input/` directory.
-
-## Compiling the models
+## Building the models
 
 The easiest is simply
 ```{bash}
@@ -111,7 +102,7 @@ payu run -n N
 
 On NCI, status of submitted runs can be checked with `qstat -u ${USER}`.
 
-## Checking your results
+## Checking model output
 
 If the run is successful output is stored in `$EXP_DIR/archive`. The [payu documentation](http://payu.readthedocs.io/en/latest/design.html) provides and explanation of where run output is stored.
 
