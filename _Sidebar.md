@@ -1,7 +1,5 @@
 **[[Home]]**
 
-**[[About ACCESS-OM2]]**
-
 **[[Getting Started]]**
 
 * [[Quick start|Getting-started#quick-start]]
