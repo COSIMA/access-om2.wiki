@@ -51,9 +51,16 @@ With any of the following repositories:
 * https://github.com/OceansAus/01deg_jra55_ryf.git
 * https://github.com/OceansAus/01deg_jra55_iaf.git
 
+
+## Understanding the repository layout
+
+This project is arranged into several repositories that are linked together using git [[submodules|http://git-scm.com/docs/git-submodule]]. The access-om2 repository is the parent, with other repositories embedded within it. The parent repository also contains experiment configurations and regression tests.
+
+When you clone access-om2, the matching versions of MOM5, CICE and libaccessom2 are known by git and can be downloaded also.
+
 ## Downloading source code
 
-If you wish to build your own executables and have your own copy of the inputs then use the following instructions.
+If you wish to build your own executables then use the following instructions.
 
 To download the entire ACCESS-OM2 repository, including all of the configurations and source code:
 
@@ -85,7 +92,7 @@ which should will build executables for all models at all resolutions. The execu
 
 Each of the model configurations is run by [payu](https://github.com/marshallward/payu) from within its respective directory in `$ACCESS_OM2_DIR/control/`. The `config.yaml` within each of these subdirectories gives the PBS specification for the job, including executable names.
 
-You will need to edit `config.yaml` to set the `project:` and `shortpath:` settings appropriately.  If you have built your own executabls or wish to use your own input then it will also be necessary to modify the `exe:` and `input:` settings.  
+You will need to edit `config.yaml` to set the `project:` and `shortpath:` settings appropriately.  If you have built your own executabls or wish to use your own input then it will also be necessary to modify the `exe:` and `input:` settings.
 
 For example, to run the 1 degree JRA-55 RYF experiment:
 ```{bash}

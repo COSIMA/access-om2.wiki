@@ -1,4 +1,3 @@
-# COSIMA Cookbook
 
 ## Integrating with COSIMA cookbook
 

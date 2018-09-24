@@ -4,12 +4,6 @@
 
 The wiki attached to a public repository can be edited by anyone. Just navigate to the page you wish to edit and click on the 'edit' button on the top right hand side.
 
-## Understanding the repository layout
-
-This project is arranged into several repositories that are linked together using git [[submodules|http://git-scm.com/docs/git-submodule]]. The access-om2 repository is the parent, with other repositories embedded within it. The parent repository also contains experiment configurations and regression tests.
-
-When you clone access-om2, the matching versions of MOM5, CICE and libaccessom2 are known by git and can be downloaded also.
-
 ## Contributing changes to the accessom2 repository
 
 **CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
