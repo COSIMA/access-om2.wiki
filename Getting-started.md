@@ -1,252 +1,119 @@
-# Getting Started
+
+This page will help you to get to the point of running some basic test cases using ACCESS-OM2. It is divided into several sections:
+
+  1. [Quick start for Raijin users](#quick-start)
+  1. [Downloading source code](#downloading-source-code)
+  1. [Downloading input data](#downloading-input-data)
+  1. [Building the models](#building-the-models)
+  1. [Running a test case](#running-a-test-case)
+  1. [Checking your results](#checking-and-examining-your-results)
 
 ## Quick start
 
-The following 8 steps will run the 0.25 degree JRA55 RYF experiment.
+If you are using the [Raijin](http://nci.org.au/systems-services/peak-system/raijin/) supercomputer at [NCI](http://nci.org.au/) then you can use pre-built executables and the standard inputs.
 
+The following steps will run the 1 degree JRA55 RYF experiment.
+
+First download the experiment configuration:
 ```{bash}
 cd /short/${PROJECT}/${USER}/
 mkdir -p access-om2/control
 cd access-om2/control
-git clone https://github.com/OceansAus/025deg_jra55_ryf.git
-cd 025deg_jra55_ryf
+git clone https://github.com/OceansAus/1deg_jra55_ryf.git
+cd 1deg_jra55_ryf
 ```
 
 Edit the `shortpath` line in the `config.yaml` to reflect your ${PROJECT}. Then:
 
 ```{bash}
-module load payu/dev
+module load payu
 payu run
 ```
 
-It may be necessary to add the `module load payu/dev' to your .bashrc
+This uses the [payu](https://github.com/marshallward/payu) workflow management tool to prepare the run and submit it as a job to the PBS job queue. See the [Raijin User Guide](https://opus.nci.org.au/display/Help/Raijin+User+Guide) to learn about job management.
 
-## Prerequisites
+### Standard test cases
 
-The ACCESS-OM2 depends on the following software:
+In addition to the 1 degree JRA55 RYF experiment used above, there are a number of other standard experiments which can be run by following the [Quick start](#quick-start) instructions. To run these replace:
 
-* [payu](http://payu.readthedocs.io) run management software.
-* git distributed version control software.
-* a fortran compiler such as gfortran or intel-fc.
-* an MPI implementation such as OpenMPI.
-* Python and [pytest](https://docs.pytest.org) to run the tests (optional).
+```
+git clone https://github.com/OceansAus/1deg_jra55_ryf.git
+cd 1deg_jra55_ryf
+```
 
-## Downloading the source
+With any of the following repositories:
 
-**CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
+* https://github.com/OceansAus/1deg_jra55_iaf.git
+* https://github.com/OceansAus/1deg_core_nyf.git
+* https://github.com/OceansAus/025deg_jra55_ryf.git
+* https://github.com/OceansAus/025deg_jra55_iaf.git
+* https://github.com/OceansAus/01deg_jra55_ryf.git
+* https://github.com/OceansAus/01deg_jra55_iaf.git
 
-Start by downloading the experiment configurations and the source repositories. This should be downloaded to a place which has enough disk space for the model inputs and output. On raijin it should be downloaded to `/short/${PROJECT}/${USER}`.
+## Downloading source code
 
-For a new install:
+If you wish to build your own executables and have your own copy of the inputs then use the following instructions.
+
+To download the entire ACCESS-OM2 repository, including all of the configurations and source code:
+
 ```{bash}
 cd /short/${PROJECT}/${USER}
 git clone --recursive https://github.com/OceansAus/access-om2.git
 cd access-om2
 ```
 
-or if you have an existing download and would like to update to the latest version:
-**WARNING:** `git submodule update` will overwrite existing configurations in `control` - see [issue 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
+To simplify future instructions we give this directory a short name with:
 
 ```{bash}
-cd /short/${PROJECT}/${USER}
-cd access-om2
-git pull
-git submodule update
+export ACCESS_OM2_DIR=$(pwd)
 ```
 
-Now set environment variables. This depends on the shell you're using (type `echo $0` to check; if neither bash nor tcsh, switch to bash with `exec /bin/bash`):
-
-In bash:
-```{bash}
-export ACCESS_OM_DIR=$(pwd)
-export OASIS_ROOT=$ACCESS_OM_DIR/src/oasis3-mct/
-```
-or in tcsh:
-```{tcsh}
-setenv ACCESS_OM_DIR `pwd`
-setenv OASIS_ROOT $ACCESS_OM_DIR/src/oasis3-mct/
-```
+If you already have an existing download and would like to update to the latest version see the tutorial on [updating an experiment](Tutorials#updating-an-experiment).
 
 ## Downloading input data
 
-The next step is to create the 'lab' by downloading experiment input data and creating directories.
+The following will download input data for the standard experiments.
 ```{bash}
+cd $ACCESS_OM2_DIR
 ./get_input_data.py
 ```
 
-If the above script does not work for any reason the input can be setup manually with: **TODO: UPDATE HASH!**
-```{bash}
-cp /short/public/access-om2/input_b8053e87.tar.gz ./
-tar zxvf input_b8053e87.tar.gz
-```
+The data is placed in the `$ACCESS_OM2_DIR/input/` directory.
 
 ## Compiling the models
 
-Now to build each model. There are several ways to do this. 
-
-### The easy way
 The easiest is simply
 ```{bash}
+cd $ACCESS_OM2_DIR
 ./install.sh
 ```
-which should will build and install all models, at 1, 1/4 and 1/10th degree resolution, with JA55 forcing. You can then skip to the "Run" section below.
 
-### With payu (currently not working)
-Alternatively, if you have [pytest](https://docs.pytest.org) available, it can compile all models, at 1, 1/4 and 1/10th degree resolution. This is the easiest option if available.
-
-On NCI you can load pytest with: 
-```{bash}
-module use ~access/modules
-module load pythonlib/pytest
-```
-
-Then do compilation (might take 10-15 min):
-```{bash}
-python -m pytest test/test_build.py
-```
-You can then skip to the "Pre-run setup and checks" section below.
-
-### The hard way
-Otherwise, the models can be build individually. Start with OASIS because it is needed by the others:
-
-```
-export ACCESS_OM_DIR=$(pwd)
-export OASIS_ROOT=$ACCESS_OM_DIR/src/oasis3-mct/
-cd $OASIS_ROOT
-make
-```
-
-Now compile the ocean, ice and file-based atmosphere.
-
-For ocean:
-```{bash}
-cd $ACCESS_OM_DIR/src/mom/exp
-./MOM_compile.csh --type ACCESS-OM --platform nci
-```
-
-For ice, note that the CICE build is resolution dependent.
-```{bash}
-cd $ACCESS_OM_DIR/src/cice5
-make
-```
-
-To build the 1/4 and 1/10th degree:
-
-```{bash}
-cd $ACCESS_OM_DIR/src/cice5
-make 025deg
-make 01deg
-```
-
-For atmosphere:
-```{bash}
-cd $ACCESS_OM_DIR/src/matm
-make jra55
-```
-
-## Pre-run setup and checks
-You should skip this if you built the model using `install.sh`.
-
-First check that the executables exist:
-
-```{bash}
-ls $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x
-ls $ACCESS_OM_DIR/src/matm/build_jra55/matm_jra55.exe
-```
-
-and whichever of the three CICE resolutions you are using:
-```{bash}
-ls $ACCESS_OM_DIR/src/cice5/build_auscom_360x300_24p/cice_auscom_360x300_24p.exe
-ls $ACCESS_OM_DIR/src/cice5/build_auscom_1440x1080_480p/cice_auscom_1440x1080_480p.exe
-ls $ACCESS_OM_DIR/src/cice5/build_auscom_3600x2700_1200p/cice_auscom_3600x2700_1200p.exe
-```
-
-The executables then need to be copied to the directory `$ACCESS_OM_DIR/bin`.
-
-First copy and rename mppnccombine:
-```{bash}
-mkdir -p $ACCESS_OM_DIR/bin
-cp $ACCESS_OM_DIR/src/mom/bin/mppnccombine.nci $ACCESS_OM_DIR/bin/mppnccombine
-```
-
-Now for the model executables. As an added complication, they need to be renamed to match the `exe` names used in the experiment configuration file `config.yaml` --- check this with `grep exe $ACCESS_OM_DIR/control/*/config.yaml` (for uniqueness the name of each executable is changed to include the hash/id of the git commit from which they were built).
-
-All three JRA-55 models need this (but **you may need to update the hash/ids**):
-```{bash}
-cp $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x $ACCESS_OM_DIR/bin/fms_ACCESS-OM_160db8a0.x
-cp $ACCESS_OM_DIR/src/matm/build_jra55/matm_jra55.exe $ACCESS_OM_DIR/bin/matm_jra55_2318e909.exe
-```
-plus one of the following:
-
-For the 1 degree JRA-55 model (but **you may need to update the hash/id**):
-```{bash}
-cp $ACCESS_OM_DIR/src/cice5/build_auscom_360x300_24p/cice_auscom_360x300_24p.exe $ACCESS_OM_DIR/bin/cice_auscom_360x300_24p_fe730022.exe
-```
-
-For the 1/4 degree JRA-55 model (but **you may need to update the hash/id**):
-```{bash}
-cp $ACCESS_OM_DIR/src/cice5/build_auscom_1440x1080_480p/cice_auscom_1440x1080_480p.exe $ACCESS_OM_DIR/bin/cice_auscom_1440x1080_480p_fe730022.exe
-```
-
-For the 1/10 degree JRA-55 model (but **you may need to update the hash/id**):
-```{bash}
-cp $ACCESS_OM_DIR/src/cice5/build_auscom_3600x2700_1200p/cice_auscom_3600x2700_1200p.exe $ACCESS_OM_DIR/bin/cice_auscom_3600x2700_1200p_fe730022.exe
-```
-
-For the 1 degree CORE2 model (but **you may need to update the hash/ids**):
-```{bash}
-cp $ACCESS_OM_DIR/src/cice5/build_auscom_360x300_24p/cice_auscom_360x300_24p.exe $ACCESS_OM_DIR/bin/cice_auscom_360x300_24p_fe730022.exe
-cp $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x $ACCESS_OM_DIR/bin/fms_ACCESS-OM_160db8a0.x
-cp $ACCESS_OM_DIR/src/matm/build_nt62/matm_nt62.exe $ACCESS_OM_DIR/bin/matm_nt62_b3a80f3b.exe
-```
+which should will build executables for all models at all resolutions. The executables will be placed in the `$ACCESS_OM2_DIR/bin/` directory.
 
 ## Running a test case
 
-[payu](http://payu.readthedocs.io)  needs to be available. On NCI you just do:
-```{bash}
-module load payu
-```
+Each of the model configurations is run by [payu](https://github.com/marshallward/payu) from within its respective directory in `$ACCESS_OM2_DIR/control/`. The `config.yaml` within each of these subdirectories gives the PBS specification for the job, including executable names.
 
-Each of the model configurations is run by payu from within its respective directory in `$ACCESS_OM_DIR/control/`.
-`config.yaml` within each of these subdirectories gives the PBS specification for the job, including executable names. Details are here: <http://payu.readthedocs.io/en/latest/config.html>
-
-**You will need to edit `config.yaml` to set  `project` and `shortpath` appropriately.** Service units are charged to `project` and output is saved in `shortpath`.
-
-Also check that the line 
-```
-# postscript: sync_output_to_gdata.sh
-```
-is commented out in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/config.yaml`, or if not, that `GDATADIR` in `sync_output_to_gdata.sh` that is in fact where you want output and restarts to be written.
-**WARNING: double-check `GDATADIR` so you don't overwrite existing output!** - see below.
+You will need to edit `config.yaml` to set the `project:` and `shortpath:` settings appropriately.  If you have built your own executabls or wish to use your own input then it will also be necessary to modify the `exe:` and `input:` settings.  
 
 For example, to run the 1 degree JRA-55 RYF experiment:
 ```{bash}
-cd $ACCESS_OM_DIR/control/1deg_jra55_ryf/
+export EXP_DIR=$ACCESS_OM2_DIR/control/1deg_jra55_ryf/
+cd $EXP_DIR
+module load payu
 payu run
 ```
 
 or to do N runs:
 ```{bash}
-cd $ACCESS_OM_DIR/control/1deg_jra55_ryf/
 payu run -n N
 ```
-See <http://payu.readthedocs.io/en/latest/usage.html> for more details. 
 
 On NCI, status of submitted runs can be checked with `qstat -u ${USER}`.
 
-See <http://payu.readthedocs.io/en/latest/design.html> for explanation of where run output is stored.
-Output will be stored in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/archive` if the run is successful.
+## Checking your results
 
-If the run crashes you can find diagnostics in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/access-om2.err` and any output from the run will be in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/work`. To rerun after a crash, do `payu sweep` before `payu run` to clear out all the debris from the crash.
+If the run is successful output is stored in `$EXP_DIR/archive`. The [payu documentation](http://payu.readthedocs.io/en/latest/design.html) provides and explanation of where run output is stored.
 
-### Use a git branch for each experiment 
+If the run is unsuccessful you can find output in `$EXP_DIR/access-om2.err` and any output from the run will be in `$EXP_DIR/work`.
 
-Each experiment can be assigned a separate git branch via
-```
-git branch expt
-git checkout expt
-```
-where `expt` is the name for your experiment. For clarity it's best if this matches the name of the output directory used for the COSIMA Cookbook (e.g. `1deg_jra55_ryf_spinupN` in the next section).
-For that matter you could also put the experiment name as the first line of `$ACCESS_OM_DIR/control/1deg_jra55_ryf/ocean/diag_table` which will make it appear in the MOM output netcdf file metadata as the global title field.
-
-More details [here](https://github.com/OceansAus/access-om2/wiki/Contributing-to-model-configurations). 
