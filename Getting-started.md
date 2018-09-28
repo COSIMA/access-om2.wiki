@@ -51,7 +51,7 @@ With any of the following repositories:
 * https://github.com/OceansAus/01deg_jra55_ryf.git
 * https://github.com/OceansAus/01deg_jra55_iaf.git
 
-## Downloading ACCESS-OM2 and understanding repository layout
+## Downloading ACCESS-OM2 and understanding the repository layout
 
 As the previous section showed, on Raijin only the experiment configuration needs to be downloaded to use ACCESS-OM2. This is because, by default, the configurations reference pre-existing executables and inputs. However, if you wish to dig into the details of the model, modify input or code, or set it up on a different machine, then it is necessary to download and familiarise yourself with the entire ACCESS-OM2 repository.
 
@@ -75,7 +75,7 @@ If you already have an existing download and would like to update to the latest 
 
 ### The repository layout
 
-The project is arranged into a collection of repositories that are linked together using git [[submodules|http://git-scm.com/docs/git-submodule]]. The access-om2 repository is the parent, with other repositories embedded within it.
+The project is arranged into a collection of repositories that are linked together using [[git submodules|http://git-scm.com/docs/git-submodule]]. The access-om2 repository is the parent, with other repositories embedded within it.
 
 ```{bash}
 cd $ACCESS_OM2_DIR
@@ -100,7 +100,11 @@ tree -L 2 -d
         └── esmgrids
 ```
 
-When you clone access-om2, the matching versions of MOM5, CICE and libaccessom2 are known by git and can be downloaded also.
+The `control` directory contains a number of submodules, one for each standard configuration. These repositories that can be downloaded independently and used to run experiments on Raijin. The `src` directory contains a submodule for each of the dynamical models. The `libaccessom2` repository contains the file-based atmosphere YATM, the OASIS coupler and other code needed to bolt everything together.
+
+Working with git submodules can be tricky, fortunately there is a lot of good documentation out there, for example [here](https://www.atlassian.com/blog/git/git-submodules-workflows-tips) and [here](https://blog.github.com/2016-02-01-working-with-submodules/).
+
+If this repository layout is particularly dis(agreeable) to you for any reason, please feel free to add a comment (as others have done) on a related issue, such as [this one](https://github.com/OceansAus/access-om2/issues/42).
 
 ## Building the models
 
