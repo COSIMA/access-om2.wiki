@@ -51,32 +51,56 @@ With any of the following repositories:
 * https://github.com/OceansAus/01deg_jra55_ryf.git
 * https://github.com/OceansAus/01deg_jra55_iaf.git
 
+## Downloading ACCESS-OM2 and understanding repository layout
 
-## Understanding the repository layout
+As the previous section showed, on Raijin only the experiment configuration needs to be downloaded to use ACCESS-OM2. This is because, by default, the configurations reference pre-existing executables and inputs. However, if you wish to dig into the details of the model, modify input or code, or set it up on a different machine, then it is necessary to download and familiarise yourself with the entire ACCESS-OM2 repository.
 
-This project is arranged into several repositories that are linked together using git [[submodules|http://git-scm.com/docs/git-submodule]]. The access-om2 repository is the parent, with other repositories embedded within it. The parent repository also contains experiment configurations and regression tests.
+### Downloading the ACCESS-OM2 repository
 
-When you clone access-om2, the matching versions of MOM5, CICE and libaccessom2 are known by git and can be downloaded also.
-
-## Downloading source code
-
-If you wish to build your own executables then use the following instructions.
-
-To download the entire ACCESS-OM2 repository, including all of the configurations and source code:
+First, to download the entire ACCESS-OM2 repository, including all of the configurations and source code:
 
 ```{bash}
 cd /short/${PROJECT}/${USER}
 git clone --recursive https://github.com/OceansAus/access-om2.git
-cd access-om2
 ```
 
-To simplify future instructions we give this directory a short name with:
+Then, to simplify future instructions we give this directory a short name with:
 
 ```{bash}
+cd access-om2
 export ACCESS_OM2_DIR=$(pwd)
 ```
 
 If you already have an existing download and would like to update to the latest version see the tutorial on [updating an experiment](Tutorials#updating-an-experiment).
+
+### The repository layout
+
+The project is arranged into a collection of repositories that are linked together using git [[submodules|http://git-scm.com/docs/git-submodule]]. The access-om2 repository is the parent, with other repositories embedded within it.
+
+```{bash}
+cd $ACCESS_OM2_DIR
+tree -L 2 -d
+.
+├── control
+│   ├── 01deg_jra55_iaf
+│   ├── 01deg_jra55_ryf
+│   ├── 025deg_jra55_iaf
+│   ├── 025deg_jra55_ryf
+│   ├── 1deg_core_nyf
+│   ├── 1deg_jra55_iaf
+│   └── 1deg_jra55_ryf
+├── src
+│   ├── cice5
+│   ├── libaccessom2
+│   └── mom
+├── test
+│   └── checksums
+└── tools
+    ├── contrib
+        └── esmgrids
+```
+
+When you clone access-om2, the matching versions of MOM5, CICE and libaccessom2 are known by git and can be downloaded also.
 
 ## Building the models
 

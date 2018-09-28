@@ -3,16 +3,10 @@
 **[[Getting Started]]**
 
 * [[Quick start|Getting-started#quick-start]]
-* [[Understanding the repository layout|Getting-started#understanding-the-repository-layout]]
-* [[Downloading source|Getting-started#downloading-source-code]]
+* [[Downloading ACCESS-OM2|Getting-started#downloading-access-om2-and-understanding-the-repository-layout]]
 * [[Building the models|Getting-started#building-the-models]]
 * [[Running a test case|Getting-started#running-a-test-case]]
 * [[Checking model output|Getting-started#checking-model-output]]
-
-**[[How to Contribute]]**
-
-* [[Updating this wiki|How-to-contribute#how-to-update-this-wiki]]
-* [[Making code or experiment changes|How-to-contribute#contributing-changes-to-the-accessom2-repository]]
 
 **[[Tutorials]]**
 
@@ -27,6 +21,11 @@
 * [[Creating remapping weights|Developers-guide#creating-remapping-weights]]
 * [[Testing|Developers-guide#Testing]]
 * [[Release history|Developers-guide#Release-history]]
+
+**[[How to Contribute]]**
+
+* [[Updating this wiki|How-to-contribute#how-to-update-this-wiki]]
+* [[Making code or experiment changes|How-to-contribute#contributing-changes-to-the-accessom2-repository]]
 
 **[[Technical Documentation]]**
 
