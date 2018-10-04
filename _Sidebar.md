@@ -18,6 +18,7 @@
 **[[Developer's Guide|Developers-guide]]**
 
 * [[Building models individually|Developers-guide#building-models-individually]]
+* [[Installing new executables|Developers-guide#Installing-new-executables]]
 * [[Creating remapping weights|Tools#creating-remapping-weights]]
 * [[Testing|Developers-guide#Testing]]
 * [[Release history|Developers-guide#Release-history]]
