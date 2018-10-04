@@ -1,35 +1,46 @@
 
 ## Building models individually
 
-### With pytest
+This section describes how to build each of the ACCESS-OM2 component model individually. Since this is a time consuming process it has been automated by the [`install.sh` script](Getting-started#Building-the-models)
 
-Alternatively, if you have [pytest](https://docs.pytest.org) available, it can compile all models, at 1, 1/4 and 1/10th degree resolution. This is the easiest option if available.
+In addition [pytest](https://docs.pytest.org) can be used to run the build tests - a successful run of these tests will result in the creation of all model executables.
 
-On NCI you can load pytest with: 
+On NCI you can load pytest with:
 ```{bash}
 module use ~access/modules
 module load pythonlib/pytest
 ```
 
-Then do compilation (might take 10-15 min):
+Then run the build test:
 ```{bash}
 python -m pytest test/test_build.py
 ```
-You can then skip to the "Pre-run setup and checks" section below.
 
+If you really want to build the models individually, first follow the steps to download the model source code and change into the ACCESS-OM2 top-level directory:
 
-Otherwise, the models can be build individually. Start with OASIS because it is needed by the others:
-
-```
+```{bash}
+cd /short/${PROJECT}/${USER}
+git clone --recursive https://github.com/OceansAus/access-om2.git
+cd access-om2
 export ACCESS_OM_DIR=$(pwd)
-export OASIS_ROOT=$ACCESS_OM_DIR/src/oasis3-mct/
-cd $OASIS_ROOT
-make
 ```
 
-Now compile the ocean, ice and file-based atmosphere.
+Now start by compiling libaccessom2 because it is needed by the other models:
 
-For ocean:
+```{bash}
+cd $ACCESS_OM_DIR/src/libaccessom2
+./build_on_raijin.sh
+```
+
+This step invokes CMake which is used by the libaccessom2 build system. The CMake configuration file contains a reference to the OasisMCT repository and starts by downloading code from there. It also downloads a couple of other libraries such as [datetime-fortran](https://github.com/nicjhan/datetime-fortran.git) and [json-fortran](https://github.com/jacobwilliams/json-fortran.git).
+
+Check that the YATM executable exists to determine whether the build was successful:
+
+```
+ls $ACCESS_OM_DIR/src/libaccessom2/build/bin/yatm.exe
+```
+
+Now build MOM:
 ```{bash}
 cd $ACCESS_OM_DIR/src/mom/exp
 ./MOM_compile.csh --type ACCESS-OM --platform nci
@@ -119,6 +130,9 @@ In ACCESS-OM CICE uses a grid tiling layout called SlenderX2 (details can be fou
 
 To further complicate matters, it makes sense for the total number of CICE PEs to be a multiple of 16 because this is the Raijin node size. Another major consideration is to give CICE sufficient compute resources so that it is not slower than MOM. For the time being we ignore performance considerations and set the CICE processor layout to 2x720. 
 
+## Understanding the model log output
+
+The component models of ACCESS-OM2 create a myriad of log files. This section attempts to categorise and explain these.
 
 
 ## Creating remapping weights
