@@ -18,7 +18,7 @@
 **[[Developer's Guide|Developers-guide]]**
 
 * [[Building models individually|Developers-guide#building-models-individually]]
-* [[Creating remapping weights|Developers-guide#creating-remapping-weights]]
+* [[Creating remapping weights|Tools#creating-remapping-weights]]
 * [[Testing|Developers-guide#Testing]]
 * [[Release history|Developers-guide#Release-history]]
 
@@ -32,7 +32,7 @@
 * [[MOM ocean diagnostics|Technical-documentation#MOM-diagnostics-list]]
 * [[Spinup timestep sequences|Technical-documentation#Spinup-timestep-sequences]]
 
-**[[Model Documentation]]**
+**[[Model Documentation|Home]]**
 
 * [libaccessom2 / YATM](https://github.com/OceansAus/libaccessom2)
 * [MOM](https://github.com/mom-ocean/MOM5)

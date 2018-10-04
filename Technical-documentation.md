@@ -1,4 +1,4 @@
-# Technical Documentation
+
 
 ## MOM diagnostics list
 
@@ -41,7 +41,6 @@ The parsed output `out` is then filtered with `grep` to just list the lines with
 ```
    grep -e "^mom5" -e "= *register_diag_field" out > MOM_diags.txt
 ```
-
 
 ## Spinup timestep sequences
 
