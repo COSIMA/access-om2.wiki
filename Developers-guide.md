@@ -1,7 +1,7 @@
 
 ## Building models individually
 
-This section describes how to build each of the ACCESS-OM2 component model individually. Since this is a time consuming process it has been automated by the [`install.sh` script](Getting-started#Building-the-models)
+This section describes how to build each of the ACCESS-OM2 component model individually. Since this is a time consuming process it has been automated by the [`install.sh`](Getting-started#Building-the-models) script.
 
 In addition [pytest](https://docs.pytest.org) can be used to run the build tests - a successful run of these tests will result in the creation of all model executables.
 
@@ -67,7 +67,7 @@ ls $ACCESS_OM_DIR/src/cice5/build_auscom_*/cice_*.exe
 
 ## Installing new executables
 
-The executables then need to be copied to the directory `$ACCESS_OM_DIR/bin`.
+Once new executables have been created they need to be renamed and copied to the correct directory. Once again the [`install.sh`](Getting-started#Building-the-models) script does this for you so is preferable.
 
 First copy and rename mppnccombine:
 ```{bash}
@@ -75,52 +75,28 @@ mkdir -p $ACCESS_OM_DIR/bin
 cp $ACCESS_OM_DIR/src/mom/bin/mppnccombine.nci $ACCESS_OM_DIR/bin/mppnccombine
 ```
 
-Now for the model executables. As an added complication, they need to be renamed to match the `exe` names used in the experiment configuration file `config.yaml` --- check this with `grep exe $ACCESS_OM_DIR/control/*/config.yaml` (for uniqueness the name of each executable is changed to include the hash/id of the git commit from which they were built).
+Now for the model executables. The convention is that the executable is suffixed with `_<git commit hash>` where `<git commit hash>` is the first eight characters of the commit hash of the code that was compiled to create the executable. This value can be found, for example for MOM, with:
 
-All three JRA-55 models need this (but **you may need to update the hash/ids**):
 ```{bash}
-cp $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x $ACCESS_OM_DIR/bin/fms_ACCESS-OM_160db8a0.x
-cp $ACCESS_OM_DIR/src/matm/build_jra55/matm_jra55.exe $ACCESS_OM_DIR/bin/matm_jra55_2318e909.exe
-```
-plus one of the following:
-
-For the 1 degree JRA-55 model (but **you may need to update the hash/id**):
-```{bash}
-cp $ACCESS_OM_DIR/src/cice5/build_auscom_360x300_24p/cice_auscom_360x300_24p.exe $ACCESS_OM_DIR/bin/cice_auscom_360x300_24p_fe730022.exe
+cp $ACCESS_OM_DIR/src/mom/
+git rev-parse --short=8 HEAD
 ```
 
-For the 1/4 degree JRA-55 model (but **you may need to update the hash/id**):
+So the following set of commands would copy the MOM executable into the correct location with the correct name:
+
 ```{bash}
-cp $ACCESS_OM_DIR/src/cice5/build_auscom_1440x1080_480p/cice_auscom_1440x1080_480p.exe $ACCESS_OM_DIR/bin/cice_auscom_1440x1080_480p_fe730022.exe
+cd $ACCESS_OM_DIR/src/mom/
+HASH=$(git rev-parse --short=8 HEAD)
+cp exec/nci/ACCESS-OM/fms_ACCESS-OM.x $ACCESS_OM_DIR/bin/fms_ACCESS-OM_${HASH}.x
 ```
 
-For the 1/10 degree JRA-55 model (but **you may need to update the hash/id**):
-```{bash}
-cp $ACCESS_OM_DIR/src/cice5/build_auscom_3600x2700_1200p/cice_auscom_3600x2700_1200p.exe $ACCESS_OM_DIR/bin/cice_auscom_3600x2700_1200p_fe730022.exe
-```
+These new executable names also need to match those used in the experiment configuration file `config.yaml`. For example it should be a line like:
 
-For the 1 degree CORE2 model (but **you may need to update the hash/ids**):
-```{bash}
-cp $ACCESS_OM_DIR/src/cice5/build_auscom_360x300_24p/cice_auscom_360x300_24p.exe $ACCESS_OM_DIR/bin/cice_auscom_360x300_24p_fe730022.exe
-cp $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x $ACCESS_OM_DIR/bin/fms_ACCESS-OM_160db8a0.x
-cp $ACCESS_OM_DIR/src/matm/build_nt62/matm_nt62.exe $ACCESS_OM_DIR/bin/matm_nt62_b3a80f3b.exe
+```
+exe: fms_ACCESS-OM_${HASH}.x
 ```
 
 # Understanding the model log output
 
 The component models of ACCESS-OM2 create a myriad of log files. This section attempts to categorise and explain these.
-
-## Testing
-
-These models and the standard experiments are tested routinely. The test status can be seen here: https://accessdev.nci.org.au/jenkins/job/ACCESS-OM2/
-
-## Release history
-
-1. pre-release: 5a1f28d56ab06c12a495c21af10cb55913bdba0b
-2. pre-release bugfix: 8fe4429a46de61c27b74736300cad5998cdc9836
-    Containing, among others, the following changes/fixes: https://github.com/mom-ocean/MOM5/issues/175, https://github.com/mom-ocean/MOM5/issues/183, https://github.com/mom-ocean/MOM5/issues/184, https://github.com/OceansAus/access-om2/issues/13, https://github.com/OceansAus/access-om2/issues/12, https://github.com/OceansAus/access-om2/issues/11, https://github.com/mom-ocean/MOM5/issues/187
-3. pre-release runoff spread: 0588afcb3df1737ae04829609c272ef1e590b807
-4. pre-release salt fix: 71ee4a47b581bbd08a401dce3b063f581c584ddd
-5. pre-release YATM and libaccessom2: 1b47ad6ce3f8b98047e5328a26c38229f3f083f0
-
 
