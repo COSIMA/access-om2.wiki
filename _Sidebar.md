@@ -14,6 +14,7 @@
 * [[Archiving model output|Tutorials#archiving-model-output]]
 * [[Updating an experiment|Tutorials#updating-an-experiment]]
 * [[Creating a new experiment|Creating-a-new-experiment#creating-a-new-experiment]]
+* [[Starting an experiment from existing restarts|Tutorials#Starting-an-experiment-from-existing-restarts]]
 
 **[[Developer's Guide|Developers-guide]]**
 
