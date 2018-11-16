@@ -32,7 +32,7 @@
 **[[Technical Documentation]]**
 
 * [[Scaling and performance|Technical-documentation#Scaling-and-performance]]
-* [[MOM5 diagnostics list|Technical-documentation#MOM-diagnostics-list]]
+* [[MOM5 diagnostics list|Technical-documentation#MOM5-diagnostics-list]]
 
 **[[Model Documentation|Home]]**
 
