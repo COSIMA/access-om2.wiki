@@ -1,4 +1,7 @@
 
+## Scaling and Performance
+
+See https://github.com/OceansAus/access-om2/issues/45
 
 ## MOM diagnostics list
 
