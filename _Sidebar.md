@@ -33,6 +33,7 @@
 
 * [[MOM ocean diagnostics|Technical-documentation#MOM-diagnostics-list]]
 * [[Spinup timestep sequences|Technical-documentation#Spinup-timestep-sequences]]
+* [[Scaling and performance|Technical-documentation#Scaling-and-performance]]
 
 **[[Model Documentation|Home]]**
 
