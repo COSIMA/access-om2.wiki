@@ -96,7 +96,7 @@ These new executable names also need to match those used in the experiment confi
 exe: fms_ACCESS-OM_${HASH}.x
 ```
 
-# Understanding the model log output
+## Understanding the model log output
 
 The component models of ACCESS-OM2 create a myriad of log files. This section attempts to categorise and explain these.
 
