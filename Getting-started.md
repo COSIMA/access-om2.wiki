@@ -143,3 +143,7 @@ If the run is successful output is stored in `$EXP_DIR/archive`. The [payu docum
 
 If the run is unsuccessful you can find output in `$EXP_DIR/access-om2.err` and any output from the run will be in `$EXP_DIR/work`.
 
+## Todo
+
+Please see this issue: https://github.com/OceansAus/access-om2/issues/10 for further information that may need to be integrated into this page.
+
