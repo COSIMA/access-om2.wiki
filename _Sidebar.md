@@ -10,11 +10,12 @@
 
 **[[Tutorials]]**
 
-* [[Integrating with the COSIMA cookbook|COSIMA-cookbook#integrating-with-cosima-cookbook]]
-* [[Archiving model output|Tutorials#archiving-model-output]]
+* [[Understanding the ACCESS-OM2 repository layout|Tutorials#Understanding-the-ACCESS-OM2-repository-layout]]
 * [[Updating an experiment|Tutorials#updating-an-experiment]]
 * [[Creating a new experiment|Creating-a-new-experiment#creating-a-new-experiment]]
 * [[Starting an experiment from existing restarts|Tutorials#Starting-an-experiment-from-existing-restarts]]
+* [[Integrating with the COSIMA cookbook|COSIMA-cookbook#integrating-with-cosima-cookbook]]
+* [[Archiving model output|Tutorials#archiving-model-output]]
 
 **[[Developer's Guide|Developers-guide]]**
 
