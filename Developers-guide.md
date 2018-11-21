@@ -96,6 +96,24 @@ These new executable names also need to match those used in the experiment confi
 exe: fms_ACCESS-OM_${HASH}.x
 ```
 
+## Testing
+
+ACCESS-OM2 tests can be found in the `test/` directory. Many of these are run routinely by and results can be found on the [ACCESS-OM2 Jenkins page](https://accessdev.nci.org.au/jenkins/job/ACCESS-OM2/). 
+
+During development it is often necessary to check that the model reproduces historical results bit-for-bit. This can be done by running the reproducibility tests. The simple way to do this is run:
+```
+python -m pytest test/test_bit_reproducibility.py
+```
+However this is very slow because each test run uses qsub to queue a job. It is much quicker to run the tests within an interactive session, e.g. 
+
+```
+qsub -I -P e14 -v DISPLAY -q expressbw -l ncpus=252,mem=500Gb,walltime=5:00:00
+cd $ACCESS_OM_DIR
+python -m pytest test/test_bit_reproducibility.py
+```
+
+In this case the test runs are done directly within the interactive session.
+
 ## Understanding the model log output
 
 The component models of ACCESS-OM2 create a myriad of log files. This section attempts to categorise and explain these.
