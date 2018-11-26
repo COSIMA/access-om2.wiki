@@ -1,4 +1,8 @@
 
+## Creating OASIS coupling fields restarts
+
+This section describes how to create the initial coupling field restarts. 
+
 ## Scaling and Performance
 
 See https://github.com/OceansAus/access-om2/issues/45
