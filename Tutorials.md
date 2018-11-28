@@ -89,7 +89,7 @@ git clone https://github.com/OceansAus/topogtools.git
 4. Get an interactive PBS session with additional CPUs and memory, e.g.:
 
 ```{bash}
-qsub -I -P e14 -v DISPLAY -q express -l ncpus=4,mem=32Gb,walltime=10:00:00
+qsub -I -P e14 -v DISPLAY -q express -l ncpus=4,mem=64Gb,walltime=10:00:00
 ```
 
 5. Run the `fix_restarts.py` script, e.g.:
