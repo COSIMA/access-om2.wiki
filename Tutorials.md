@@ -70,3 +70,41 @@ however fixing cice date handling might be biting of more than we want to chew
 aidan [10:51 AM]
 I'm thinking this might be a pretty common thing to want to do, so as long as we have clear guidelines/instructions on how to use someone else's restarts, what to do if you do need to change the model date etc.
 
+## Updating restarts for new bathymetry 
+
+If the MOM bathymetry file (topog.nc) needs to be changed on an existing run it's ocean restarts will need to be fixed up. Otherwise the restarts may not contain valid data at all points. This section describes a method for doing this.
+
+The approach taken is to create ocean restart files that match the new bathymetry (we call these the template restarts), then copy over all valid data from restarts for the existing run (call these the old restarts). The end result will be a restart that is the same as the existing run at all points which exist in both the old and the template (we call these the new restarts). Any new points that don't exist in the old restarts will contain whatever existed in the template restarts. This approach is very simple but does have a downside - if the bathymetry has changed a lot then there may be many points whose state is not consistent with the old restarts.
+
+Step by step: 
+
+1. Create or find template restarts from an existing run. These could be created using a very short run from rest using the new bathymetry. Make sure that these are collated. 
+2. Make sure that the old restarts are collated. 
+3. Download topogtools, this contains a simple script that does the copying described above.
+
+```{bash}
+git clone https://github.com/OceansAus/topogtools.git
+```
+
+4. Get an interactive PBS session with additional CPUs and memory, e.g.:
+
+```{bash}
+qsub -I -P e14 -v DISPLAY -q express -l ncpus=4,mem=32Gb,walltime=10:00:00
+```
+
+5. Run the `fix_restarts.py` script, e.g.:
+
+```{bash}
+cd topogtools
+fix_restarts.py --help
+``` 
+   
+
+ 
+
+
+
+  
+
+ 
+
