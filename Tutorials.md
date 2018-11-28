@@ -97,8 +97,9 @@ qsub -I -P e14 -v DISPLAY -q express -l ncpus=4,mem=32Gb,walltime=10:00:00
 ```{bash}
 cd topogtools
 fix_restarts.py --help
+./fix_restarts.py /short/x77/nah599/access-om2/control/minimal_01deg_jra55_ryf/archive/restart000/ocean/ /short/v45/aek156/access-om2/control/01deg_jra55_ryf/archive/restart476/ocean/ new_restart476
 ``` 
-   
+
 
  
 
