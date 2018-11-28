@@ -16,7 +16,7 @@
 * [[Starting an experiment from existing restarts|Tutorials#Starting-an-experiment-from-existing-restarts]]
 * [[Integrating with the COSIMA cookbook|COSIMA-cookbook#integrating-with-cosima-cookbook]]
 * [[Archiving model output|Tutorials#archiving-model-output]]
-* [[Updating model bathymetry|Tutorials#updating-model-bathymetry]]
+* [[Updating model bathymetry|Tutorials#updating-restarts-for-new-bathymetry]]
 
 **[[Developer's Guide|Developers-guide]]**
 
