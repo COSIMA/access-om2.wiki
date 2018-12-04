@@ -7,10 +7,6 @@ Check that the line
 is commented out in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/config.yaml`, or if not, that `GDATADIR` in `sync_output_to_gdata.sh` that is in fact where you want output and restarts to be written.
 **WARNING: double-check `GDATADIR` so you don't overwrite existing output!** - see below.
 
-## Understanding the ACCESS-OM2 repository layout
-
-See https://github.com/OceansAus/access-om2/issues/42
-
 ## Updating an experiment
 
 **CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
