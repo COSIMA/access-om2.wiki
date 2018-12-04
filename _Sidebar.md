@@ -21,7 +21,6 @@
 
 * [[Building models individually|Developers-guide#building-models-individually]]
 * [[Installing new executables|Developers-guide#Installing-new-executables]]
-* [[Creating remapping weights|Tools#creating-remapping-weights]]
 * [[Testing|Developers-guide#Testing]]
 * [[Release history|Developers-guide#Release-history]]
 
@@ -32,6 +31,7 @@
 
 **[[Technical Documentation]]**
 
+* [[Creating remapping weights|Technical-documentation#creating-remapping-weights]]
 * [[Scaling and performance|Technical-documentation#Scaling-and-performance]]
 * [[MOM5 diagnostics list|Technical-documentation#MOM5-diagnostics-list]]
 
