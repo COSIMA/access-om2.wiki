@@ -1,4 +1,8 @@
 
+## Creating OASIS coupling fields restarts
+
+This section describes how to create the initial coupling field restarts. 
+
 ## Creating remapping weights
 
 The first step in coupling models together is the generation of remapping weights files. The weights files are used by the coupler (OASIS3-MCT or [Tango](https://github.com/DoublePrecision/tango)) at runtime to transfer the coupling fields.
