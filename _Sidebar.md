@@ -21,13 +21,9 @@
 
 * [[Building models individually|Developers-guide#building-models-individually]]
 * [[Installing new executables|Developers-guide#Installing-new-executables]]
+* [[Contributing changes to the ACCESS-OM2 repository|Developers-guide#contributing-changes-to-the-accessom2-repository]]
 * [[Testing|Developers-guide#Testing]]
 * [[Release history|Developers-guide#Release-history]]
-
-**[[How to Contribute]]**
-
-* [[Updating this wiki|How-to-contribute#how-to-update-this-wiki]]
-* [[Making code or experiment changes|How-to-contribute#contributing-changes-to-the-accessom2-repository]]
 
 **[[Technical Documentation]]**
 
