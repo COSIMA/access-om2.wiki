@@ -16,3 +16,8 @@ For all help requests and error reports please create a "GitHub issue" at [ACCES
 ### For self-help
 
 Setting up and running the model is primarily supported via the [[ACCESS-OM2 wiki|Home]] (that you are already reading). _It is a "wiki" so feel free to correct and contribute_.
+
+## How to update this wiki
+
+The wiki attached to a public repository can be edited by anyone. Just navigate to the page you wish to edit and click on the 'edit' button on the top right hand side.
+

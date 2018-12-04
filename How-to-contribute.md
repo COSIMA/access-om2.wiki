@@ -1,9 +1,5 @@
 # How to Contribute
 
-## How to update this wiki
-
-The wiki attached to a public repository can be edited by anyone. Just navigate to the page you wish to edit and click on the 'edit' button on the top right hand side.
-
 ## Contributing changes to the accessom2 repository
 
 **CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
