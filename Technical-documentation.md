@@ -1,7 +1,4 @@
 
-## Creating OASIS coupling fields restarts
-
-This section describes how to create the initial coupling field restarts. 
 
 ## Scaling and Performance
 
