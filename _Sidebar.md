@@ -24,6 +24,7 @@
 * [[Model load balancing|System-description#model-load-balancing]]
 * [[CICE block distribution|System-description#cice-block-distribution]]
 * [[Build system|System-description#build-system]]
+* [[Future work|System-description#future-work]]
 * [libaccessom2 / YATM](https://github.com/OceansAus/libaccessom2)
 * [MOM](https://github.com/mom-ocean/MOM5)
 * [CICE](https://github.com/OceansAus/cice5)
