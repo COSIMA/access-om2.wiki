@@ -17,6 +17,17 @@
 * [[Archiving model output|Tutorials#archiving-model-output]]
 * [[Updating model bathymetry|Tutorials#updating-restarts-for-new-bathymetry]]
 
+**[[System Desciption|System-description]]**
+
+* [[Overview|System-description#overview]]
+* [[Coupling strategy|System-description#coupling-strategy]]
+* [[Model load balancing|System-description#model-load-balancing]]
+* [[CICE block distribution|System-description#cice-block-distribution]]
+* [[Build system|System-description#build-system]]
+* [libaccessom2 / YATM](https://github.com/OceansAus/libaccessom2)
+* [MOM](https://github.com/mom-ocean/MOM5)
+* [CICE](https://github.com/OceansAus/cice5)
+
 **[[Developer's Guide|Developers-guide]]**
 
 * [[Building models individually|Developers-guide#building-models-individually]]
@@ -31,10 +42,5 @@
 * [[Scaling and performance|Technical-documentation#Scaling-and-performance]]
 * [[MOM5 diagnostics list|Technical-documentation#MOM5-diagnostics-list]]
 
-**[[Model Documentation|Home]]**
-
-* [libaccessom2 / YATM](https://github.com/OceansAus/libaccessom2)
-* [MOM](https://github.com/mom-ocean/MOM5)
-* [CICE](https://github.com/OceansAus/cice5)
 
 **[[FAQ]]**
