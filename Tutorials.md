@@ -96,7 +96,7 @@ payu collate -d old-topo-run/archive/restart123/ocean
 qsub -I -P e14 -v DISPLAY -q express -l ncpus=4,mem=128Gb,walltime=10:00:00
 ```
 
-5. Run the `fix_restarts.py` script, e.g.:
+5. Run the `fix_restarts.py` script to create new MOM restarts based on the old restarts but with the new bathymetry and any new ocean points filled in with the template, e.g.:
 
 ```{bash}
 cd topogtools
@@ -104,6 +104,7 @@ fix_restarts.py --help
 ./fix_restarts.py template-run/archive/restart000/ocean old-topo-run/archive/restart123/ocean new-topo-run/archive/restart123/ocean
 ``` 
 
+This can take quite a while.
 Note that `fix_restarts.py` requires Python 3 - you might need to do `module use /g/data3/hh5/public/modules; module load conda/analysis3` first.
 
 6. Copy the restart files for the other model components, including the appropriate `kmt.nc`, e.g.:
