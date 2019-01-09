@@ -80,8 +80,15 @@ Step by step:
 git clone https://github.com/OceansAus/topogtools.git
 ```
 
-2. You'll need template restarts from a run with the new bathymetry. If no previous run exists you'll need to create the restarts with a very short run from rest using the new `topog.nc` and matching CICE and MOM land masks `kmt.nc` and `ocean_mask.nc` as inputs (create the land masks with `topogtools/topog2mask.py topog.nc kmt.nc ocean_mask.nc`). Collate the template restarts, e.g. `module load payu; payu collate -d template-run/archive/restart000/ocean`
-3. Collate the restarts from the old run, e.g. `module load payu; payu collate -d old-topo-run/archive/restart123/ocean`
+2. You'll need template restarts from a run with the new bathymetry. If no previous run exists you'll need to create the restarts with a very short run from rest using the new `topog.nc` and matching CICE and MOM land masks `kmt.nc` and `ocean_mask.nc` as inputs (create the land masks with `topogtools/topog2mask.py topog.nc kmt.nc ocean_mask.nc`).
+
+3. Collate the MOM restarts from both the template run with the new bathymetry and the run with the old bathymetry, e.g:
+
+```{bash}
+module load payu
+payu collate -d template-run/archive/restart000/ocean
+payu collate -d old-topo-run/archive/restart123/ocean
+```
 
 4. Get an interactive PBS session with additional CPUs and memory, e.g.:
 
