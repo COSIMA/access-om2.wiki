@@ -74,8 +74,8 @@ The approach taken is to create ocean restart files that match the new bathymetr
 
 Step by step: 
 
-1. Create or find template restarts from an existing run using the new bathymetry. These could be created using a very short run from rest. Make sure that these are collated, e.g. `module load payu; payu collate -d archive/restart000/ocean`. 
-2. Make sure that the restarts from the old run are collated, e.g. `module load payu; payu collate -d archive/restart123/ocean`.
+1. Create or find template restarts from an existing run using the new bathymetry. These could be created using a very short run from rest. Make sure that these are collated, e.g. `module load payu; payu collate -d template-run/archive/restart000/ocean`. 
+2. Make sure that the restarts from the old run are collated, e.g. `module load payu; payu collate -d old-topo-run/archive/restart123/ocean`.
 3. Download topogtools, this contains a simple script that does the copying described above.
 
 ```{bash}
