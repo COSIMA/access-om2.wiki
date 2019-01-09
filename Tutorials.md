@@ -74,13 +74,14 @@ The approach taken is to create ocean restart files that match the new bathymetr
 
 Step by step: 
 
-1. Create or find template restarts from an existing run using the new bathymetry. These could be created using a very short run from rest. Make sure that these are collated, e.g. `module load payu; payu collate -d template-run/archive/restart000/ocean`. 
-2. Make sure that the restarts from the old run are collated, e.g. `module load payu; payu collate -d old-topo-run/archive/restart123/ocean`.
-3. Download topogtools, this contains a simple script that does the copying described above.
+1. Download topogtools. This contains a simple script that does the copying described above.
 
 ```{bash}
 git clone https://github.com/OceansAus/topogtools.git
 ```
+
+2. You'll need template restarts from a run with the new bathymetry. If no previous run exists you'll need to create the restarts with a very short run from rest using the new `topog.nc` and matching CICE and MOM land masks `kmt.nc` and `ocean_mask.nc` as inputs (create the land masks with `topogtools/topog2mask.py topog.nc kmt.nc ocean_mask.nc`). Collate the template restarts, e.g. `module load payu; payu collate -d template-run/archive/restart000/ocean`. 
+3. Collate the restarts from the old run, e.g. `module load payu; payu collate -d old-topo-run/archive/restart123/ocean`.
 
 4. Get an interactive PBS session with additional CPUs and memory, e.g.:
 
@@ -96,12 +97,15 @@ fix_restarts.py --help
 ./fix_restarts.py template-run/archive/restart000/ocean old-topo-run/archive/restart123/ocean new-topo-run/archive/restart123/ocean
 ``` 
 
-Note that `fix_restarts.py` requires Python 3 - you might need to do `module use /g/data3/hh5/public/modules; module load conda/analysis3`.
+Note that `fix_restarts.py` requires Python 3 - you might need to do `module use /g/data3/hh5/public/modules; module load conda/analysis3` first.
 
-6. Copy the restart files for the other model components, e.g.:
+6. Copy the restart files for the other model components, including the appropriate `kmt.nc`, e.g.:
 
 ```{bash}
 cp old-topo-run/archive/restart123/accessom2_restart.nml new-topo-run/archive/restart123/
 cp -r old-topo-run/archive/restart123/atmosphere new-topo-run/archive/restart123/
 cp -r old-topo-run/archive/restart123/ice new-topo-run/archive/restart123/
+cp template-run/archive/restart000/ice/kmt.nc new-topo-run/archive/restart123/ice
 ```
+
+The configuration should now be ready to run.
