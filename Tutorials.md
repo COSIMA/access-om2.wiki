@@ -80,7 +80,7 @@ Step by step:
 git clone https://github.com/OceansAus/topogtools.git
 ```
 
-2. You'll need template restarts from a run with the new bathymetry. If no previous run exists you'll need to create the restarts with a very short run from rest using the new `topog.nc` and matching CICE and MOM land masks `kmt.nc` and `ocean_mask.nc` as inputs (create the land masks with `topogtools/topog2mask.py topog.nc kmt.nc ocean_mask.nc`).
+2. You'll need template restarts from a run with the new bathymetry. If no previous run exists you'll need to create the restarts with a very short run from rest using the new `topog.nc` and matching CICE and MOM land masks `kmt.nc` and `ocean_mask.nc` as inputs (see step 7; create the land masks with `topogtools/topog2mask.py topog.nc kmt.nc ocean_mask.nc`).
 
 3. Collate the MOM restarts from both the template run with the new bathymetry and the run with the old bathymetry, e.g:
 
