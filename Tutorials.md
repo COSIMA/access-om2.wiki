@@ -116,4 +116,6 @@ cp -r old-topo-run/archive/restart123/ice new-topo-run/archive/restart123/
 cp template-run/archive/restart000/ice/kmt.nc new-topo-run/archive/restart123/ice
 ```
 
+7. Edit submodel input directories in `config.yaml` to ensure that MOM is using `topog.nc` and the matching land mask `ocean_mask.nc`, and that CICE is using the matching land mask `kmt.nc`. You might want to do `payu setup` to check that the resulting work directory links to the correct input files (then `payu sweep` to tidy up).
+
 The configuration should now be ready to run.
