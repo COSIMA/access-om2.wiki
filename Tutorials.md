@@ -74,8 +74,8 @@ The approach taken is to create ocean restart files that match the new bathymetr
 
 Step by step: 
 
-1. Create or find template restarts from an existing run. These could be created using a very short run from rest using the new bathymetry. Make sure that these are collated. 
-2. Make sure that the old restarts are collated. 
+1. Create or find template restarts from an existing run using the new bathymetry. These could be created using a very short run from rest. Make sure that these are collated, e.g. `module load payu; payu collate -d archive/restart000/ocean`. 
+2. Make sure that the restarts from the old run are collated, e.g. `module load payu; payu collate -d archive/restart123/ocean`.
 3. Download topogtools, this contains a simple script that does the copying described above.
 
 ```{bash}
@@ -85,7 +85,7 @@ git clone https://github.com/OceansAus/topogtools.git
 4. Get an interactive PBS session with additional CPUs and memory, e.g.:
 
 ```{bash}
-qsub -I -P e14 -v DISPLAY -q express -l ncpus=4,mem=64Gb,walltime=10:00:00
+qsub -I -P e14 -v DISPLAY -q express -l ncpus=4,mem=128Gb,walltime=10:00:00
 ```
 
 5. Run the `fix_restarts.py` script, e.g.:
@@ -93,15 +93,15 @@ qsub -I -P e14 -v DISPLAY -q express -l ncpus=4,mem=64Gb,walltime=10:00:00
 ```{bash}
 cd topogtools
 fix_restarts.py --help
-./fix_restarts.py /short/x77/nah599/access-om2/control/minimal_01deg_jra55_ryf/archive/restart000/ocean/ /short/v45/aek156/access-om2/control/01deg_jra55_ryf/archive/restart476/ocean/ new_restart476
+./fix_restarts.py template-run/archive/restart000/ocean old-topo-run/archive/restart123/ocean new-topo-run/archive/restart123/ocean
 ``` 
 
+Note that `fix_restarts.py` requires Python 3 - you might need to do `module use /g/data3/hh5/public/modules; module load conda/analysis3`.
 
- 
+6. Copy the restart files for the other model components, e.g.:
 
-
-
-  
-
- 
-
+```{bash}
+cp old-topo-run/archive/restart123/accessom2_restart.nml new-topo-run/archive/restart123/
+cp -r old-topo-run/archive/restart123/atmosphere new-topo-run/archive/restart123/
+cp -r old-topo-run/archive/restart123/ice new-topo-run/archive/restart123/
+```
