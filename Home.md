@@ -3,6 +3,8 @@ Welcome to **ACCESS-OM2** &mdash; a coupled ocean-ice model and collection of [c
 
 ACCESS-OM2 consists of the [MOM 5.1](https://mom-ocean.github.io) ocean model, [CICE 5.1.2](http://oceans11.lanl.gov/trac/CICE) sea ice model, and a file-based atmosphere called [YATM](https://github.com/COSIMA/libaccessom2) coupled together using the [OASIS3-MCT v2.0](https://portal.enes.org/oasis) coupler. Regridding is done using [ESMF](https://www.earthsystemcog.org/projects/esmf/) and [KDTREE2](https://github.com/jmhodges/kdtree2).
 
+The JRA55-do model configurations and performance are described in [Kiss et al. (2019)](https://doi.org/10.5194/gmd-2019-106), with further details in the [ACCESS-OM2 technical report](https://github.com/COSIMA/ACCESS-OM2-1-025-010deg-report).
+
 ## How to run ACCESS-OM2
 
 Start by reading the [[Quick start\|Getting-started#quick-start]] guide. If you are using [raijin.nci.org.au](http://nci.org.au/systems-services/peak-system/raijin/) at the [NCI National Facility](http://nci.org.au/) then this should be all you need.
