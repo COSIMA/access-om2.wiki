@@ -1,7 +1,7 @@
 
 Welcome to **ACCESS-OM2** &mdash; a coupled ocean-ice model and collection of [configurations](http://cosima.org.au/index.php/models/) developed by the [Consortium for Ocean-Sea Ice Modelling in Australia (COSIMA)](http://cosima.org.au/).
 
-ACCESS-OM2 uses the [MOM](https://mom-ocean.github.io) ocean model, [CICE](http://oceans11.lanl.gov/trac/CICE) ice model, and a file-based atmosphere called [YATM](https://github.com/OceansAus/libaccessom2) coupled together using the [OASIS3-MCT](https://portal.enes.org/oasis) coupler.
+ACCESS-OM2 consists of the [MOM 5.1](https://mom-ocean.github.io) ocean model, [CICE 5.1.2](http://oceans11.lanl.gov/trac/CICE) sea ice model, and a file-based atmosphere called [YATM](https://github.com/COSIMA/libaccessom2) coupled together using the [OASIS3-MCT v2.0](https://portal.enes.org/oasis) coupler. Regridding is done using [ESMF](https://www.earthsystemcog.org/projects/esmf/) and [KDTREE2](https://github.com/jmhodges/kdtree2).
 
 ## How to run ACCESS-OM2
 
@@ -11,7 +11,7 @@ More detailed instructions can be found on the [[Getting Started\|Getting-starte
 
 ## Getting help and reporting issues
 
-For all help requests and error reports please create a "GitHub issue" at [ACCESS-OM2 issues](https://github.com/OceansAus/access-om2/issues).
+For all help requests and error reports please create a "GitHub issue" at [ACCESS-OM2 issues](https://github.com/COSIMA/access-om2/issues).
 
 ### For self-help
 
@@ -20,4 +20,3 @@ Setting up and running the model is primarily supported via the [[ACCESS-OM2 wik
 ## How to update this wiki
 
 The wiki attached to a public repository can be edited by anyone. Just navigate to the page you wish to edit and click on the 'edit' button on the top right hand side.
-
