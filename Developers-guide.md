@@ -50,6 +50,11 @@ Check that MOM the executable exists:
 ```{bash}
 ls $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x
 ```
+Before the CICE build, it requires to specify the libaccessom2 path by:
+
+```{bash}
+export LIBACCESSOM2_ROOT=$ACCESS_OM_DIR/src/libaccessom2/
+```
 
 Unfortunately the CICE build is resolutiond dependent, so we need to do three separate builds, one each for 1, 1/4 and 1/10th degree:
 
@@ -188,4 +193,3 @@ In this case the test runs are done directly within the interactive session.
 ## Understanding the model log output
 
 The component models of ACCESS-OM2 create a myriad of log files. This section attempts to categorise and explain these.
-
