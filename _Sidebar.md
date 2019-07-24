@@ -12,7 +12,7 @@
 
 * [[Updating an experiment|Tutorials#updating-an-experiment]]
 * [[Creating a new experiment|Creating-a-new-experiment#creating-a-new-experiment]]
-* [[Starting an experiment from existing restarts|Tutorials#Starting-an-experiment-from-existing-restarts]]
+* [[Starting an experiment from existing restarts|Tutorials#starting-a-new-experiment-using-restarts-from-a-previous-experiment]]
 * [[Integrating with the COSIMA cookbook|COSIMA-cookbook#integrating-with-cosima-cookbook]]
 * [[Archiving model output|Tutorials#archiving-model-output]]
 * [[Updating model bathymetry|Tutorials#updating-restarts-for-new-bathymetry]]
