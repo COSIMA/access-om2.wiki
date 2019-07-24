@@ -42,6 +42,8 @@ For example, continuing with interannual forcing after spinning up with repeat-y
 
 Check `archive/output*/atmosphere/log/matmxx.pe00000.log` to see if the correct forcing files are being read. Also check that `archive/output*/ice/OUTPUT` file dates are correct and that `archive/output*/ocean/time_stamp.out` is correct.
 
+Be aware that there can be subtle problems with calendars and leap years - see https://github.com/COSIMA/access-om2/issues/117 and https://github.com/COSIMA/access-om2/issues/149 
+
 ### FIXME: integration information from the following conversation
 
 aidan [09:28 AM]
