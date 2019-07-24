@@ -22,23 +22,38 @@ where `expt` is the name for your experiment. For clarity it's best if this matc
 For that matter you could also put the experiment name as the first line of `$ACCESS_OM_DIR/control/1deg_jra55_ryf/ocean/diag_table` which will make it appear in the MOM output netcdf file metadata as the global title field.
 
 More details [here](https://github.com/OceansAus/access-om2/wiki/Contributing-to-model-configurations). 
-## Starting an experiment using existing restarts
 
-For example, continuing with interannual forcing after spinning up with repeat-year forcing.
-(This is how 01deg_jra55v13_iaf was started from year 40 in the RYF 01deg_jra55v13_ryf8485_spinup6.)
+## Starting a new experiment using restarts from a previous experiment
 
-1. git clone the control directory from experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir new_control_dir` - note that you should change the cloned directory name, and use `--no-hardlinks` to avoid permissions issues in git.
-2. `cd` to the cloned control directory and check out a new branch for the new experiment
-3. change `GDATADIR` in `sync_output_to_gdata.sh`
+The first step is to work out which restart you want to begin from. [run_summary.py](https://github.com/aekiss/run_summary) can help - it will show you which run number corresponds to which date - e.g. see `/g/data3/hh5/tmp/cosima/access-om2-run-summaries`.
+
+### Simple case: no date change
+
+If you just want to continue from another experiment with no change to the start date, it's pretty straightforward: 
+
+1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir new_control_dir` - note that you should change the cloned directory name, and use `--no-hardlinks` to avoid permissions issues in git.
+2. `cd` to the cloned control directory and check out a new branch for the new experiment (e.g. `git checkout -b my_new_run`)
+3. change `GDATADIR` in `sync_output_to_gdata.sh` to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
+4. make an `archive` directory (or symlink to a directory) in your new control directory
+5. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`
+6. you may also need to copy the associated `output123/ice/cice_in.nml` to your archive - see https://github.com/payu-org/payu/issues/193
+
+### More complicated cases
+
+Things are more complicated if you want to change the run start date, for example continuing with interannual forcing after spinning up with repeat-year forcing.
+As an example, the following steps show how the IAF run `01deg_jra55v13_iaf` was started from year 40 in the RYF run `01deg_jra55v13_ryf8485_spinup6`.
+
+1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir new_control_dir` - note that you should change the cloned directory name, and use `--no-hardlinks` to avoid permissions issues in git.
+2. `cd` to the cloned control directory and check out a new branch for the new experiment (e.g. `git checkout -b my_new_run`)
+3. change `GDATADIR` in `sync_output_to_gdata.sh` to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
 4. check that `atmosphere/forcing.json` specifies the right forcing files (NB: wildcards such as `*` cannot be used following [this commit](https://github.com/OceansAus/libaccessom2/commit/5ec57165fb132cc28ecba5344701a1bc3cbac10d))
 5. check/fix `forcing_start_date` and `forcing_end_date` in `accessom2.nml`
-6. make a directory for the new experiment's output and restarts in `access-om2/archive`
-7. `cd` to the cloned control directory and create a symbolic link called `archive` that links to the directory in `access-om2/archive` you just made above
-8. Copy the restart directory you want to start from into this new directory in `access-om2/archive`, and rename it `restart000`
-9. check/fix `FORCING_CUR_DATE` and `EXP_CUR_DATE ` in `archive/restart000/accessom2_restart.nml`
-10. check/fix calendar and current model time in `archive/restart000/ocean/ocean_solo.res`
-11. For the first run you'll need to set `use_restart_time = .false.` in `ice/cice_in.nml`.
-12. After the first run you'll need to set `use_restart_time = .true.` in `ice/cice_in.nml`.
+6. make an `archive` directory (or symlink to a directory) in your new control directory
+7. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`, and rename it `restart000` (if you want to)
+8. check/fix `FORCING_CUR_DATE` and `EXP_CUR_DATE ` in `archive/restart000/accessom2_restart.nml`
+9. check/fix calendar and current model time in `archive/restart000/ocean/ocean_solo.res`
+10. for the first run you'll need to set `use_restart_time = .false.` in `ice/cice_in.nml`
+11. after the first run you'll need to set `use_restart_time = .true.` in `ice/cice_in.nml`
 
 Check `archive/output*/atmosphere/log/matmxx.pe00000.log` to see if the correct forcing files are being read. Also check that `archive/output*/ice/OUTPUT` file dates are correct and that `archive/output*/ocean/time_stamp.out` is correct.
 
