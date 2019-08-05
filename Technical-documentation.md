@@ -75,11 +75,11 @@ This section describes how to create the initial coupling field restarts.
 
 Typical resource requirements are:
 
-| Model | Horizontal grid | Model domain | Baroclinic timestep (s) | MOM cores | CICE cores | Walltime (hr/yr) | CPU (hr/yr) | Memory (Gb) |
+| Model | Grid spacing | Domain | Baroclinic timestep (s) | MOM cores | CICE cores | Walltime (hr/yr) | CPU (hr/yr) | Memory (Gb) |
 | - | - | - | - | - | - | - | - | - |
-| ACCESS-OM2 | 1° | 360×300×50 | 5400 | 216 | 24 | 0.38 | 118 | 83 |
-| ACCESS-OM2-025 | 0.25° | 1440×1080×50 | 1350-1800 | 1455 | 361 | 2.6 | 4,700 | 522 |
-| ACCESS-OM2-01 | 0.1° | 3600×2700×75 | 540 | 4358 | 799 | 10.4 | 68,000 | 2437 |
+| ACCESS-OM2 | 1° | 360 × 300 × 50 | 5400 | 216 | 24 | 0.38 | 118 | 83 |
+| ACCESS-OM2-025 | 0.25° | 1440 × 1080 × 50 | 1350-1800 | 1455 | 361 | 2.6 | 4,700 | 522 |
+| ACCESS-OM2-01 | 0.1° | 3600 × 2700 × 75 | 540 | 4358 | 799 | 10.4 | 68,000 | 2437 |
 
 Scaling and performance are discussed in sec 3 of [Kiss et al. 2019](https://doi.org/10.5194/gmd-2019-106); the corresponding plot scripts and data are [here](https://github.com/COSIMA/ACCESS-OM2-1-025-010deg-report/tree/master/figures/scaling_mom_cice). Note that the current 0.1 degree configuration (in table above) requires about half the walltime and CPU hours of the configuration in table 2 of the paper.
 
