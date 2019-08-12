@@ -102,7 +102,8 @@ git clone https://github.com/OceansAus/topogtools.git
 3. Collate the MOM restarts from both the template run with the new bathymetry and the run with the old bathymetry, e.g:
 
 ```{bash}
-module load payu
+module use /g/data3/hh5/public/modules
+module load conda/analysis3
 payu collate -d template-run/archive/restart000/ocean
 payu collate -d old-topo-run/archive/restart123/ocean
 ```
