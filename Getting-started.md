@@ -22,7 +22,7 @@ git clone https://github.com/OceansAus/1deg_jra55_ryf.git
 cd 1deg_jra55_ryf
 ```
 
-Edit the `shortpath` line in the `config.yaml` to reflect your ${PROJECT}. Then load to conda environment containing `payu` and run it:
+Edit the `shortpath` line in the `config.yaml` to reflect your ${PROJECT}. Then load the conda environment containing `payu` and run the model:
 
 ```{bash}
 module use /g/data3/hh5/public/modules
