@@ -57,6 +57,8 @@ As an example, the following steps show how the IAF run `01deg_jra55v13_iaf` was
 
 Check `archive/output*/atmosphere/log/matmxx.pe00000.log` to see if the correct forcing files are being read. Also check that `archive/output*/ice/OUTPUT` file dates are correct and that `archive/output*/ocean/time_stamp.out` is correct.
 
+If you can't get this to work you may need to omit step 10 and alter the timing information in the restart file as discussed [here](https://github.com/COSIMA/libaccessom2/issues/22#issuecomment-520298303).
+
 Be aware that there can be subtle problems with calendars and leap years - see https://github.com/COSIMA/access-om2/issues/117 and https://github.com/COSIMA/access-om2/issues/149 
 
 ### FIXME: integration information from the following conversation
