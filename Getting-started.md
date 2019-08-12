@@ -22,10 +22,11 @@ git clone https://github.com/OceansAus/1deg_jra55_ryf.git
 cd 1deg_jra55_ryf
 ```
 
-Edit the `shortpath` line in the `config.yaml` to reflect your ${PROJECT}. Then:
+Edit the `shortpath` line in the `config.yaml` to reflect your ${PROJECT}. Then load to conda environment containing `payu` and run it:
 
 ```{bash}
-module load payu
+module use /g/data3/hh5/public/modules
+module load conda/analysis3
 payu run
 ```
 
@@ -126,7 +127,8 @@ For example, to run the 1 degree JRA-55 RYF experiment:
 ```{bash}
 export EXP_DIR=$ACCESS_OM2_DIR/control/1deg_jra55_ryf/
 cd $EXP_DIR
-module load payu
+module use /g/data3/hh5/public/modules
+module load conda/analysis3
 payu run
 ```
 
