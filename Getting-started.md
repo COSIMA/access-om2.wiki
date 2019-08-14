@@ -43,14 +43,18 @@ git clone https://github.com/COSIMA/1deg_jra55_ryf.git
 cd 1deg_jra55_ryf
 ```
 
-With any of the following repositories:
+With any of the following repositories (included in [access-om2/control](https://github.com/COSIMA/access-om2/tree/master/control)):
 
+* https://github.com/COSIMA/1deg_jra55_ryf.git
 * https://github.com/COSIMA/1deg_jra55_iaf.git
 * https://github.com/COSIMA/1deg_core_nyf.git
 * https://github.com/COSIMA/025deg_jra55_ryf.git
 * https://github.com/COSIMA/025deg_jra55_iaf.git
+* https://github.com/COSIMA/025deg_core2_nyf.git
 * https://github.com/COSIMA/01deg_jra55_ryf.git
 * https://github.com/COSIMA/01deg_jra55_iaf.git
+* https://github.com/COSIMA/minimal_01deg_jra55_ryf.git
+* https://github.com/COSIMA/minimal_01deg_jra55_iaf.git
 
 ## Downloading ACCESS-OM2 and understanding the repository layout
 
@@ -148,4 +152,3 @@ If the run is unsuccessful you can find output in `$EXP_DIR/access-om2.err` and 
 ## Todo
 
 Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for further information that may need to be integrated into this page.
-
