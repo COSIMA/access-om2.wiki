@@ -9,7 +9,7 @@ is commented out in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/config.yaml`, or if n
 
 ## Updating an experiment
 
-**CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
+**CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/COSIMA/access-om2/issues/42#issuecomment-346602379)
 
 ### Use a git branch for each experiment 
 
@@ -21,7 +21,7 @@ git checkout expt
 where `expt` is the name for your experiment. For clarity it's best if this matches the name of the output directory used for the COSIMA Cookbook (e.g. `1deg_jra55_ryf_spinupN` in the next section).
 For that matter you could also put the experiment name as the first line of `$ACCESS_OM_DIR/control/1deg_jra55_ryf/ocean/diag_table` which will make it appear in the MOM output netcdf file metadata as the global title field.
 
-More details [here](https://github.com/OceansAus/access-om2/wiki/Contributing-to-model-configurations). 
+More details [here](https://github.com/COSIMA/access-om2/wiki/Contributing-to-model-configurations). 
 
 ## Starting a new experiment using restarts from a previous experiment
 
@@ -46,7 +46,7 @@ As an example, the following steps show how the IAF run `01deg_jra55v13_iaf` was
 1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir new_control_dir` - note that you should change the cloned directory name, and use `--no-hardlinks` to avoid permissions issues in git.
 2. `cd` to the cloned control directory and check out a new branch for the new experiment (e.g. `git checkout -b my_new_run`)
 3. change `GDATADIR` in `sync_output_to_gdata.sh` to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
-4. check that `atmosphere/forcing.json` specifies the right forcing files (NB: wildcards such as `*` cannot be used following [this commit](https://github.com/OceansAus/libaccessom2/commit/5ec57165fb132cc28ecba5344701a1bc3cbac10d))
+4. check that `atmosphere/forcing.json` specifies the right forcing files (NB: wildcards such as `*` cannot be used following [this commit](https://github.com/COSIMA/libaccessom2/commit/5ec57165fb132cc28ecba5344701a1bc3cbac10d))
 5. check/fix `forcing_start_date` and `forcing_end_date` in `accessom2.nml`
 6. make an `archive` directory (or symlink to a directory) in your new control directory
 7. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`, and rename it `restart000` (if you want to)
@@ -96,7 +96,7 @@ Step by step:
 1. Download topogtools. This contains a simple script that does the copying described above.
 
 ```{bash}
-git clone https://github.com/OceansAus/topogtools.git
+git clone https://github.com/COSIMA/topogtools.git
 ```
 
 2. You'll need template restarts from a run with the new bathymetry. If no previous run exists you'll need to create the restarts with a very short run from rest using the new `topog.nc` and matching CICE and MOM land masks `kmt.nc` and `ocean_mask.nc` as inputs (see step 7; create the land masks with `topogtools/topog2mask.py topog.nc kmt.nc ocean_mask.nc`).
