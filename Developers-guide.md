@@ -20,7 +20,7 @@ If you really want to build the models individually, first download the model so
 
 ```{bash}
 cd /short/${PROJECT}/${USER}
-git clone --recursive https://github.com/OceansAus/access-om2.git
+git clone --recursive https://github.com/COSIMA/access-om2.git
 cd access-om2
 export ACCESS_OM_DIR=$(pwd)
 ```
@@ -103,7 +103,7 @@ exe: fms_ACCESS-OM_${HASH}.x
 
 ## Contributing changes to the ACCESS-OM2 repository
 
-**CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/OceansAus/access-om2/issues/42#issuecomment-346602379)
+**CAUTION: OUT OF DATE!** SEE [ISSUE 42](https://github.com/COSIMA/access-om2/issues/42#issuecomment-346602379)
 
 Each of the ACCESS-OM2 model configurations are in separate repositories.
 
@@ -122,7 +122,7 @@ Navigate to the GitHub page for the model configuration to which you wish to con
 
 Navigate to the GitHub page for the fork made above and [clone it](https://help.github.com/articles/cloning-a-repository/).
 
-Add the original OceansAus model configuration repository that was forked **from** as a remote. In this case it is called upstream:
+Add the original COSIMA model configuration repository that was forked **from** as a remote. In this case it is called upstream:
 
     git remote add upstream <url>
 
