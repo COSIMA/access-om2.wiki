@@ -18,7 +18,7 @@ First download the experiment configuration:
 cd /short/${PROJECT}/${USER}/
 mkdir -p access-om2/control
 cd access-om2/control
-git clone https://github.com/OceansAus/1deg_jra55_ryf.git
+git clone https://github.com/COSIMA/1deg_jra55_ryf.git
 cd 1deg_jra55_ryf
 ```
 
@@ -39,18 +39,18 @@ You can now skip to the end of this page: [Checking model output](#checking-and-
 In addition to the 1 degree JRA55 RYF experiment used above, there are a number of other standard experiments which can be run by following the [Quick start](#quick-start) instructions. To run these replace:
 
 ```
-git clone https://github.com/OceansAus/1deg_jra55_ryf.git
+git clone https://github.com/COSIMA/1deg_jra55_ryf.git
 cd 1deg_jra55_ryf
 ```
 
 With any of the following repositories:
 
-* https://github.com/OceansAus/1deg_jra55_iaf.git
-* https://github.com/OceansAus/1deg_core_nyf.git
-* https://github.com/OceansAus/025deg_jra55_ryf.git
-* https://github.com/OceansAus/025deg_jra55_iaf.git
-* https://github.com/OceansAus/01deg_jra55_ryf.git
-* https://github.com/OceansAus/01deg_jra55_iaf.git
+* https://github.com/COSIMA/1deg_jra55_iaf.git
+* https://github.com/COSIMA/1deg_core_nyf.git
+* https://github.com/COSIMA/025deg_jra55_ryf.git
+* https://github.com/COSIMA/025deg_jra55_iaf.git
+* https://github.com/COSIMA/01deg_jra55_ryf.git
+* https://github.com/COSIMA/01deg_jra55_iaf.git
 
 ## Downloading ACCESS-OM2 and understanding the repository layout
 
@@ -62,7 +62,7 @@ First, to download the entire ACCESS-OM2 repository, including all of the config
 
 ```{bash}
 cd /short/${PROJECT}/${USER}
-git clone --recursive https://github.com/OceansAus/access-om2.git
+git clone --recursive https://github.com/COSIMA/access-om2.git
 ```
 
 Then, to simplify future instructions we give this directory a short name with:
@@ -105,7 +105,7 @@ The `control` directory contains a number of submodules, one for each standard c
 
 Working with git submodules can be tricky, fortunately there is a lot of good documentation out there, for example [here](https://www.atlassian.com/blog/git/git-submodules-workflows-tips) and [here](https://blog.github.com/2016-02-01-working-with-submodules/).
 
-If this repository layout is particularly dis(agreeable) to you for any reason, please feel free to add a comment (as others have done) on a related issue, such as [this one](https://github.com/OceansAus/access-om2/issues/42).
+If this repository layout is particularly dis(agreeable) to you for any reason, please feel free to add a comment (as others have done) on a related issue, such as [this one](https://github.com/COSIMA/access-om2/issues/42).
 
 ## Building the models
 
@@ -147,5 +147,5 @@ If the run is unsuccessful you can find output in `$EXP_DIR/access-om2.err` and 
 
 ## Todo
 
-Please see this issue: https://github.com/OceansAus/access-om2/issues/10 for further information that may need to be integrated into this page.
+Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for further information that may need to be integrated into this page.
 
