@@ -2,7 +2,7 @@
 This page will help you to get to the point of running some basic test cases using ACCESS-OM2. It is divided into several sections:
 
   1. [Quick start for Raijin users](#quick-start)
-  1. [Downloading source code](#downloading-source-code)
+  1. [Downloading source code](#downloading-access-om2-and-understanding-the-repository-layout)
   1. [Building the models](#building-the-models)
   1. [Running a test case](#running-a-test-case)
   1. [Checking model output](#checking-model-output)
