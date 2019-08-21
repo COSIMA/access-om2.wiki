@@ -11,6 +11,8 @@ Start by reading the [[Quick start\|Getting-started#quick-start]] guide. If you 
 
 More detailed instructions can be found on the [[Getting Started\|Getting-started]] page.
 
+**NOTE:** All ACCESS-OM2 model components and configurations are undergoing continual improvement. We strongly recommend that you "watch" this repo (see button at top of screen; ask to be notified of all conversations) and also watch all the [component models](https://github.com/COSIMA/access-om2/tree/master/src) and whichever [configuration(s)](https://github.com/COSIMA/access-om2/tree/master/control) you are using, to be kept informed of updates, problems and bug fixes as they arise.
+
 ## Getting help and reporting issues
 
 For all help requests and error reports please create a "GitHub issue" at [ACCESS-OM2 issues](https://github.com/COSIMA/access-om2/issues).
