@@ -30,7 +30,7 @@ module load conda/analysis3
 payu run
 ```
 
-This uses the [payu](https://github.com/marshallward/payu) workflow management tool to prepare the run and submit it as a job to the PBS job queue. See the [Raijin User Guide](https://opus.nci.org.au/display/Help/Raijin+User+Guide) to learn about job management.
+This uses the [payu](https://github.com/payu-org/payu) workflow management tool to prepare the run and submit it as a job to the PBS job queue. See the [Raijin User Guide](https://opus.nci.org.au/display/Help/Raijin+User+Guide) to learn about job management.
 
 You can now skip to the end of this page: [Checking model output](#checking-and-examining-your-results).
 
@@ -123,7 +123,7 @@ which should will build executables for all models at all resolutions. The execu
 
 ## Running a test case
 
-Each of the model configurations is run by [payu](https://github.com/marshallward/payu) from within its respective directory in `$ACCESS_OM2_DIR/control/`. The `config.yaml` within each of these subdirectories gives the PBS specification for the job, including executable names.
+Each of the model configurations is run by [payu](https://github.com/payu-org/payu) from within its respective directory in `$ACCESS_OM2_DIR/control/`. The `config.yaml` within each of these subdirectories gives the PBS specification for the job, including executable names.
 
 You will need to edit `config.yaml` to set the `project:` and `shortpath:` settings appropriately.  If you have built your own executabls or wish to use your own input then it will also be necessary to modify the `exe:` and `input:` settings.
 
