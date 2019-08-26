@@ -29,6 +29,7 @@ Check that the new ESMF_RegridWeightGen executable has been built successfully:
 ```
 ls $ACCESS_OM_DIR/tools/contrib/bin/ESMF_RegridWeightGen
 ```
+and then regenerate the weights as above.
 
 ### Comparison of OASIS3-MCT/SCRIP and ESMF weight files
 
