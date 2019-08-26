@@ -11,7 +11,13 @@ Fortunately [ESMF](https://www.earthsystemcog.org/projects/regridweightgen/) can
 
 A tool, make_remap_weights.py, is included within the ACCESS-OM2 repository that uses ESMF to create weights files.
 
-At the time of writing it is necessary to use a development snapshot of ESMF since there is currently no release version that supports the 2nd order conservative remapping scheme. On raijin this is done with:
+Regenerate the weights:
+```
+qsub make_remap_weights.sh
+```
+
+#### Compiling ESMF_RegridWeightGen
+You shouldn't need to do this, as `make_remap_weights.sh` loads the appropriate ESMF module. But just for reference this is done with:
 
 ```
 cd $ACCESS_OM_DIR/tools/contrib
@@ -22,13 +28,6 @@ Check that the new ESMF_RegridWeightGen executable has been built successfully:
 
 ```
 ls $ACCESS_OM_DIR/tools/contrib/bin/ESMF_RegridWeightGen
-```
-
-Regenerate the weights:
-
-```
-cd ../
-qsub make_remap_weights.sh
 ```
 
 ### Comparison of OASIS3-MCT/SCRIP and ESMF weight files
