@@ -17,13 +17,12 @@ Broadly speaking, the exchange of coupling fields consists of two main operation
 
 Remapping refers to interpolating fields from one grid to another. In ACCESS-OM2 grid remapping needs to be done to get the atmospheric forcing onto the CICE grid. No remapping is needed between CICE and MOM because they use identical grids. ACCESS-OM2 uses OASIS3-MCT to apply interpolation weights to perform the remapping however the weights files are created offline using a more powerful tool, [ESMF_RegridWeightGen](https://www.earthsystemcog.org/projects/regridweightgen/). Further documentation on how weights files are created can be found [here in the wiki](https://github.com/OceansAus/access-om2/wiki/Technical-documentation#creating-remapping-weights).
 
-## Model starting and restarting
+## Starting and restarting
 
-## Model load balancing
+## Load balancing
 
 ## CICE block distribution
 
 ## Build system
 
-## Future work
 
