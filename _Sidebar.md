@@ -30,6 +30,10 @@
 * [MOM](https://github.com/mom-ocean/MOM5)
 * [CICE](https://github.com/OceansAus/cice5)
 
+**[[Computational Performance|Computational-performance]]**
+
+* [[Scaling and performance|Computational-performance#Scaling-and-performance]]
+
 **[[Developer's Guide|Developers-guide]]**
 
 * [[Building models individually|Developers-guide#building-models-individually]]
@@ -38,10 +42,9 @@
 * [[Testing|Developers-guide#Testing]]
 * [[Release history|Developers-guide#Release-history]]
 
-**[[Technical Documentation]]**
+**[[Further Technical Documentation]]**
 
 * [[Creating remapping weights|Technical-documentation#creating-remapping-weights]]
-* [[Scaling and performance|Technical-documentation#Scaling-and-performance]]
 * [[MOM5 diagnostics list|Technical-documentation#MOM5-diagnostics-list]]
 
 
