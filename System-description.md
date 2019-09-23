@@ -19,6 +19,12 @@ Remapping refers to interpolating fields from one grid to another. In ACCESS-OM2
 
 ## Starting and restarting
 
+When YATM starts it reads the current time ...
+
+When CICE starts ...
+
+When MOM starts ... 
+
 ## Load balancing
 
 ## CICE block distribution
