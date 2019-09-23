@@ -42,7 +42,7 @@
 * [[Testing|Developers-guide#Testing]]
 * [[Release history|Developers-guide#Release-history]]
 
-**[[Further Technical Documentation]]**
+**[[Technical Documentation]]**
 
 * [[Creating remapping weights|Technical-documentation#creating-remapping-weights]]
 * [[MOM5 diagnostics list|Technical-documentation#MOM5-diagnostics-list]]
