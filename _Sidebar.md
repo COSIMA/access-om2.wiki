@@ -7,6 +7,7 @@
 * [[Building the models|Getting-started#building-the-models]]
 * [[Running a test case|Getting-started#running-a-test-case]]
 * [[Checking model output|Getting-started#checking-model-output]]
+* [[Running on gadi|Getting-started#running-on-gadi]]
 
 **[[Tutorials]]**
 
