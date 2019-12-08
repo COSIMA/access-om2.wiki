@@ -156,4 +156,6 @@ Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for furthe
 ## Running on gadi
 **This is a work in progress. Instructions here are (very) incomplete!**
 
-payu v1.0.6 and later works on raijin and gadi. For the former the default location for laboratories is `/short/$PROJECT/$USER`  and for gadi it is `/scratch/$PROJECT/$USER`. payu v1.0.6 is available via the `conda/analysis3-unstable environment`
+We haven't (yet) released a version of ACCESS-OM2 suitable for gadi, but we're working on it.
+
+- payu v1.0.6 and later works on raijin and gadi. For the former the default location for laboratories is `/short/$PROJECT/$USER`  and for gadi it is `/scratch/$PROJECT/$USER`. payu v1.0.6 is available via the `conda/analysis3-unstable environment`
