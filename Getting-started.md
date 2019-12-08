@@ -152,3 +152,8 @@ If the run is unsuccessful you can find output in `$EXP_DIR/access-om2.err` and 
 ## Todo
 
 Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for further information that may need to be integrated into this page.
+
+## Running on gadi
+**This is a work in progress. Instructions here are (very) incomplete!**
+
+payu v1.0.6 and later works on raijin and gadi. For the former the default location for laboratories is `/short/$PROJECT/$USER`  and for gadi it is `/scratch/$PROJECT/$USER`. payu v1.0.6 is available via the `conda/analysis3-unstable environment`
