@@ -185,7 +185,6 @@ This scaling capability was implemented in [this commit](https://github.com/COSI
 This approach could scale any JRA55-do forcing field used to drive CICE (and therefore MOM), but if you wanted additive (not multiplicative) perturbations a code change would be needed:
 https://github.com/COSIMA/libaccessom2/issues/30
 
-
 ## Changing the bathymetry, land-sea mask and OASIS remapping weights
 This tutorial describes the process to follow when changing the bathymetry and land-sea mask for the purposes of, say, opening a strait or simulating a paleo-oceanographic situation.
 
