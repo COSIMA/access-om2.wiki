@@ -156,7 +156,42 @@ Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for furthe
 ## Running on gadi
 **This is a work in progress. Instructions here are (very) incomplete!**
 
-We haven't (yet) released a version of ACCESS-OM2 suitable for gadi, but we're working on it.
+We haven't (yet) released a version of ACCESS-OM2 suitable for gadi, but we're working on it. There are test configurations available on the `gadi-transition` and `ak-dev` branches of the JRA-do-forced IAF and RYF configurations at all three resolutions in the individual config repos. `gadi-transition` is close to the old raijin configurations so is more suitable for continuation of existing runs. `ak-dev` includes many improvements an bug fixes (see the incomplete summary in the `merge ak-dev branch` pull request).
 
-- payu v1.0.6 and later works on raijin and gadi. For the former the default location for laboratories is `/short/$PROJECT/$USER`  and for gadi it is `/scratch/$PROJECT/$USER`. payu v1.0.6 is available via the `conda/analysis3-unstable environment`
+Not all configurations have been tested, and those that have been run have not had their output carefully checked.
+
+The IAF configs use JRA55-do from `qv56` which is a slightly newer version (1.3.1) from that on `ua8` used in previous runs and RYF (with small differences in near-surface temperature and humidity only). You could revert to the `ua8` version for continuation runs by undoing these changes to `atmosphere/forcing.json`
+https://github.com/COSIMA/025deg_jra55_iaf/commit/d19b5c86e0600f1b8d52cc35cb7dba206d53f15b#diff-cd3ba4f3a1c8dd37efc78631f27566b3
+and undoing the atmosphere input changes in `config.yaml`:
+https://github.com/COSIMA/025deg_jra55_iaf/commit/d19b5c86e0600f1b8d52cc35cb7dba206d53f15b#diff-259fe82e12a866f01123927480c7851b
+
+To try out a config, do this on gadi:
+```
+git clone https://github.com/COSIMA/1deg_jra55_iaf.git my-test-run
+cd my-test-run
+git checkout gadi-transition
+git checkout -b my-test-run
+```
+then edit `accessom2.nml`, `sync_output_to_gdata.sh`, `config.yaml`
+and run with
+```
+module use /g/data3/hh5/public/modules
+module load conda/analysis3-unstable
+payu setup
+git commit -am "my test run"
+payu sweep
+payu run
+```
+with "my-test-run" being whatever name you want. You can replace `1deg_jra55_iaf` above with any of these:
+```
+1deg_jra55_ryf
+025deg_jra55_iaf
+025deg_jra55_ryf
+01deg_jra55_iaf
+01deg_jra55_ryf
+```
+
+Further notes:
+- payu v1.0.6 and later works on raijin and gadi. For the former the default location for laboratories is `/short/$PROJECT/$USER`  and for gadi it is `/scratch/$PROJECT/$USER`. payu v1.0.6 is available via the `conda/analysis3-unstable environment`. More info: http://climate-cms.wikis.unsw.edu.au/Payuongadi
 - you will need to be a member of projects `hh5`, `ik11`, and `qv56`. Apply via [mancini](https://my.nci.org.au/mancini).
+- you might find useful information at https://accessdev.nci.org.au/trac/wiki/gadi
