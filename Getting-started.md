@@ -164,6 +164,7 @@ The IAF configs use JRA55-do from `qv56` which is a slightly newer version (1.3.
 https://github.com/COSIMA/025deg_jra55_iaf/commit/d19b5c86e0600f1b8d52cc35cb7dba206d53f15b#diff-cd3ba4f3a1c8dd37efc78631f27566b3
 and undoing the atmosphere input changes in `config.yaml`:
 https://github.com/COSIMA/025deg_jra55_iaf/commit/d19b5c86e0600f1b8d52cc35cb7dba206d53f15b#diff-259fe82e12a866f01123927480c7851b
+and also replacing `g/data1/` with `/g/data1a/` in these files.
 
 To try out a config, do this on gadi:
 ```
