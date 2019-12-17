@@ -192,6 +192,8 @@ with "my-test-run" being whatever name you want. You can replace `1deg_jra55_iaf
 01deg_jra55_ryf
 ```
 
+If you really want to live on the bleeding edge, replace `gadi-transition` with `ak-dev` above.
+
 Further notes:
 - payu v1.0.6 and later works on raijin and gadi. For the former the default location for laboratories is `/short/$PROJECT/$USER`  and for gadi it is `/scratch/$PROJECT/$USER`. payu v1.0.6 is available via the `conda/analysis3-unstable environment`. More info: http://climate-cms.wikis.unsw.edu.au/Payuongadi
 - you will need to be a member of projects `hh5`, `ik11`, and `qv56`. Apply via [mancini](https://my.nci.org.au/mancini).
