@@ -156,7 +156,7 @@ Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for furthe
 ## Running on gadi
 **This is a work in progress. Instructions here are (very) incomplete!**
 
-We haven't (yet) released a version of ACCESS-OM2 suitable for gadi, but we're working on it. There are test configurations available on the `gadi-transition` and `ak-dev` branches of the JRA-do-forced IAF and RYF configurations at all three resolutions in the individual config repos. `gadi-transition` is close to the old raijin configurations so is more suitable for continuation of existing runs. `ak-dev` includes many improvements an bug fixes (see the incomplete summary in the `merge ak-dev branch` pull request).
+We haven't (yet) released a version of ACCESS-OM2 suitable for gadi, but we're working on it. There are test configurations available on the `gadi-transition` and `ak-dev` branches of the JRA-do-forced IAF and RYF configurations at all three resolutions in the individual config repos. `gadi-transition` is close to the old raijin configurations so is more suitable for continuation of existing runs. `ak-dev` includes many improvements an bug fixes (see the incomplete summary in the `merge ak-dev branch` pull request, e.g. https://github.com/COSIMA/025deg_jra55_iaf/pull/4).
 
 Not all configurations have been tested, and those that have been run have not had their output carefully checked.
 
