@@ -249,15 +249,16 @@ git branch -b "recompiling 47650cc for gadi"
 
 6. Cross fingers and run `./install` again. If it works you'll have new executables in `bin`. Their names will include hashes that differ from your raijin run but match those of the commits at step 5.
 
-7. Put the executables somewhere permanent, which is visible to the gadi compute notes (e.g. your home directory)
+7. Put the executables somewhere permanent, which is visible to the gadi compute nodes (e.g. your home directory).
 
 8. Update `config.yaml` to point to these executables and use `/g/data4/ik11/inputs/` rather than `/short/public/`, e.g.
 https://github.com/COSIMA/1deg_jra55_ryf/compare/gadi-transition#diff-259fe82e12a866f01123927480c7851b
+
 *Don't* update `atmosphere/forcing.json` (there are small differences between the JRA55-do v1.3 in `/g/data1/ua8` and v1.3.1 in `/g/data/qv56/replicas/input4MIPs/CMIP6/OMIP/MRI/MRI-JRA55-do-1-3`).
 
-10. Try a `payu setup`
+9. Try a `payu setup`
 
-11. If this works, try a (short!) run: `payu run`
+10. If this works, try a (short!) run: `payu run`
 
 
 #### Further notes:
