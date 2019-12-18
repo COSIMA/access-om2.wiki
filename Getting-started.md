@@ -156,6 +156,18 @@ Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for furthe
 ## Running on gadi
 **This is a work in progress. Instructions here are (very) incomplete!**
 
+General gadi transition info is here: https://opus.nci.org.au/display/Help/Preparing+for+Gadi
+
+The changes most relevant to ACCESS-OM2 are:
+1. `/short` will no exist on gadi. The replacement `/scratch` is time-limited, so is not suitable for storing model inputs or executables. We have therefore moved inputs to 
+2. the openMPI and NetCDF library versions we used on raijin will not be available on gadi. We've upgraded them in new executables but **your old raijin executables will not run on gadi**
+3. the intel compilers we used on raijin will not be available on gadi, so we've upgraded them
+
+### Your options
+
+#### Starting a new experiment
+
+If you want to start a brand-new experiment, we recommend you use the latest executables and configurations.
 We haven't (yet) released a version of ACCESS-OM2 suitable for gadi, but we're working on it. There are test configurations available on the `gadi-transition` and `ak-dev` branches of the JRA-do-forced IAF and RYF configurations at all three resolutions in the individual config repos. `gadi-transition` is close to the old raijin configurations so is more suitable for continuation of existing runs. `ak-dev` includes many improvements an bug fixes (see the incomplete summary in the `merge ak-dev branch` pull request, e.g. https://github.com/COSIMA/025deg_jra55_iaf/pull/4).
 
 Not all configurations have been tested, and those that have been run have not had their output carefully checked.
@@ -194,7 +206,15 @@ with "my-test-run" being whatever name you want. You can replace `1deg_jra55_iaf
 
 If you really want to live on the bleeding edge, replace `gadi-transition` with `ak-dev` above.
 
-Further notes:
+#### Continuing an experiment from raijin
+
+This is where it gets tricky. Your executables from raijin will not run on gadi due to library changes. If you want to continue a run as close as possible to your raijin experiment you'll need to do some thing like this:
+1. determine the versions (i.e. git hashes) of your executables. Look in the `exe` fields in `config.yaml`. 
+- The git hash of yatm is at the end between `_` and `.exe`, e.g. in bold:
+      exe: /short/public/access-om2/bin/yatm_**b6caeab**.exe
+
+
+#### Further notes:
 - payu v1.0.6 and later works on raijin and gadi. For the former the default location for laboratories is `/short/$PROJECT/$USER`  and for gadi it is `/scratch/$PROJECT/$USER`. payu v1.0.6 is available via the `conda/analysis3-unstable environment`. More info: http://climate-cms.wikis.unsw.edu.au/Payuongadi
 - you will need to be a member of projects `hh5`, `ik11`, and `qv56`. Apply via [mancini](https://my.nci.org.au/mancini).
 - you might find useful information at https://accessdev.nci.org.au/trac/wiki/gadi
