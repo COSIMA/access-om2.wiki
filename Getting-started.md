@@ -209,7 +209,7 @@ If you really want to live on the bleeding edge, replace `gadi-transition` with 
 #### Continuing an experiment from raijin
 
 This is where it gets tricky. Your executables from raijin will not run on gadi due to library changes. If you want to continue a run as close as possible to your raijin experiment you'll need to recompile the versions you used so they work on gadi:
-1. determine the versions (i.e. git hashes) of the executables used for your raijin run. Look in the `exe` fields in `config.yaml`. These contain the git hash (at the end for yatm and before `_libaccessom2` for mom and cice, e.g. in bold:
+1. Determine the versions (i.e. git hashes) of the executables used for your raijin run. Look in the `exe` fields in `config.yaml`. These contain the git hash (at the end for yatm and before `_libaccessom2` for mom and cice), e.g. in bold (yours will probably differ):
 
       exe: /short/public/access-om2/bin/yatm_**b6caeab**.exe
 
@@ -217,14 +217,14 @@ This is where it gets tricky. Your executables from raijin will not run on gadi 
 
       exe: /short/public/access-om2/bin/cice_auscom_360x300_24p_**47650cc**_libaccessom2_b6caeab.exe
 
-2. download and compile access-om2 on gadi:
+2. Download and compile access-om2 on gadi:
 ```
 git clone --recursive https://github.com/COSIMA/access-om2.git
 cd access-om2
 ./install.sh
 ```
 
-3. check out the versions of the code you used on raijin, e.g. using the hashes above (yours will probably differ):
+3. Check out the versions of the code you used on raijin, using the hashes you found in step 1 above (yours will probably differ):
 ```
 cd src/libaccessom2
 git checkout b6caeab
@@ -237,19 +237,24 @@ git checkout 47650cc
 git branch -b "recompiling 47650cc for gadi"
 ```
 
-4. make the necessary compiler and library changes in 
+4. Make the necessary compiler and library changes in libaccessom2, mom and cice:
+- https://github.com/COSIMA/libaccessom2/compare/gadi-transition
+- https://github.com/mom-ocean/MOM5/compare/gadi-transition
+- https://github.com/COSIMA/cice5/compare/gadi-transition
 
-5. cross fingers and run `./install` again
+5. Commit these changes: `cd src; for d in *; do cd $d; git commit -am "update compiler and libraries for gadi"; cd -; done`
 
-6. put the executables somewhere permanent, which is visible to the gadi compute notes (e.g. your home directory)
+6. Cross fingers and run `./install` again. If it works you'll have new executables in `bin`. Their names will include hashes that differ from your raijin run but match those of the commits at step 5.
 
-7. update `config.yaml` to point to these executables
+7. Put the executables somewhere permanent, which is visible to the gadi compute notes (e.g. your home directory)
 
-8. also update `config.yaml` to use XXXXX rather than `/short/public/`
+8. Update `config.yaml` to point to these executables and use `/g/data4/ik11/inputs/` rather than `/short/public/`, e.g.
+https://github.com/COSIMA/1deg_jra55_ryf/compare/gadi-transition#diff-259fe82e12a866f01123927480c7851b
+*Don't* update `atmosphere/forcing.json` (there are small differences between the JRA55-do v1.3 in `/g/data1/ua8` and v1.3.1 in `/g/data/qv56/replicas/input4MIPs/CMIP6/OMIP/MRI/MRI-JRA55-do-1-3`).
 
-9. try a payu setup
+10. Try a `payu setup`
 
-10. if this works, try a (short!) run: `payu run`
+11. If this works, try a (short!) run: `payu run`
 
 
 #### Further notes:
