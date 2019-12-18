@@ -159,9 +159,9 @@ Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for furthe
 General gadi transition info is here: https://opus.nci.org.au/display/Help/Preparing+for+Gadi
 
 The changes most relevant to ACCESS-OM2 are:
-1. `/short` will no exist on gadi. The replacement `/scratch` is time-limited, so is not suitable for storing model inputs or executables. We have therefore moved inputs to 
-2. the openMPI and NetCDF library versions we used on raijin will not be available on gadi. We've upgraded them in new executables but **your old raijin executables will not run on gadi**
-3. the intel compilers we used on raijin will not be available on gadi, so we've upgraded them
+1. `/short` will not exist on gadi. The replacement `/scratch` is time-limited, so is not suitable for storing model inputs or executables. We have therefore moved inputs from `/short/public/access-om2/` to `/g/data4/ik11/inputs/access-om2/`. To access this you will need to be a member of project `ik11` (apply via [mancini](https://my.nci.org.au/mancini)).
+2. The openMPI and NetCDF library versions we used on raijin will not be available on gadi. We've upgraded them in new executables but **your old raijin executables will not run on gadi**
+3. The intel compilers we used on raijin will not be available on gadi, so we've upgraded them
 
 ### Your options
 
@@ -208,7 +208,10 @@ If you really want to live on the bleeding edge, replace `gadi-transition` with 
 
 #### Continuing an experiment from raijin
 
-This is where it gets tricky. Your executables from raijin will not run on gadi due to library changes. If you want to continue a run as close as possible to your raijin experiment you'll need to recompile the versions you used so they work on gadi:
+This is where it gets tricky. Your executables from raijin will not run on gadi due to library changes. If you want to continue a run as close as possible to your raijin experiment you'll need to recompile the versions you used so they work on gadi. Note that due to compiler changes this will not give bit-for-bit reproducibility of your previous raijin runs.
+
+It's a bit involved:
+
 1. Determine the versions (i.e. git hashes) of the executables used for your raijin run. Look in the `exe` fields in `config.yaml`. These contain the git hash (at the end for yatm and before `_libaccessom2` for mom and cice), e.g. in bold (yours will probably differ):
 
       exe: /short/public/access-om2/bin/yatm_**b6caeab**.exe
