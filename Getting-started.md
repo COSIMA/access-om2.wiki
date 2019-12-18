@@ -208,10 +208,48 @@ If you really want to live on the bleeding edge, replace `gadi-transition` with 
 
 #### Continuing an experiment from raijin
 
-This is where it gets tricky. Your executables from raijin will not run on gadi due to library changes. If you want to continue a run as close as possible to your raijin experiment you'll need to do some thing like this:
-1. determine the versions (i.e. git hashes) of your executables. Look in the `exe` fields in `config.yaml`. 
-- The git hash of yatm is at the end between `_` and `.exe`, e.g. in bold:
+This is where it gets tricky. Your executables from raijin will not run on gadi due to library changes. If you want to continue a run as close as possible to your raijin experiment you'll need to recompile the versions you used so they work on gadi:
+1. determine the versions (i.e. git hashes) of the executables used for your raijin run. Look in the `exe` fields in `config.yaml`. These contain the git hash (at the end for yatm and before `_libaccessom2` for mom and cice, e.g. in bold:
+
       exe: /short/public/access-om2/bin/yatm_**b6caeab**.exe
+
+      exe: /short/public/access-om2/bin/fms_ACCESS-OM_**50dc61e**_libaccessom2_b6caeab.x
+
+      exe: /short/public/access-om2/bin/cice_auscom_360x300_24p_**47650cc**_libaccessom2_b6caeab.exe
+
+2. download and compile access-om2 on gadi:
+```
+git clone --recursive https://github.com/COSIMA/access-om2.git
+cd access-om2
+./install.sh
+```
+
+3. check out the versions of the code you used on raijin, e.g. using the hashes above (yours will probably differ):
+```
+cd src/libaccessom2
+git checkout b6caeab
+git branch -b "recompiling b6caeab for gadi"
+cd ../mom
+git checkout 50dc61e
+git branch -b "recompiling 50dc61e for gadi"
+cd ../cice5
+git checkout 47650cc
+git branch -b "recompiling 47650cc for gadi"
+```
+
+4. make the necessary compiler and library changes in 
+
+5. cross fingers and run `./install` again
+
+6. put the executables somewhere permanent, which is visible to the gadi compute notes (e.g. your home directory)
+
+7. update `config.yaml` to point to these executables
+
+8. also update `config.yaml` to use XXXXX rather than `/short/public/`
+
+9. try a payu setup
+
+10. if this works, try a (short!) run: `payu run`
 
 
 #### Further notes:
