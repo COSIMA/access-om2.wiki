@@ -160,14 +160,14 @@ General gadi transition info is here: https://opus.nci.org.au/display/Help/Prepa
 
 The changes most relevant to ACCESS-OM2 are:
 1. `/short` will not exist on gadi. The replacement `/scratch` is time-limited, so is not suitable for storing model inputs or executables. We have therefore moved inputs from `/short/public/access-om2/` to `/g/data4/ik11/inputs/access-om2/`. To access this you will need to be a member of project `ik11` (apply via [mancini](https://my.nci.org.au/mancini)).
-2. The openMPI and NetCDF library versions we used on raijin will not be available on gadi. We've upgraded them in new executables but **your old raijin executables will not run on gadi**
-3. The intel compilers we used on raijin will not be available on gadi, so we've upgraded them
+2. The openMPI and NetCDF library versions we used on raijin will not be available on gadi. We've upgraded them in new executables but **your old raijin executables will not run on gadi**.
+3. The intel compilers we used on raijin will not be available on gadi.
 
 ### Your options
 
 #### Starting a new experiment
 
-If you want to start a brand-new experiment, we recommend you use the latest executables and configurations.
+If you want to start a brand-new experiment, we recommend you use the latest executables and configurations, which will fix the above issues (and more).
 We haven't (yet) released a version of ACCESS-OM2 suitable for gadi, but we're working on it. There are test configurations available on the `gadi-transition` and `ak-dev` branches of the JRA-do-forced IAF and RYF configurations at all three resolutions in the individual config repos. `gadi-transition` is close to the old raijin configurations so is more suitable for continuation of existing runs. `ak-dev` includes many improvements an bug fixes (see the incomplete summary in the `merge ak-dev branch` pull request, e.g. https://github.com/COSIMA/025deg_jra55_iaf/pull/4).
 
 Not all configurations have been tested, and those that have been run have not had their output carefully checked.
