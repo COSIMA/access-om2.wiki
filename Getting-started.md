@@ -257,12 +257,21 @@ https://github.com/COSIMA/1deg_jra55_ryf/compare/gadi-transition#diff-259fe82e12
 
 *Don't* update `atmosphere/forcing.json` (there are small differences between the JRA55-do v1.3 in `/g/data1/ua8` and v1.3.1 in `/g/data/qv56/replicas/input4MIPs/CMIP6/OMIP/MRI/MRI-JRA55-do-1-3`).
 
-9. Try a `payu setup`
+9. Load a version of payu that work on gadi a `payu setup`
+```
+module use /g/data3/hh5/public/modules
+module load conda/analysis3-unstable
+payu setup
+```
 
 10. If this works, try a (short!) run: `payu run`
 
 
 #### Further notes:
 - payu v1.0.6 and later works on raijin and gadi. For the former the default location for laboratories is `/short/$PROJECT/$USER`  and for gadi it is `/scratch/$PROJECT/$USER`. payu v1.0.6 is available via the `conda/analysis3-unstable environment`. More info: http://climate-cms.wikis.unsw.edu.au/Payuongadi
+```
+module use /g/data3/hh5/public/modules
+module load conda/analysis3-unstable
+```
 - you will need to be a member of projects `hh5`, `ik11`, and `qv56`. Apply via [mancini](https://my.nci.org.au/mancini).
 - you might find useful information at https://accessdev.nci.org.au/trac/wiki/gadi
