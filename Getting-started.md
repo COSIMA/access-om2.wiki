@@ -219,6 +219,7 @@ It's a bit involved:
       exe: /short/public/access-om2/bin/fms_ACCESS-OM_**50dc61e**_libaccessom2_b6caeab.x
 
       exe: /short/public/access-om2/bin/cice_auscom_360x300_24p_**47650cc**_libaccessom2_b6caeab.exe
+
 Before embarking on the steps below, first check whether the changes between your versions and those on `gadi-transition` are significant enough to warrant recompiling the code. If not, just use the `gadi-transition` branch as above.
 
 2. Download and compile access-om2 on gadi:
