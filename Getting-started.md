@@ -210,7 +210,7 @@ If you really want to live on the bleeding edge, replace `gadi-transition` with 
 
 This is where it gets tricky. Your executables from raijin will not run on gadi due to library changes. If you want to continue a run as close as possible to your raijin experiment you'll need to recompile the versions you used so they work on gadi. Note that due to compiler changes this will not give bit-for-bit reproducibility of your previous raijin runs.
 
-It's a bit involved:
+It's a bit involved, so before embarking on the steps below, first check whether the changes between your versions and those on `gadi-transition` are significant enough to warrant recompiling the code. 
 
 1. Determine the versions (i.e. git hashes) of the executables used for your raijin run. Look in the `exe` fields in `config.yaml`. These contain the git hash (at the end for yatm and before `_libaccessom2` for mom and cice), e.g. in bold (yours will probably differ):
 
@@ -224,6 +224,7 @@ It's a bit involved:
 ```
 git clone --recursive https://github.com/COSIMA/access-om2.git
 cd access-om2
+git checkout gadi-transition
 ./install.sh
 ```
 
