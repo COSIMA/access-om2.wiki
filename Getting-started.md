@@ -162,6 +162,11 @@ The changes most relevant to ACCESS-OM2 are:
 1. `/short` will not exist on gadi. The replacement `/scratch` is time-limited, so is not suitable for storing model inputs or executables. We have therefore moved inputs from `/short/public/access-om2/` to `/g/data4/ik11/inputs/access-om2/`. To access this **you will need to be a member of project `ik11`** (apply via [mancini](https://my.nci.org.au/mancini)).
 2. The openMPI and NetCDF library versions we used on raijin will not be available on gadi. We've upgraded them in new executables but **your old raijin executables will not run on gadi**.
 3. The intel compilers we used on raijin will not be available on gadi.
+4. There are 48 CPUs per node on the normal queue on gadi (compared to 16 on raijin), so if using the normal queue you will need this at the end of `config.yaml`:
+```
+platform:
+    nodesize: 48
+```
 
 ### Your options
 
