@@ -257,7 +257,7 @@ https://github.com/COSIMA/1deg_jra55_ryf/compare/gadi-transition#diff-259fe82e12
 
 *Don't* update `atmosphere/forcing.json` (there are small differences between the JRA55-do v1.3 in `/g/data1/ua8` and v1.3.1 in `/g/data/qv56/replicas/input4MIPs/CMIP6/OMIP/MRI/MRI-JRA55-do-1-3`).
 
-9. Load a version of payu that work on gadi a `payu setup`
+9. Load a version of payu that works on gadi and do `payu setup`
 ```
 module use /g/data3/hh5/public/modules
 module load conda/analysis3-unstable
