@@ -159,7 +159,7 @@ Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for furthe
 General gadi transition info is here: https://opus.nci.org.au/display/Help/Preparing+for+Gadi
 
 The changes most relevant to ACCESS-OM2 are:
-1. `/short` will not exist on gadi. The replacement `/scratch` is time-limited, so is not suitable for storing model inputs or executables. We have therefore moved inputs from `/short/public/access-om2/` to `/g/data4/ik11/inputs/access-om2/`. To access this **you will need to be a member of project `ik11`** (apply via [mancini](https://my.nci.org.au/mancini)).
+1. `/short` will not exist on gadi. The replacement `/scratch` is time-limited, so is not suitable for storing model inputs or executables. We have therefore moved inputs from `/short/public/access-om2/` to `/g/data4/ik11/inputs/access-om2/`. To access this **you will need to be a member of project `ik11`** (apply via [mancini](https://my.nci.org.au/mancini)). **You'll also need to be a member of `ua8` for RYF or `qv56` for IAF.**
 2. The openMPI and NetCDF library versions we used on raijin will not be available on gadi. We've upgraded them in new executables but **your old raijin executables will not run on gadi**.
 3. The intel compilers we used on raijin will not be available on gadi.
 4. There are 48 CPUs per node on the normal queue on gadi (compared to 16 on raijin), so if using the normal queue you will need this at the end of `config.yaml`:
@@ -280,5 +280,5 @@ payu setup
 module use /g/data3/hh5/public/modules
 module load conda/analysis3-unstable
 ```
-- you will need to be a member of projects `hh5`, `ik11`, and `qv56`. Apply via [mancini](https://my.nci.org.au/mancini).
+- you will need to be a member of projects `hh5`, `ik11`, `qv56` and `ua8`. Apply via [mancini](https://my.nci.org.au/mancini).
 - you might find useful information at https://accessdev.nci.org.au/trac/wiki/gadi
