@@ -261,6 +261,7 @@ git branch -b "recompiling 47650cc for gadi"
 
 8. Update `config.yaml` to point to these executables and use `/g/data4/ik11/inputs/` rather than `/short/public/`, e.g.
 https://github.com/COSIMA/1deg_jra55_ryf/compare/gadi-transition#diff-259fe82e12a866f01123927480c7851b
+You'll also need to set PBS flags in `config.yaml` and `sync_output_to_gdata.sh`, and also define `min_thickness = 1.0` in the `&ocean_topog_nml` group in `ocean/input.nml` if it wasn't already defined there (more info [here](https://github.com/COSIMA/access-om2/issues/161)).
 
 *Don't* update `atmosphere/forcing.json` (there are small differences between the JRA55-do v1.3 in `/g/data1/ua8` and v1.3.1 in `/g/data/qv56/replicas/input4MIPs/CMIP6/OMIP/MRI/MRI-JRA55-do-1-3`).
 
