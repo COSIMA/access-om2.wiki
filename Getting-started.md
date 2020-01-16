@@ -283,3 +283,12 @@ module load conda/analysis3-unstable
 ```
 - you will need to be a member of projects `hh5`, `ik11`, `qv56` and `ua8`. Apply via [mancini](https://my.nci.org.au/mancini).
 - you might find useful information at https://accessdev.nci.org.au/trac/wiki/gadi
+- to build from the `gadi-transition` sources, do
+```
+git clone --recursive https://github.com/COSIMA/access-om2.git
+cd access-om2
+git checkout gadi-transition
+for d in src/*; do cd $d; git checkout gadi-transition; cd ../..; done
+./install.sh
+```
+your executables will be in `./bin`.
