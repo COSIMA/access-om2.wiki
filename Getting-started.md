@@ -272,7 +272,7 @@ module load conda/analysis3-unstable
 payu setup
 ```
 
-10. If this works, try a (short!) run: `payu run`
+10. If this works, do `payu sweep` and then try a (short!) run: `payu run`
 
 
 #### Further notes:
