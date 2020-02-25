@@ -239,13 +239,13 @@ git checkout gadi-transition
 ```
 cd src/libaccessom2
 git checkout b6caeab
-git branch -b "recompiling b6caeab for gadi"
+git checkout -b "recompiling b6caeab for gadi"
 cd ../mom
 git checkout 50dc61e
-git branch -b "recompiling 50dc61e for gadi"
+git checkout -b "recompiling 50dc61e for gadi"
 cd ../cice5
 git checkout 47650cc
-git branch -b "recompiling 47650cc for gadi"
+git checkout -b "recompiling 47650cc for gadi"
 ```
 
 4. Make the necessary compiler and library changes in libaccessom2, mom and cice:
