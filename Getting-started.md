@@ -25,7 +25,7 @@ cd 1deg_jra55_ryf
 Edit the `shortpath` line in the `config.yaml` to reflect your ${PROJECT}. Then load the conda environment containing `payu` and run the model:
 
 ```{bash}
-module use /g/data3/hh5/public/modules
+module use /g/data/hh5/public/modules
 module load conda/analysis3
 payu run
 ```
@@ -131,7 +131,7 @@ For example, to run the 1 degree JRA-55 RYF experiment:
 ```{bash}
 export EXP_DIR=$ACCESS_OM2_DIR/control/1deg_jra55_ryf/
 cd $EXP_DIR
-module use /g/data3/hh5/public/modules
+module use /g/data/hh5/public/modules
 module load conda/analysis3
 payu run
 ```
@@ -159,7 +159,7 @@ Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for furthe
 General gadi transition info is here: https://opus.nci.org.au/display/Help/Preparing+for+Gadi
 
 The changes most relevant to ACCESS-OM2 are:
-1. `/short` will not exist on gadi. The replacement `/scratch` is time-limited, so is not suitable for storing model inputs or executables. We have therefore moved inputs from `/short/public/access-om2/` to `/g/data4/ik11/inputs/access-om2/`. To access this **you will need to be a member of project `ik11`** (apply via [mancini](https://my.nci.org.au/mancini)). **You'll also need to be a member of `ua8` for RYF or `qv56` for IAF.**
+1. `/short` will not exist on gadi. The replacement `/scratch` is time-limited, so is not suitable for storing model inputs or executables. We have therefore moved inputs from `/short/public/access-om2/` to `/g/data/ik11/inputs/access-om2/`. To access this **you will need to be a member of project `ik11`** (apply via [mancini](https://my.nci.org.au/mancini)). **You'll also need to be a member of `ua8` for RYF or `qv56` for IAF.**
 2. The openMPI and NetCDF library versions we used on raijin will not be available on gadi. We've upgraded them in new executables but **your old raijin executables will not run on gadi**.
 3. The intel compilers we used on raijin will not be available on gadi.
 4. There are 48 CPUs per node on the normal queue on gadi (compared to 16 on raijin), so if using the normal queue you will need this at the end of `config.yaml`:
@@ -181,7 +181,7 @@ The IAF configs use JRA55-do from `qv56` which is a slightly newer version (1.3.
 https://github.com/COSIMA/025deg_jra55_iaf/commit/d19b5c86e0600f1b8d52cc35cb7dba206d53f15b#diff-cd3ba4f3a1c8dd37efc78631f27566b3
 and undoing the atmosphere input changes in `config.yaml`:
 https://github.com/COSIMA/025deg_jra55_iaf/commit/d19b5c86e0600f1b8d52cc35cb7dba206d53f15b#diff-259fe82e12a866f01123927480c7851b
-and also replacing `g/data1/` with `/g/data1a/` in these files.
+and also replacing `/g/data1/` with `/g/data/` in these files.
 
 To try out a config, do this on gadi:
 ```
@@ -193,7 +193,7 @@ git checkout -b my-test-run
 then edit `accessom2.nml`, `sync_output_to_gdata.sh`, `config.yaml`
 and run with
 ```
-module use /g/data3/hh5/public/modules
+module use /g/data/hh5/public/modules
 module load conda/analysis3-unstable
 payu setup
 git commit -am "my test run"
@@ -259,15 +259,15 @@ git branch -b "recompiling 47650cc for gadi"
 
 7. Put the executables somewhere permanent, which is visible to the gadi compute nodes (e.g. your home directory).
 
-8. Update `config.yaml` to point to these executables and use `/g/data4/ik11/inputs/` rather than `/short/public/`, e.g.
+8. Update `config.yaml` to point to these executables and use `/g/data/ik11/inputs/` rather than `/short/public/`, e.g.
 https://github.com/COSIMA/1deg_jra55_ryf/compare/gadi-transition#diff-259fe82e12a866f01123927480c7851b
 You'll also need to set PBS flags in `config.yaml` and `sync_output_to_gdata.sh`, and also define `min_thickness = 1.0` in the `&ocean_topog_nml` group in `ocean/input.nml` if it wasn't already defined there (more info [here](https://github.com/COSIMA/access-om2/issues/161)).
 
-*Don't* update `atmosphere/forcing.json` (there are small differences between the JRA55-do v1.3 in `/g/data1/ua8` and v1.3.1 in `/g/data/qv56/replicas/input4MIPs/CMIP6/OMIP/MRI/MRI-JRA55-do-1-3`).
+*Don't* update `atmosphere/forcing.json` (there are small differences between the JRA55-do v1.3 in `/g/data/ua8` and v1.3.1 in `/g/data/qv56/replicas/input4MIPs/CMIP6/OMIP/MRI/MRI-JRA55-do-1-3`).
 
 9. Load a version of payu that works on gadi and do `payu setup`
 ```
-module use /g/data3/hh5/public/modules
+module use /g/data/hh5/public/modules
 module load conda/analysis3-unstable
 payu setup
 ```
@@ -278,7 +278,7 @@ payu setup
 #### Further notes:
 - payu v1.0.6 and later works on raijin and gadi. For the former the default location for laboratories is `/short/$PROJECT/$USER`  and for gadi it is `/scratch/$PROJECT/$USER`. payu v1.0.6 is available via the `conda/analysis3-unstable environment`. More info: http://climate-cms.wikis.unsw.edu.au/Payuongadi
 ```
-module use /g/data3/hh5/public/modules
+module use /g/data/hh5/public/modules
 module load conda/analysis3-unstable
 ```
 - you will need to be a member of projects `hh5`, `ik11`, `qv56` and `ua8`. Apply via [mancini](https://my.nci.org.au/mancini).
