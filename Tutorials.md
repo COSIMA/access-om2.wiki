@@ -25,7 +25,7 @@ More details [here](https://github.com/COSIMA/access-om2/wiki/Contributing-to-mo
 
 ## Starting a new experiment using restarts from a previous experiment
 
-The first step is to work out which restart you want to begin from. [run_summary.py](https://github.com/aekiss/run_summary) can help - it will show you which run number corresponds to which date - e.g. see `/g/data3/hh5/tmp/cosima/access-om2-run-summaries`.
+The first step is to work out which restart you want to begin from. [run_summary.py](https://github.com/aekiss/run_summary) can help - it will show you which run number corresponds to which date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`.
 
 ### Simple case: no date change
 
@@ -104,7 +104,7 @@ git clone https://github.com/COSIMA/topogtools.git
 3. Collate the MOM restarts from both the template run with the new bathymetry and the run with the old bathymetry, e.g:
 
 ```{bash}
-module use /g/data3/hh5/public/modules
+module use /g/data/hh5/public/modules
 module load conda/analysis3
 payu collate -d template-run/archive/restart000/ocean
 payu collate -d old-topo-run/archive/restart123/ocean
@@ -125,7 +125,7 @@ fix_restarts.py --help
 ``` 
 
 This can take quite a while.
-Note that `fix_restarts.py` requires Python 3 - you might need to do `module use /g/data3/hh5/public/modules; module load conda/analysis3` first.
+Note that `fix_restarts.py` requires Python 3 - you might need to do `module use /g/data/hh5/public/modules; module load conda/analysis3` first.
 
 6. Copy the restart files for the other model components, including the appropriate `kmt.nc`, e.g.:
 
@@ -144,13 +144,13 @@ The configuration should now be ready to run.
 
 YATM permits arbitrary spatiotemporal scaling of the forcing (e.g. JRA55-do), which can be useful for perturbation experiments or to eliminate occasional timestep-limiting storms.
 
-We leave the original forcing files untouched but carry multiplicative factors in auxiliary scaling files that are specified in `atmosphere/forcing.json` via an optional key `"scaling_filename"`, for example in `/g/data3/hh5/tmp/cosima/access-om2-01/01deg_jra55v13_ryf8485_spinup6_newtopog_scalewind/output435/atmosphere/forcing.json`:
+We leave the original forcing files untouched but carry multiplicative factors in auxiliary scaling files that are specified in `atmosphere/forcing.json` via an optional key `"scaling_filename"`, for example in `/g/data/hh5/tmp/cosima/access-om2-01/01deg_jra55v13_ryf8485_spinup6_newtopog_scalewind/output435/atmosphere/forcing.json`:
 ```
 {
   "description": "JRA55-do V1.3 RYF 1984-85 forcing",
   "inputs": [
     {
-      "filename": "/g/data1/ua8/JRA55-do/RYF/v1-3/RYF.rsds.1984_1985.nc",
+      "filename": "/g/data/ua8/JRA55-do/RYF/v1-3/RYF.rsds.1984_1985.nc",
       "fieldname": "rsds",
       "cname": "swfld_ai"
     },
@@ -158,13 +158,13 @@ We leave the original forcing files untouched but carry multiplicative factors i
 ...trimmed...
 
     {
-      "filename": "/g/data1/ua8/JRA55-do/RYF/v1-3/RYF.u_10.1984_1985.nc",
+      "filename": "/g/data/ua8/JRA55-do/RYF/v1-3/RYF.u_10.1984_1985.nc",
       "scaling_filename": "/home/156/aek156/payu/01deg_jra55v13_ryf8485_spinup6_newtopog_scalewind/input/RYF.u_10.1984_1985_scale.nc",
       "fieldname": "uas_10m",
       "cname": "uwnd_ai"
     },
     {
-      "filename": "/g/data1/ua8/JRA55-do/RYF/v1-3/RYF.v_10.1984_1985.nc",
+      "filename": "/g/data/ua8/JRA55-do/RYF/v1-3/RYF.v_10.1984_1985.nc",
       "scaling_filename": "/home/156/aek156/payu/01deg_jra55v13_ryf8485_spinup6_newtopog_scalewind/input/RYF.v_10.1984_1985_scale.nc",
       "fieldname": "vas_10m",
       "cname": "vwnd_ai"
@@ -218,7 +218,7 @@ The OASIS coupler is in charge of feeding CICE with the correct atmospheric forc
 
 To remake the mapping files using the new land-sea masks use the script `make_remap_weights.py` in the `access-om2/tools/` directory. This script needs the `ocean_mask.nc` and `ocean_hgrid.nc` input files from mom, as well as the JRA55 data directories and the `yatm_1deg` directory (not sure why for this last one?). I used the following command from a qsub script (executed from my `custom_topog_test` input directory) to get this working (I'm not on `x77` so couldn't use Nic's directories):
 
-`../../tools/make_remap_weights.py ./ /g/data1/ua8/JRA55-do/RYF/v1-3/ ../yatm_1deg/ --atm JRA55 --ocean MOM1 --npes 16`
+`../../tools/make_remap_weights.py ./ /g/data/ua8/JRA55-do/RYF/v1-3/ ../yatm_1deg/ --atm JRA55 --ocean MOM1 --npes 16`
 
 (the `ocean_mask.nc` and `ocean_hgrid.nc` files must be in the `./mom_1deg` folder). Note that the 1/4-degree and 1/10-degree models likely require more resources and a longer processing time (see the `tools/make_remap_weights.sh` qsub script).
 
