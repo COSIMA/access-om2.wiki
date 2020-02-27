@@ -33,7 +33,7 @@ If you just want to continue from another experiment with no change to the start
 
 1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir new_control_dir` - note that you should change the cloned directory name, and use `--no-hardlinks` to avoid permissions issues in git.
 2. `cd new_control_dir`
-2. check out the commit corresponding to the restart you have chosen to use ([run_summary.py](https://github.com/aekiss/run_summary) can help - it shows the run git hash corresponding to each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`), e.g. `git checkout abc123` if the git hash is abc123
+2. check out the commit corresponding to the restart you have chosen to use ([run_summary.py](https://github.com/aekiss/run_summary) can help - it shows the run git hash corresponding to each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`), e.g. `git checkout abc123` if the run git hash is abc123
 2. check out a new branch for the new experiment (e.g. `git checkout -b my_new_run`)
 3. change `GDATADIR` in `sync_output_to_gdata.sh` to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
 4. make an `archive` directory (or symlink to a directory) in your new control directory
@@ -47,7 +47,7 @@ As an example, the following steps show how the IAF run `01deg_jra55v13_iaf` was
 
 1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir new_control_dir` - note that you should change the cloned directory name, and use `--no-hardlinks` to avoid permissions issues in git.
 2. `cd new_control_dir`
-2. check out the commit corresponding to the restart you have chosen to use ([run_summary.py](https://github.com/aekiss/run_summary) can help - it shows the run git hash corresponding to each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`), e.g. `git checkout abc123` if the git hash is abc123
+2. check out the commit corresponding to the restart you have chosen to use ([run_summary.py](https://github.com/aekiss/run_summary) can help - it shows the run git hash corresponding to each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`), e.g. `git checkout abc123` if the run git hash is abc123
 2. check out a new branch for the new experiment (e.g. `git checkout -b my_new_run`)
 3. change `GDATADIR` in `sync_output_to_gdata.sh` to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
 4. check that `atmosphere/forcing.json` specifies the right forcing files (NB: wildcards such as `*` cannot be used following [this commit](https://github.com/COSIMA/libaccessom2/commit/5ec57165fb132cc28ecba5344701a1bc3cbac10d))
