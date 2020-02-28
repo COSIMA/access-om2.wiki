@@ -4,7 +4,7 @@ Check that the line
 ```
 # postscript: sync_output_to_gdata.sh
 ```
-is commented out in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/config.yaml`, or if not, that `GDATADIR` in `sync_output_to_gdata.sh` that is in fact where you want output and restarts to be written.
+is commented out in `$ACCESS_OM_DIR/control/1deg_jra55_ryf/config.yaml`, or if not, that `GDATADIR` in `sync_output_to_gdata.sh` is in fact where you want output and restarts to be written.
 **WARNING: double-check `GDATADIR` so you don't overwrite existing output!** - see below.
 
 ## Updating an experiment
@@ -55,7 +55,7 @@ As an example, the following steps show how the IAF run `01deg_jra55v13_iaf` was
 6. make an `archive` directory (or symlink to a directory) in your new control directory
 7. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`, and rename it `restart000` (if you want to)
 8. check/fix `FORCING_CUR_DATE` and `EXP_CUR_DATE ` in `archive/restart000/accessom2_restart.nml` (you'll probably want `FORCING_CUR_DATE` to be the date of the start of your new run, since CICE will use this if `use_restart_time = .false.` in `ice/cice_in.nml`)
-9. check/fix calendar and current model time in `archive/restart000/ocean/ocean_solo.res`
+9. check/fix calendar (should be gregorian for IAF, noleap for RYF) and current model time in `archive/restart000/ocean/ocean_solo.res`
 10. for the first run you'll need to set `use_restart_time = .false.` in `ice/cice_in.nml`
 11. after the first run you'll need to set `use_restart_time = .true.` in `ice/cice_in.nml`
 
