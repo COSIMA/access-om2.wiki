@@ -63,7 +63,7 @@ Check `archive/output*/atmosphere/log/matmxx.pe00000.log` to see if the correct 
 
 If you can't get this to work you may need to omit step 10 and alter the timing information in the restart file as discussed [here](https://github.com/COSIMA/libaccessom2/issues/22#issuecomment-520298303).
 
-Be aware that there can be subtle problems with calendars and leap years - see https://github.com/COSIMA/access-om2/issues/117 and https://github.com/COSIMA/access-om2/issues/149 
+Be aware that there can be subtle problems with calendars and leap years, which can trigger a `forcing and experiment dates are out of sync` error - see https://github.com/COSIMA/access-om2/issues/117 and https://github.com/COSIMA/access-om2/issues/149. If it doesn't bother you to have the forcing and run dates differing in more than just the year, set `allow_forcing_and_exp_date_mismatch = .true.` in the `date_manager_nml` group in `accessom2.nml`.
 
 ### FIXME: integration information from the following conversation
 
