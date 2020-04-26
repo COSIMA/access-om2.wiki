@@ -36,7 +36,7 @@ It's pretty straightforward if you want to continue from some restart in another
 2. check out the commit corresponding to the restart in `prev_control_dir` you have chosen to use ([run_summary.py](https://github.com/aekiss/run_summary) can help - it shows the run git hash corresponding to each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`), e.g. `git checkout abc123` if the run git hash starts with `abc123`
 2. check out a new branch for the new experiment (e.g. `git checkout -b my_new_experiment`; it avoids confusion if this matches your directory name)
 3. change `GDATADIR` in `sync_output_to_gdata.sh` to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
-4. do `payu setup; payu sweep` to make an `archive` directory symlink in your new control directory
+4. make an `archive` symlink: do `payu setup` to create a `work` symlink. Use `ls -l` to see where this links to and create an analogous directory with the same path but with `work` replaced with `archive`, using `mkdir -p`. Then use `ln -s <archive-path> archive` to make an `archive` directory symlink in your new control directory, where `<archive-path>` is the path you used in `mkdir -p`. Then do `payu sweep` to get rid of the `work` symlink.
 5. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`
 6. you may also need to copy the associated `output123/ice/cice_in.nml` into your `archive` - see https://github.com/payu-org/payu/issues/193
 7. run your experiment with `payu run`
@@ -53,7 +53,7 @@ As an example, the following steps show how the IAF run `01deg_jra55v13_iaf` was
 3. change `GDATADIR` in `sync_output_to_gdata.sh` to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
 4. check that `atmosphere/forcing.json` specifies the right forcing files (NB: wildcards such as `*` cannot be used following [this commit](https://github.com/COSIMA/libaccessom2/commit/5ec57165fb132cc28ecba5344701a1bc3cbac10d))
 5. check/fix `forcing_start_date` and `forcing_end_date` in `accessom2.nml`
-4. do `payu setup; payu sweep` to make an `archive` directory symlink in your new control directory
+4. make an `archive` symlink: do `payu setup` to create a `work` symlink. Use `ls -l` to see where this links to and create an analogous directory with the same path but with `work` replaced with `archive`, using `mkdir -p`. Then use `ln -s <archive-path> archive` to make an `archive` directory symlink in your new control directory, where `<archive-path>` is the path you used in `mkdir -p`. Then do `payu sweep` to get rid of the `work` symlink.
 7. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`, and rename it `restart000` (if you want to)
 6. you may also need to copy the associated `output123/ice/cice_in.nml` into your `archive` - see https://github.com/payu-org/payu/issues/193
 8. check/fix `FORCING_CUR_DATE` and `EXP_CUR_DATE ` in `archive/restart000/accessom2_restart.nml` (you'll probably want `FORCING_CUR_DATE` to be the date of the start of your new run, since CICE will use this if `use_restart_time = .false.` in `ice/cice_in.nml`)
