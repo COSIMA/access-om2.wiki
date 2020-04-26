@@ -31,14 +31,14 @@ The first step is to work out which restart you want to begin from. [run_summary
 
 It's pretty straightforward if you want to continue from some restart in another experiment and have the start date of your experiment match the date in the initial restart: 
 
-1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir new_control_dir` - note that you should change the cloned directory name, and use `--no-hardlinks` to avoid permissions issues in git.
-2. `cd new_control_dir`
-2. check out the commit corresponding to the restart you have chosen to use ([run_summary.py](https://github.com/aekiss/run_summary) can help - it shows the run git hash corresponding to each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`), e.g. `git checkout abc123` if the run git hash is abc123
-2. check out a new branch for the new experiment (e.g. `git checkout -b my_new_run`)
+1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir my_new_experiment`, where `prev_control_dir` is what you're starting from, and `my_new_experiment` is whatever you want to call your new experiment. This creates a new directory `my_new_experiment` that copies the contents of `prev_control_dir`, including its entire git commit history. Using `--no-hardlinks` to avoids potential permissions issues in git.
+2. `cd my_new_experiment`
+2. check out the commit corresponding to the restart in `prev_control_dir` you have chosen to use ([run_summary.py](https://github.com/aekiss/run_summary) can help - it shows the run git hash corresponding to each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`), e.g. `git checkout abc123` if the run git hash starts with `abc123`
+2. check out a new branch for the new experiment (e.g. `git checkout -b my_new_experiment`; it avoids confusion if this matches your directory name)
 3. change `GDATADIR` in `sync_output_to_gdata.sh` to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
 4. do `payu setup; payu sweep` to make an `archive` directory symlink in your new control directory
 5. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`
-6. you may also need to copy the associated `output123/ice/cice_in.nml` to your archive - see https://github.com/payu-org/payu/issues/193
+6. you may also need to copy the associated `output123/ice/cice_in.nml` into your `archive` - see https://github.com/payu-org/payu/issues/193
 7. run your experiment with `payu run`
 
 ### More complicated cases
@@ -46,18 +46,20 @@ It's pretty straightforward if you want to continue from some restart in another
 Things are more complicated if you want to change the run start date, for example continuing with interannual forcing after spinning up with repeat-year forcing.
 As an example, the following steps show how the IAF run `01deg_jra55v13_iaf` was started from year 40 in the RYF run `01deg_jra55v13_ryf8485_spinup6`.
 
-1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir new_control_dir` - note that you should change the cloned directory name, and use `--no-hardlinks` to avoid permissions issues in git.
-2. `cd new_control_dir`
-2. check out the commit corresponding to the restart you have chosen to use ([run_summary.py](https://github.com/aekiss/run_summary) can help - it shows the run git hash corresponding to each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`), e.g. `git checkout abc123` if the run git hash is abc123
-2. check out a new branch for the new experiment (e.g. `git checkout -b my_new_run`)
+1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir my_new_experiment`, where `prev_control_dir` is what you're starting from, and `my_new_experiment` is whatever you want to call your new experiment. This creates a new directory `my_new_experiment` that copies the contents of `prev_control_dir`, including its entire git commit history. Using `--no-hardlinks` to avoids potential permissions issues in git.
+2. `cd my_new_experiment`
+2. check out the commit corresponding to the restart you have chosen to use ([run_summary.py](https://github.com/aekiss/run_summary) can help - it shows the run git hash corresponding to each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`), e.g. `git checkout abc123` if the run git hash starts with `abc123`
+2. check out a new branch for the new experiment (e.g. `git checkout -b my_new_experiment`; it avoids confusion if this matches your directory name)
 3. change `GDATADIR` in `sync_output_to_gdata.sh` to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
 4. check that `atmosphere/forcing.json` specifies the right forcing files (NB: wildcards such as `*` cannot be used following [this commit](https://github.com/COSIMA/libaccessom2/commit/5ec57165fb132cc28ecba5344701a1bc3cbac10d))
 5. check/fix `forcing_start_date` and `forcing_end_date` in `accessom2.nml`
-6. make an `archive` directory (or symlink to a directory) in your new control directory
+4. do `payu setup; payu sweep` to make an `archive` directory symlink in your new control directory
 7. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`, and rename it `restart000` (if you want to)
+6. you may also need to copy the associated `output123/ice/cice_in.nml` into your `archive` - see https://github.com/payu-org/payu/issues/193
 8. check/fix `FORCING_CUR_DATE` and `EXP_CUR_DATE ` in `archive/restart000/accessom2_restart.nml` (you'll probably want `FORCING_CUR_DATE` to be the date of the start of your new run, since CICE will use this if `use_restart_time = .false.` in `ice/cice_in.nml`)
 9. check/fix calendar (should be gregorian for IAF, noleap for RYF) and current model time in `archive/restart000/ocean/ocean_solo.res`
 10. for the first run you'll need to set `use_restart_time = .false.` in `ice/cice_in.nml`
+7. run your experiment with `payu run`
 11. after the first run you'll need to set `use_restart_time = .true.` in `ice/cice_in.nml`
 
 Check `archive/output*/atmosphere/log/matmxx.pe00000.log` to see if the correct forcing files are being read. Also check that `archive/output*/ice/OUTPUT` file dates are correct and that `archive/output*/ocean/time_stamp.out` is correct.
