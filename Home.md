@@ -7,7 +7,7 @@ The configurations available here are updated from the version 1.0 configuration
 
 ## How to run ACCESS-OM2
 
-Start by reading the [[Quick start\|Getting-started#quick-start]] guide. If you are using [raijin.nci.org.au](http://nci.org.au/systems-services/peak-system/raijin/) at the [NCI National Facility](http://nci.org.au/) then this should be all you need.
+Start by reading the [[Quick start\|Getting-started#quick-start]] guide. If you are using [gadi.nci.org.au](http://nci.org.au/our-systems/hpc-systems) at the [NCI National Facility](http://nci.org.au/) then this should be all you need.
 
 More detailed instructions can be found on the [[Getting Started\|Getting-started]] page.
 
