@@ -1,7 +1,7 @@
 
 This page will help you to get to the point of running some basic test cases using ACCESS-OM2. It is divided into several sections:
 
-  1. [Quick start for Raijin users](#quick-start)
+  1. [Quick start for Gadi users](#quick-start)
   1. [Downloading source code](#downloading-access-om2-and-understanding-the-repository-layout)
   1. [Building the models](#building-the-models)
   1. [Running a test case](#running-a-test-case)
@@ -9,7 +9,7 @@ This page will help you to get to the point of running some basic test cases usi
 
 ## Quick start
 
-If you are using the [Raijin](http://nci.org.au/systems-services/peak-system/raijin/) supercomputer at [NCI](http://nci.org.au/) then you can use pre-built executables and the standard inputs.
+If you are using the [Gadi](http://nci.org.au/our-systems/hpc-systems) supercomputer at [NCI](http://nci.org.au/) then you can use pre-built executables and the standard inputs.
 
 The following steps will run the 1 degree JRA55 RYF experiment.
 
@@ -47,14 +47,10 @@ With any of the following repositories (included in [access-om2/control](https:/
 
 * https://github.com/COSIMA/1deg_jra55_ryf.git
 * https://github.com/COSIMA/1deg_jra55_iaf.git
-* https://github.com/COSIMA/1deg_core_nyf.git
 * https://github.com/COSIMA/025deg_jra55_ryf.git
 * https://github.com/COSIMA/025deg_jra55_iaf.git
-* https://github.com/COSIMA/025deg_core2_nyf.git
 * https://github.com/COSIMA/01deg_jra55_ryf.git
 * https://github.com/COSIMA/01deg_jra55_iaf.git
-* https://github.com/COSIMA/minimal_01deg_jra55_ryf.git
-* https://github.com/COSIMA/minimal_01deg_jra55_iaf.git
 
 ## Downloading ACCESS-OM2 and understanding the repository layout
 
@@ -80,7 +76,7 @@ If you already have an existing download and would like to update to the latest 
 
 ### The repository layout
 
-The project is arranged into a collection of repositories that are linked together using [[git submodules|http://git-scm.com/docs/git-submodule]]. The access-om2 repository is the parent, with other repositories embedded within it.
+The project is arranged into a collection of repositories that are linked together using [git submodules](http://git-scm.com/docs/git-submodule). The access-om2 repository is the parent, with other repositories embedded within it.
 
 ```{bash}
 cd $ACCESS_OM2_DIR
@@ -91,21 +87,24 @@ tree -L 2 -d
 │   ├── 01deg_jra55_ryf
 │   ├── 025deg_jra55_iaf
 │   ├── 025deg_jra55_ryf
-│   ├── 1deg_core_nyf
 │   ├── 1deg_jra55_iaf
 │   └── 1deg_jra55_ryf
 ├── src
 │   ├── cice5
 │   ├── libaccessom2
+│   │   ├── datetime-fortran
+│   │   ├── json-fortran
+│   │   ├── oasis3-mct
+│   │   ...
 │   └── mom
 ├── test
 │   └── checksums
 └── tools
     ├── contrib
-        └── esmgrids
+    └── esmgrids
 ```
 
-The `control` directory contains a number of submodules, one for each standard configuration. These repositories that can be downloaded independently and used to run experiments on Raijin. The `src` directory contains a submodule for each of the dynamical models. The `libaccessom2` repository contains the file-based atmosphere YATM, the OASIS coupler and other code needed to bolt everything together.
+The `control` directory contains a number of submodules, one for each standard configuration. These repositories that can be downloaded independently and used to run experiments on Gadi. The `src` directory contains a submodule for each of the dynamical models. The `libaccessom2` repository contains the file-based atmosphere YATM, the OASIS coupler and other code needed to bolt everything together.
 
 Working with git submodules can be tricky, fortunately there is a lot of good documentation out there, for example [here](https://www.atlassian.com/blog/git/git-submodules-workflows-tips) and [here](https://blog.github.com/2016-02-01-working-with-submodules/).
 
@@ -118,14 +117,13 @@ The easiest is simply
 cd $ACCESS_OM2_DIR
 ./install.sh
 ```
-
 which should will build executables for all models at all resolutions. The executables will be placed in the `$ACCESS_OM2_DIR/bin/` directory.
 
 ## Running a test case
 
 Each of the model configurations is run by [payu](https://github.com/payu-org/payu) from within its respective directory in `$ACCESS_OM2_DIR/control/`. The `config.yaml` within each of these subdirectories gives the PBS specification for the job, including executable names.
 
-You will need to edit `config.yaml` to set the `project:` and `shortpath:` settings appropriately.  If you have built your own executabls or wish to use your own input then it will also be necessary to modify the `exe:` and `input:` settings.
+You will need to edit `config.yaml` to set the `project:` and `shortpath:` settings appropriately.  If you have built your own executables or wish to use your own input then it will also be necessary to modify the `exe:` and `input:` settings.
 
 For example, to run the 1 degree JRA-55 RYF experiment:
 ```{bash}
