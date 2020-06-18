@@ -49,8 +49,6 @@
 * [[Creating remapping weights|Technical-documentation#creating-remapping-weights]]
 * [[MOM5 diagnostics list|Technical-documentation#MOM5-diagnostics-list]]
 
-**[[Publishing]]**
-
-* [[Guide to publishing data at NCI|Guide-to-publishing-data-at-NCI]]
+**[[Publishing data at NCI|Guide-to-publishing-data-at-NCI]]**
 
 **[[FAQ]]**
