@@ -13,7 +13,7 @@ The general rules are:
 1. One variable per file
 2. CF-1.6 compliant file
 2. Time series split into multiple files of an appropriate size, usually 1 year
-3. Files named for the time period and variable with no dashes allowed
+3. Files named for the time period and variable, with underscores in variable names replaced with dashes
 4. Files grouped into sub-directories by variable, and named the same as the variable
 5. Variables from an experiment grouped as subdirectories named for the model type, with a top level directory with a unique experiment name
 6. Appropriate meta-data in all files
