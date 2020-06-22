@@ -13,9 +13,36 @@ The general rules are:
 1. One variable per file
 2. CF-1.6 compliant file
 2. Time series split into multiple files of an appropriate size, usually 1 year
-3. Files named for the time period and variable, with underscores in variable names replaced with dashes
-4. Files grouped into sub-directories by variable, and named the same as the variable
-5. Variables from an experiment grouped as subdirectories named for the model type, with a top level directory with a unique experiment name
+3. Files named for the time period and variable, with underscores in variable names replaced with dashes, e.g. `age-global_access-om2-01_193901_193906.nc`
+4. Files grouped into sub-directories by variable, and named the same as the variable, e.g.
+```
+aice-m
+├── aice-m_access-om2-01_194301_194312.nc
+├── aice-m_access-om2-01_194401_194412.nc
+├── aice-m_access-om2-01_194501_194512.nc
+└── aice-m_access-om2-01_194601_194612.nc
+```
+5. Variables from an experiment grouped as subdirectories named for the model type, with a top level directory with a unique experiment name, e.g. for experiment `jra55v13_ryf8485`:
+```
+jra55v13_ryf8485
+├── ocean
+│   ├── temp
+│   ├── evap
+│   ├── runoff
+│   ├── u
+│   ├── v
+│   ├── salt
+│   ├── pot-rho-2
+│   ├── age-global
+│   └── surface-salt
+└── ice
+    ├── hs-m
+    ├── vicen-m
+    ├── aice-m
+    └── hi-m
+
+46 directories
+```
 6. Appropriate meta-data in all files
 
 ## Splitting variables
