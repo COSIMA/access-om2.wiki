@@ -40,8 +40,6 @@ jra55v13_ryf8485
     ├── vicen-m
     ├── aice-m
     └── hi-m
-
-46 directories
 ```
 6. Appropriate meta-data in all files
 
