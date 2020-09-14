@@ -40,23 +40,27 @@ Check that the YATM executable exists to determine whether the build was success
 ls $ACCESS_OM_DIR/src/libaccessom2/build/bin/yatm.exe
 ```
 
-Now build MOM:
-```{bash}
-cd $ACCESS_OM_DIR/src/mom/exp
-./MOM_compile.csh --type ACCESS-OM --platform nci
-```
 
-Check that MOM the executable exists:
-```{bash}
-ls $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x
-```
-Before the CICE build, it requires to specify the libaccessom2 path by:
+Before the MOM and CICE builds, it is required to specify the libaccessom2 path by:
 
 ```{bash}
 export LIBACCESSOM2_ROOT=$ACCESS_OM_DIR/src/libaccessom2/
 ```
 
-Unfortunately the CICE build is resolutiond dependent, so we need to do three separate builds, one each for 1, 1/4 and 1/10th degree:
+Now build MOM:
+
+```{bash}
+cd $ACCESS_OM_DIR/src/mom/exp
+./MOM_compile.csh --type ACCESS-OM --platform nci
+```
+
+
+Check that MOM the executable exists:
+```{bash}
+ls $ACCESS_OM_DIR/src/mom/exec/nci/ACCESS-OM/fms_ACCESS-OM.x
+```
+
+Unfortunately the CICE build is resolution dependent, so we need to do three separate builds, one each for 1, 1/4 and 1/10th degree:
 
 ```{bash}
 cd $ACCESS_OM_DIR/src/cice5
