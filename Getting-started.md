@@ -15,7 +15,7 @@ The following steps will run the 1 degree JRA55 RYF experiment.
 
 First download the experiment configuration:
 ```{bash}
-cd /short/${PROJECT}/${USER}/
+cd /scratch/${PROJECT}/${USER}/
 mkdir -p access-om2/control
 cd access-om2/control
 git clone https://github.com/COSIMA/1deg_jra55_ryf.git
