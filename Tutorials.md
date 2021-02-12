@@ -37,10 +37,11 @@ It's pretty straightforward if you want to continue from some restart in another
 2. if you want to start from a restart that isn't the most recent in `prev_control_dir` it's a good idea to check out the commit corresponding to that restart in case the configuration for that run was different from the latest, e.g. `git checkout abc123` if the git hash for the run that generated that restart starts with `abc123`. You can determine the relevant git hash with `git log` or by using [run_summary.py](https://github.com/aekiss/run_summary) which tabulates the run git hash for each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`.
 2. check out a new branch for the new experiment (e.g. `git checkout -b my_new_experiment`; it avoids confusion if this matches your directory name)
 3. change `SYNCDIR` in `sync_data.sh` (or `GDATADIR` in `sync_output_to_gdata.sh` in older configurations) to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING SYNCDIR/GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
-3. update `metadata.yaml` if you want to document how your new experiment differs from `prev_control_dir`
 4. make an `archive` symlink: do `payu setup` to create a `work` symlink. Use `ls -l` to see where this links to and create an analogous directory with the same path but with `work` replaced with `archive`, using `mkdir -p`. Then use `ln -s <archive-path> archive` to make an `archive` directory symlink in your new control directory, where `<archive-path>` is the path you used in `mkdir -p`. Then do `payu sweep` to get rid of the `work` symlink.
 5. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`
 6. you may also need to copy the associated `output123/ice/cice_in.nml` into your `archive` - see https://github.com/payu-org/payu/issues/193
+6. make whatever other configuration changes you want
+3. update `metadata.yaml` if you want to document how your new experiment differs from `prev_control_dir`
 7. run your experiment with `payu run`
 
 ### More complicated cases
