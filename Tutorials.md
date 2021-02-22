@@ -40,6 +40,7 @@ It's pretty straightforward if you want to continue from some restart in another
 4. make an `archive` symlink: do `payu setup` to create a `work` symlink. Use `ls -l` to see where this links to and create an analogous directory with the same path but with `work` replaced with `archive`, using `mkdir -p`. Then use `ln -s <archive-path> archive` to make an `archive` directory symlink in your new control directory, where `<archive-path>` is the path you used in `mkdir -p`. Then do `payu sweep` to get rid of the `work` symlink.
 5. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`
 6. you may also need to copy the associated `output123/ice/cice_in.nml` into your `archive` - see https://github.com/payu-org/payu/issues/193
+6. check that `restart = .true.` and `runtype = 'continue'` in the `&setup_nml` group in `ice/cice_in.nml`  
 6. make whatever other configuration changes you want
 3. update `metadata.yaml` if you want to document how your new experiment differs from `prev_control_dir`
 7. run your experiment with `payu run`
