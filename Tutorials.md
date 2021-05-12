@@ -211,8 +211,11 @@ The perturbation netcdf files specified by the `"value"` field should have the s
 
 The scaling values are arbitrary. See [this notebook](https://github.com/aekiss/notebooks/blob/master/make-jra55-scaling.ipynb) for examples of how to create them.
 
+Finally, please look at the reference issues below, they contain a detailed and useful discussion of this feature.  
+
 References: 
 
+- https://github.com/COSIMA/libaccessom2/issues/30
 - https://github.com/COSIMA/libaccessom2/issues/31
 
 
