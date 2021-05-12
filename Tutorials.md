@@ -169,7 +169,7 @@ The scaling and offset fields can be multiple and any combination of:
 Furthermore the temporal variation can be either:
 
 - referenced to the experiment calendar, allowing progressive changes spanning multiple RYF years (e.g. a ramp over several RYF years), or
-- eferenced to the forcing calendar, and therefore repeating in each RYF year (e.g. to damp out a storm)
+- referenced to the forcing calendar, and therefore repeating in each RYF year (e.g. to damp out a storm)
 
 An example of the `forcing.json` syntax to achieve the above is as follows:
 
@@ -200,16 +200,16 @@ An example of the `forcing.json` syntax to achieve the above is as follows:
 }
 ```
 
-The `perturbations` element is a list of `pertubation` elements describing how to perform a scaling or offset. Within each pertubation there are 4 configuration fields as follows:
+The `perturbations` element is a list of `perturbation` elements describing how to perform a scaling or offset. Within each perturbation there are 4 configuration fields as follows:
 
-`"type"`: This can be either `"scaling"` or `"offset"`
-`"dimension"`: This can be either `"spatial"`, `"temporal"`, `"spatiotemporal"` or `"constant"`
-`"value"`: Can be a string or an integer depending on the value for `"dimension"`. For `"spatial"` this needs to be the path to a netcdf with a 2 dimensional variable. For dimension `"temporal"` the pertubation variable should be 1 dimensional. For dimension `"spatiotemporal"` the pertubation variable should be 3 dimensional. For dimension `"constant"` this should be a single float or integer. 
-`"calendar"`: This can be either `"forcing"` or `"experiment"`. 
+- `"type"`: This can be either `"scaling"` or `"offset"`.
+- `"dimension"`: This can be either `"spatial"`, `"temporal"`, `"spatiotemporal"` or `"constant"`.
+- `"value"`: Can be a string or an integer depending on the value for `"dimension"`. For `"spatial"` this needs to be the path to a netcdf with a 2 dimensional variable. For dimension `"temporal"` the perturbation variable should be 1 dimensional. For dimension `"spatiotemporal"` the perturbation variable should be 3 dimensional. For dimension `"constant"` this should be a single float or integer. 
+- `"calendar"`: This can be either `"forcing"` or `"experiment"`. 
 
-The perturbation netcdf files specified by the `"value"` field should have the same structure (variable and dimension names and order) as the forcing file that it will scale, specified by `"filename"` (e.g. `RYF.u_10.1984_1985.nc` and `RYF.v_10.1984_1985.nc` above). Note that the scaling fields only need to be defined for the forcing times they are required. If the scaling file is present and defined for a given forcing time and field, the forcing field seen by the model will be the original field multiplied by the scaling factor. Otherwise the original field will be used.
+The perturbation netcdf files specified by the `"value"` field should have the same structure (variable and dimension names and order) as the forcing file that it will scale, specified by `"filename"`. Note that the scaling fields only need to be defined for the forcing times they are required.
 
-The scaling values are arbitrary. See [this notebook](https://github.com/aekiss/notebooks/blob/master/make-jra55-scaling.ipynb) for examples, they and are simply 1 minus a Gaussian in x,y,t which is localised to the location and time at which a problematic storm occurred in the JRA55-do data (see discussion [here](https://github.com/COSIMA/access-om2/issues/133)).
+The scaling values are arbitrary. See [this notebook](https://github.com/aekiss/notebooks/blob/master/make-jra55-scaling.ipynb) for examples of how to create them.
 
 References: 
 
