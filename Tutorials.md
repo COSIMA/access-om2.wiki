@@ -171,7 +171,7 @@ Furthermore the temporal variation can be either:
 - referenced to the experiment calendar, allowing progressive changes spanning multiple RYF years (e.g. a ramp over several RYF years), or
 - referenced to the forcing calendar, and therefore repeating in each RYF year (e.g. to damp out a storm)
 
-An example of the `forcing.json` syntax to achieve the above is as follows:
+An example of the `forcing.json` syntax is as follows:
 
 ```
 {
@@ -200,7 +200,7 @@ An example of the `forcing.json` syntax to achieve the above is as follows:
 }
 ```
 
-The `perturbations` element is a list of `perturbation` elements describing how to perform a scaling or offset. Within each perturbation there are 4 configuration fields as follows:
+The `perturbations` list of elements each of which describes how to perform a scaling or offset. Within each element there are 4 configuration fields as follows:
 
 - `"type"`: This can be either `"scaling"` or `"offset"`.
 - `"dimension"`: This can be either `"spatial"`, `"temporal"`, `"spatiotemporal"` or `"constant"`.
@@ -213,7 +213,7 @@ The scaling values are arbitrary. See [this notebook](https://github.com/aekiss/
 
 There are a couple of things that can be done to sanity check a perturbations configuration. They are:
 
-1. Look at the YATM log file `atmosphere/log/matmxx.pe00000.log`. It contains output that indicates how many perturbations are being applied for a particular field and time point. It also prints out a checksum for each atmospheric field being passed to the coupler. This checksum is calculated as the literal sum of all field values. Therefore it's possible to compare the checksums with and without perturbations and verify that they are as expected. 
+1. Look at the YATM log file `atmosphere/log/matmxx.pe00000.log`. It contains output that indicates how many perturbations are being applied for a particular field and time point. It also prints a checksum for each atmospheric field being passed to the coupler. This checksum is calculated as the sum of all field values. Therefore it's possible to compare the checksums with and without perturbations and verify that they are as expected. 
 2. The ice model (CICE) has a namelist parameter in `cice/input_ice.nml` called `chk_a2i_fields`. If this is set to `.true.` then a file called `ice/fields_a2i_in_ice.nc` will be dumped as the model runs. This contains the coupling fields at every timestep received by the ice model. Try comparing these fields with and without the perturbations.
 3. There are detailed tests in `src/libaccessom2/tests/FORCING_SCALING_AND_OFFSET` and `src/libaccessom2/libforcing/test`. The perturbation configuration in these tests can be modified.  
 
