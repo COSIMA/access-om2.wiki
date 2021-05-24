@@ -34,41 +34,33 @@ It's pretty straightforward if you want to continue from some restart in another
 1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir my_new_experiment`, where `prev_control_dir` is what you're starting from, and `my_new_experiment` is whatever you want to call your new experiment. This creates a new directory `my_new_experiment` that copies the contents of `prev_control_dir`, including its entire git commit history. Using `--no-hardlinks` to avoids potential permissions issues in git.
 2. `cd my_new_experiment`
 3. view your git remotes with `git remote -v`. You may wish to fix `origin` if you don't want it to refer to `prev_control_dir`, e.g. `git remote set-url origin https://github.com/COSIMA/1deg_jra55_iaf.git` if you're using that config.
-2. if you want to start from a restart that isn't the most recent in `prev_control_dir` it's a good idea to check out the commit corresponding to that restart in case the configuration for that run was different from the latest, e.g. `git checkout abc123` if the git hash for the run that generated that restart starts with `abc123`. You can determine the relevant git hash with `git log` or by using [run_summary.py](https://github.com/aekiss/run_summary) which tabulates the run git hash for each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`.
-2. check out a new branch for the new experiment (e.g. `git checkout -b my_new_experiment`; it avoids confusion if this matches your directory name)
-3. change `SYNCDIR` in `sync_data.sh` (or `GDATADIR` in `sync_output_to_gdata.sh` in older configurations) to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING SYNCDIR/GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
-4. make an `archive` symlink: do `payu setup` to create a `work` symlink. Use `ls -l` to see where this links to and create an analogous directory with the same path but with `work` replaced with `archive`, using `mkdir -p`. Then use `ln -s <archive-path> archive` to make an `archive` directory symlink in your new control directory, where `<archive-path>` is the path you used in `mkdir -p`. Then do `payu sweep` to get rid of the `work` symlink.
-5. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`
-6. you may also need to copy the associated `output123/ice/cice_in.nml` into your `archive` - see https://github.com/payu-org/payu/issues/193
-6. check that `restart = .true.` and `runtype = 'continue'` in the `&setup_nml` group in `ice/cice_in.nml`  
-6. make whatever other configuration changes you want
-3. update `metadata.yaml` if you want to document how your new experiment differs from `prev_control_dir`
-7. run your experiment with `payu run`
+4. if you want to start from a restart that isn't the most recent in `prev_control_dir` it's a good idea to check out the commit corresponding to that restart in case the configuration for that run was different from the latest, e.g. `git checkout abc123` if the git hash for the run that generated that restart starts with `abc123`. You can determine the relevant git hash with `git log` or by using [run_summary.py](https://github.com/aekiss/run_summary) which tabulates the run git hash for each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`.
+5. check out a new branch for the new experiment (e.g. `git checkout -b my_new_experiment`; it avoids confusion if this matches your directory name)
+6. change `SYNCDIR` in `sync_data.sh` (or `GDATADIR` in `sync_output_to_gdata.sh` in older configurations) to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING SYNCDIR/GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
+7. make an `archive`: do `payu setup && payu sweep` which will create an archive directory named the same as the control directory in the archive path (archive path is printed to the terminal during `setup`)
+8. copy (or link) the required restart and output directories from the previous experiment (say, `restart123` and `output123`) into the newly created archive directory (you will need the output directory due to this bug https://github.com/payu-org/payu/issues/193)
+9. run `payu setup` to check the correct restart files are being picked up and added to `manifests/restart.yaml`
+10. make whatever other configuration changes you want
+11. update `metadata.yaml` if you want to document how your new experiment differs from `prev_control_dir`
+12. sweep and run your experiment with `payu sweep && payu run`
 
 ### More complicated cases
 
 Things are more complicated if you want to change the run start date, for example continuing with interannual forcing after spinning up with repeat-year forcing.
 As an example, the following steps show how the IAF run `01deg_jra55v13_iaf` was started from year 40 in the RYF run `01deg_jra55v13_ryf8485_spinup6`.
 
-1. git clone the control directory from the experiment you are starting from, e.g. `git clone --no-hardlinks prev_control_dir my_new_experiment`, where `prev_control_dir` is what you're starting from, and `my_new_experiment` is whatever you want to call your new experiment. This creates a new directory `my_new_experiment` that copies the contents of `prev_control_dir`, including its entire git commit history. Using `--no-hardlinks` to avoids potential permissions issues in git.
-2. `cd my_new_experiment`
-2. check out the commit corresponding to the restart you have chosen to use ([run_summary.py](https://github.com/aekiss/run_summary) can help - it shows the run git hash corresponding to each run number and model date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`), e.g. `git checkout abc123` if the run git hash starts with `abc123`
-2. check out a new branch for the new experiment (e.g. `git checkout -b my_new_experiment`; it avoids confusion if this matches your directory name)
-3. change `GDATADIR` in `sync_output_to_gdata.sh` to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
-4. check that `atmosphere/forcing.json` specifies the right forcing files (NB: wildcards such as `*` cannot be used following [this commit](https://github.com/COSIMA/libaccessom2/commit/5ec57165fb132cc28ecba5344701a1bc3cbac10d))
-5. check/fix `forcing_start_date` and `forcing_end_date` in `accessom2.nml`
-4. make an `archive` symlink: do `payu setup` to create a `work` symlink. Use `ls -l` to see where this links to and create an analogous directory with the same path but with `work` replaced with `archive`, using `mkdir -p`. Then use `ln -s <archive-path> archive` to make an `archive` directory symlink in your new control directory, where `<archive-path>` is the path you used in `mkdir -p`. Then do `payu sweep` to get rid of the `work` symlink.
-7. copy the required restart directory from the previous experiment (say, `restart123`) into `archive`, and rename it `restart000` (if you want to)
-6. you may also need to copy the associated `output123/ice/cice_in.nml` into your `archive` - see https://github.com/payu-org/payu/issues/193
-8. check/fix `FORCING_CUR_DATE` and `EXP_CUR_DATE ` in `archive/restart000/accessom2_restart.nml` (you'll probably want `FORCING_CUR_DATE` to be the date of the start of your new run, since CICE will use this if `use_restart_time = .false.` in `ice/cice_in.nml`)
-9. check/fix calendar (should be gregorian for IAF, noleap for RYF) and current model time in `archive/restart000/ocean/ocean_solo.res`
-10. for the first run you'll need to set `use_restart_time = .false.` in `ice/cice_in.nml`
-7. run your experiment with `payu run`
-11. after the first run you'll need to set `use_restart_time = .true.` in `ice/cice_in.nml`
+Follow steps as above, but the following may also be required:
+
+1. check that `atmosphere/forcing.json` specifies the right forcing files (NB: wildcards such as `*` cannot be used following [this commit](https://github.com/COSIMA/libaccessom2/commit/5ec57165fb132cc28ecba5344701a1bc3cbac10d))
+2. check/fix `forcing_start_date` and `forcing_end_date` in `accessom2.nml`
+3. check/fix `FORCING_CUR_DATE` and `EXP_CUR_DATE ` in `archive/restart000/accessom2_restart.nml` (you'll probably want `FORCING_CUR_DATE` to be the date of the start of your new run, since CICE will use this if `use_restart_time = .false.` in `ice/cice_in.nml`)
+4. check/fix calendar (should be gregorian for IAF, noleap for RYF) and current model time in `archive/restart000/ocean/ocean_solo.res`
+5. for the first run you'll need to set `use_restart_time = .false.` in `ice/cice_in.nml`
+6. after the first run you'll need to set `use_restart_time = .true.` in `ice/cice_in.nml`
 
 Check `archive/output*/atmosphere/log/matmxx.pe00000.log` to see if the correct forcing files are being read. Also check that `archive/output*/ice/OUTPUT` file dates are correct and that `archive/output*/ocean/time_stamp.out` is correct.
 
-If you can't get this to work you may need to omit step 10 and alter the timing information in the restart file as discussed [here](https://github.com/COSIMA/libaccessom2/issues/22#issuecomment-520298303).
+If you can't get this to work you may need alter the timing information in the restart file as discussed [here](https://github.com/COSIMA/libaccessom2/issues/22#issuecomment-520298303).
 
 Be aware that there can be subtle problems with calendars and leap years, which can trigger a `forcing and experiment dates are out of sync` error - see https://github.com/COSIMA/access-om2/issues/117 and https://github.com/COSIMA/access-om2/issues/149. If it doesn't bother you to have the forcing and run dates differing in more than just the year, set `allow_forcing_and_exp_date_mismatch = .true.` in the `date_manager_nml` group in `accessom2.nml`.
 
