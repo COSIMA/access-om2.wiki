@@ -154,9 +154,10 @@ f = scaling(x,y,t)*f + offset(x,y,t)
 The scaling and offset fields can be multiple and any combination of:
 
 1. An arbitrary spatiotemporal variation, or
-2. an arbitrary spatial variation (temporally constant), or
-3. arbitrary temporal variation (spatially constant), or
-4. constant in both space and time
+2. a sum of (arbitrary spatial patterns multiplied by arbitrary temporal variations), e.g. an EOF reconstruction, or
+3. an arbitrary spatial variation (temporally constant), or
+4. arbitrary temporal variation (spatially constant), or
+5. constant in both space and time
 
 Furthermore the temporal variation can be either:
 
@@ -185,7 +186,13 @@ An example of the `forcing.json` syntax is as follows:
           "dimension": "constant",
           "value": 5,
           "calendar": "forcing"
-        }
+        },
+        {
+          "type": "separable",
+          "dimension": ["temporal", "spatial"],
+          "value": ["../test_data/temporal.RYF.rsds.1990_1991.nc", "../test_data/spatial.RYF.rsds.1990_1991.nc"]
+          "calendar": "forcing"
+        },
       ]
     }
  ]
@@ -194,9 +201,9 @@ An example of the `forcing.json` syntax is as follows:
 
 The `perturbations` list of elements each of which describes how to perform a scaling or offset. Within each element there are 4 configuration fields as follows:
 
-- `"type"`: This can be either `"scaling"` or `"offset"`.
-- `"dimension"`: This can be either `"spatial"`, `"temporal"`, `"spatiotemporal"` or `"constant"`.
-- `"value"`: Can be a string or an integer depending on the value for `"dimension"`. For `"spatial"` this needs to be the path to a netcdf with a 2 dimensional variable. For dimension `"temporal"` the perturbation variable should be 1 dimensional. For dimension `"spatiotemporal"` the perturbation variable should be 3 dimensional. For dimension `"constant"` this should be a single float or integer. 
+- `"type"`: This can be either `"scaling"`, `"offset"` or `"separable"`. 
+- `"dimension"`: This can be either `"spatial"`, `"temporal"`, `"spatiotemporal"`, `"constant"`, or `["temporal", "spatial"]`. The last option is only valid when the `"type"` is `"separable"`.
+- `"value"`: Can be a string, an integer/float or list depending on the value for `"dimension"`. For `"spatial"` this needs to be the path to a netcdf with a 2 dimensional variable. For dimension `"temporal"` the perturbation variable should be 1 dimensional. For dimension `"spatiotemporal"` the perturbation variable should be 3 dimensional. For dimension `"constant"` this should be a single float or integer. For dimension `["temporal", "spatial"]` this needs to be a 2-element list with first element being a filename that has a temporal dimension only and second element a filename with a spatial dimension only. 
 - `"calendar"`: This can be either `"forcing"` or `"experiment"`. 
 
 The perturbation netcdf files specified by the `"value"` field should have the same structure (variable and dimension names and order) as the forcing file that it will scale, specified by `"filename"`. Note that the scaling fields only need to be defined for the forcing times they are required.
