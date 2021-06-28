@@ -116,8 +116,10 @@ payu collate -d old-topo-run/archive/restart123/ocean
 4. Get an interactive PBS session with additional CPUs and memory, e.g.:
 
 ```{bash}
-qsub -I -v DISPLAY -q normalbw -l ncpus=4,mem64Gb,walltime=10:00:00
+qsub -I -v DISPLAY -q normalbw -l ncpus=4,mem64Gb,walltime=10:00:00,storage=gdata/hh5+gdata/ik11+gdata/cj50
 ```
+
+(add other `storage` points as appropriate)
 
 5. Run the `fix_restarts.py` script to create new MOM restarts based on the old restarts but with the new bathymetry and any new ocean points filled in with the template, e.g.:
 
