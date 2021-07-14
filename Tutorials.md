@@ -181,19 +181,22 @@ An example of the `forcing.json` syntax is as follows:
           "type": "scaling",
           "dimension": "spatiotemporal",
           "value": "../test_data/scaling.RYF.rsds.1990_1991.nc",
-          "calendar": "forcing"
+          "calendar": "forcing",
+          "comment": ""
         },
         {
           "type": "offset",
           "dimension": "constant",
           "value": 5,
-          "calendar": "forcing"
+          "calendar": "forcing",
+          "comment": ""
         },
         {
           "type": "separable",
           "dimension": ["temporal", "spatial"],
           "value": ["../test_data/temporal.RYF.rsds.1990_1991.nc", "../test_data/spatial.RYF.rsds.1990_1991.nc"]
           "calendar": "forcing"
+          "comment": ""
         },
       ]
     }
@@ -201,12 +204,15 @@ An example of the `forcing.json` syntax is as follows:
 }
 ```
 
-The `perturbations` list of elements each of which describes how to perform a scaling or offset. Within each element there are 4 configuration fields as follows:
+The `perturbations` list of elements each of which describes how to perform a scaling or offset. Within each element there are 5 configuration fields as follows:
 
 - `"type"`: This can be either `"scaling"`, `"offset"` or `"separable"`. 
 - `"dimension"`: This can be either `"spatial"`, `"temporal"`, `"spatiotemporal"`, `"constant"`, or `["temporal", "spatial"]`. The last option is only valid when the `"type"` is `"separable"`.
 - `"value"`: Can be a string, an integer/float or list depending on the value for `"dimension"`. For `"spatial"` this needs to be the path to a netcdf with a 2 dimensional variable. For dimension `"temporal"` the perturbation variable should be 1 dimensional. For dimension `"spatiotemporal"` the perturbation variable should be 3 dimensional. For dimension `"constant"` this should be a single float or integer. For dimension `["temporal", "spatial"]` this needs to be a 2-element list with first element being a filename that has a temporal dimension only and second element a filename with a spatial dimension only. 
-- `"calendar"`: This can be either `"forcing"` or `"experiment"`. 
+- `"calendar"`: This can be either `"forcing"` or `"experiment"`.
+- `"comment"`: This must be present, even if it is empty.
+
+All of the above five fields must be present in each perturbation element.  
 
 The perturbation netcdf files specified by the `"value"` field should have the same structure (variable and dimension names and order) as the forcing file that it will scale, specified by `"filename"`. Note that the scaling fields only need to be defined for the forcing times they are required.
 
