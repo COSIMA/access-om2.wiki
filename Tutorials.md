@@ -222,7 +222,9 @@ There are a couple of things that can be done to sanity check a perturbations co
 
 1. Look at the YATM log file `atmosphere/log/matmxx.pe00000.log`. It contains output that indicates how many perturbations are being applied for a particular field and time point. It also prints a checksum for each atmospheric field being passed to the coupler. This checksum is calculated as the sum of all field values. Therefore it's possible to compare the checksums with and without perturbations and verify that they are as expected. 
 2. The ice model (CICE) has a namelist parameter in `cice/input_ice.nml` called `chk_a2i_fields`. If this is set to `.true.` then a file called `ice/fields_a2i_in_ice.nc` will be dumped as the model runs. This contains the coupling fields at every timestep received by the ice model. Try comparing these fields with and without the perturbations.
-3. There are detailed tests in `src/libaccessom2/tests/FORCING_SCALING_AND_OFFSET` and `src/libaccessom2/libforcing/test`. The perturbation configuration in these tests can be modified.  
+3. There are detailed tests in `src/libaccessom2/tests/FORCING_SCALING_AND_OFFSET` and `src/libaccessom2/libforcing/test`. The perturbation configuration in these tests can be modified.
+
+Note that, in the case of JRA55-do forcing, if you plan to perturb the surface air temperature without also perturbing the specific humidity then the relative humidity of the air will be altered in a manner which may have unintended impacts on the latent heat flux (e.g. the relative humidity could go outside its physical range, or the air could be unphysically dried out). This can be avoided by providing the relative humidity as a forcing field rather than the specific humidity as described at https://github.com/COSIMA/make_rhuss.
 
 Finally, please look at the reference issues below, they contain a detailed and useful discussion of this feature.  
 
