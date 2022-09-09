@@ -49,7 +49,7 @@ git checkout master+bgc
 git checkout -b 1deg_jra55_ryf_demo
 ```
 
-4. Model output will be saved on `/scratch` and [will be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so it's important to copy your outputs to `/gdata` (this isn't backed up, but at least your files won't be auto-deleted). To do this automatically,
+4. Model output will be saved on `/scratch` and [will be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so it's important to copy your outputs to `/gdata` (this isn't backed up, but at least your files won't be auto-deleted). To do this automatically (but see warnings below),
 - Change `SYNCDIR` in `sync_data.sh` to a path in `/gdata` you have write access to. To save confusion this should end with your experiment name (`/1deg_jra55_ryf_demo` in our case). **Double check that this directory does not already exist, otherwise you could lose data!**
 - Uncomment the line `# postscript: sync_data.sh` at the end of `config.yaml`
 
@@ -107,7 +107,7 @@ The most recent ocean restarts will be uncollated. If you'd like them to be coll
 ./sync_data.sh -r
 ```
 
-**ANOTHER WARNING** sometimes collation of the MOM output fails, and `sync_data.sh` won't automatically copy uncollated files to `SYNCDIR`. So to avoid auto-deletion on `/scratch`, wait for all jobs to finish, then check for uncollated outputs with `ls archive/output*/ocean/*.nc.0000`. If you find any, collate them with `payu collate -i N` where N is the output directory number. When the collation jobs have finished (check with `uqstat` and `ls archive/output*/ocean/*.nc.0000`), copy the collated outputs to `SYNCDIR` with `./sync_data.sh`.
+**ANOTHER WARNING** `sync_data.sh` won't automatically copy uncollated files to `SYNCDIR`, so may omit the most recent outputs if they haven't finished collating. To avoid auto-deletion from `/scratch`, do `sync_data.sh` after all jobs have finished. Also, sometimes collation of MOM output fails. To detect this, wait for all jobs to finish, then check for uncollated outputs with `ls archive/output*/ocean/*.nc.0000`. If you find any, collate them with `payu collate -i N` where N is the output directory number. When the collation jobs have finished (check with `uqstat` and `ls archive/output*/ocean/*.nc.0000`), copy the collated outputs to `SYNCDIR` with `./sync_data.sh`.
 
 ## Using model output
 
