@@ -9,21 +9,48 @@ This page will help you to get to the point of running some basic test cases usi
 
 ## Quick start
 
-If you are using the [Gadi](http://nci.org.au/our-systems/hpc-systems) supercomputer at [NCI](http://nci.org.au/) then you can use pre-built executables and the standard inputs.
+If you have an account on the [Gadi](http://nci.org.au/our-systems/hpc-systems) supercomputer at [NCI](http://nci.org.au/) you can use pre-built executables and standard configurations to get up and running very quickly. You'll need membership of an NCI compute project (e.g. CLEX compute projects: `w40`, `w42`, `v45` or `w97`) to charge the model SU usage to, and also projects `qv56` and `ik11` to access the input files - apply at https://my.nci.org.au/mancini/project-search if you need to.
 
-The following steps will run the 1 degree JRA55 RYF experiment.
+There are over a dozen supported configurations in these 6 repositories (also included in [access-om2/control](https://github.com/COSIMA/access-om2/tree/master/control)):
 
-First download the experiment configuration:
+* https://github.com/COSIMA/1deg_jra55_ryf.git
+* https://github.com/COSIMA/1deg_jra55_iaf.git
+* https://github.com/COSIMA/025deg_jra55_ryf.git
+* https://github.com/COSIMA/025deg_jra55_iaf.git
+* https://github.com/COSIMA/01deg_jra55_ryf.git
+* https://github.com/COSIMA/01deg_jra55_iaf.git
+
+They come in 3 nominal horizontal resolutions: 1° (`1deg`), 0.25° (`025deg`) and 0.1° (`01deg`), with JRA55-do forcing that repeats 1 May 1990 - 30 April 1991 (`ryf`, repeat-year forcing) or 1 Jan 1958 - 31 Dec 2018 (`iaf`, interannual forcing). Each repository includes a `master` branch for physics-only simulations and a `master+bgc` branch that also includes ocean and sea ice biogeochemistry.
+
+The following steps will run the 1 degree JRA55 RYF configuration `1deg_jra55_ryf`. Analogous steps can be used for any of the others, but **the SU cost, storage and run time of the models increase dramatically at higher resolution** (roughly 0.14 kSU/model year and 100 model years/day at 1°; 7 kSU/yr and 12 yrs/day at 0.25°; 120 kSU/yr and 2 yrs/day at 0.1°; worse with high-frequency output and BGC), so **ensure that you have the computational and storage resources to support your run!**
+
+First decide on a name for your experiment, ideally one that's unique. _We'll use `1deg_jra55_ryf_demo` as an example here, but you should replace this with your own experiment name._
+
+Download the experiment configuration to your home directory (since [this is backed up](http://climate-cms.wikis.unsw.edu.au/Storage))
 ```{bash}
-cd /scratch/${PROJECT}/${USER}/
-mkdir -p access-om2/control
-cd access-om2/control
-git clone https://github.com/COSIMA/1deg_jra55_ryf.git
-cd 1deg_jra55_ryf
+mkdir -p ~/payu
+cd ~/payu
+git clone https://github.com/COSIMA/1deg_jra55_ryf.git 1deg_jra55_ryf_demo
+cd 1deg_jra55_ryf_demo
 ```
+
+_**Optional**: if using a branch other than `master`, check it out now. E.g. for biogeochemistry, do_
+```
+git checkout master+bgc
+```
+
+Check out a branch for your run
+```
+git checkout -b 1deg_jra55_ryf_demo
+```
+
+[Files on `/scratch` will be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so it's important to move your outputs to `/gdata` (this isn't backed up, but at least your files won't be auto-deleted).
 
 Edit the `shortpath` line in the `config.yaml` to reflect your ${PROJECT}. Then load the conda environment containing `payu` and run the model:
 
+Make whatever other configuration changes you'd like, and `git commit` them with an informative message.
+
+Now run the model:
 ```{bash}
 module use /g/data/hh5/public/modules
 module load conda/analysis3
@@ -33,24 +60,6 @@ payu run
 This uses the [payu](https://github.com/payu-org/payu) workflow management tool to prepare the run and submit it as a job to the PBS job queue. See the [Raijin User Guide](https://opus.nci.org.au/display/Help/Raijin+User+Guide) to learn about job management.
 
 You can now skip to the end of this page: [Checking model output](#checking-and-examining-your-results).
-
-### Standard test cases
-
-In addition to the 1 degree JRA55 RYF experiment used above, there are a number of other standard experiments which can be run by following the [Quick start](#quick-start) instructions. To run these replace:
-
-```
-git clone https://github.com/COSIMA/1deg_jra55_ryf.git
-cd 1deg_jra55_ryf
-```
-
-With any of the following repositories (included in [access-om2/control](https://github.com/COSIMA/access-om2/tree/master/control)):
-
-* https://github.com/COSIMA/1deg_jra55_ryf.git
-* https://github.com/COSIMA/1deg_jra55_iaf.git
-* https://github.com/COSIMA/025deg_jra55_ryf.git
-* https://github.com/COSIMA/025deg_jra55_iaf.git
-* https://github.com/COSIMA/01deg_jra55_ryf.git
-* https://github.com/COSIMA/01deg_jra55_iaf.git
 
 ## Downloading ACCESS-OM2 and understanding the repository layout
 
