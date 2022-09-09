@@ -9,7 +9,7 @@ This page will help you to get to the point of running some basic test cases usi
 
 ## Quick start
 
-If you have an account on the [Gadi](http://nci.org.au/our-systems/hpc-systems) supercomputer at [NCI](http://nci.org.au/) you can use pre-built executables and standard configurations to get up and running very quickly. You'll need membership of an NCI compute project (e.g. CLEX compute projects: `w40`, `w42`, `v45` or `w97`) to charge the model SU usage to, and also projects `qv56` and `ik11` to access the input files - apply at https://my.nci.org.au/mancini/project-search if you need to.
+If you have an account on the [Gadi](http://nci.org.au/our-systems/hpc-systems) supercomputer at [NCI](http://nci.org.au/) you can use pre-built executables and standard configurations to get up and running very quickly.
 
 There are over a dozen supported configurations in these 6 repositories (also included in [access-om2/control](https://github.com/COSIMA/access-om2/tree/master/control)):
 
@@ -20,13 +20,18 @@ There are over a dozen supported configurations in these 6 repositories (also in
 * https://github.com/COSIMA/01deg_jra55_ryf.git
 * https://github.com/COSIMA/01deg_jra55_iaf.git
 
-They come in 3 nominal horizontal resolutions: 1° (`1deg`), 0.25° (`025deg`) and 0.1° (`01deg`), with JRA55-do forcing that repeats 1 May 1990 - 30 April 1991 (`ryf`, repeat-year forcing) or 1 Jan 1958 - 31 Dec 2018 (`iaf`, interannual forcing). Each repository includes a `master` branch for physics-only simulations and a `master+bgc` branch that also includes ocean and sea ice biogeochemistry.
+These include
+- 3 nominal horizontal resolutions: 1° (`1deg`), 0.25° (`025deg`) and 0.1° (`01deg`)
+- 2 forcing types: JRA55-do data that repeats 1 May 1990 - 30 April 1991 (`ryf`, repeat-year forcing) or 1 Jan 1958 - 31 Dec 2018 (`iaf`, interannual forcing)
+- a `master` branch (for physics-only simulations) and a `master+bgc` branch (that also includes ocean and sea ice biogeochemistry) in each repository
 
 The following steps will run the 1 degree JRA55 RYF configuration `1deg_jra55_ryf`. Analogous steps can be used for any of the others, but **the SU cost, storage and run time of the models increase dramatically at higher resolution** (roughly 0.14 kSU/model year and 100 model years/day at 1°; 7 kSU/yr and 12 yrs/day at 0.25°; 120 kSU/yr and 2 yrs/day at 0.1°; worse with high-frequency output and BGC), so **ensure that you have the computational and storage resources to support your run!**
 
-First decide on a name for your experiment, ideally one that's unique. _We'll use `1deg_jra55_ryf_demo` as an example here, but you should replace this with your own experiment name._
+1. Get an account on NCI and then get membership of an NCI compute project (e.g. CLEX compute projects: `w40`, `w42`, `v45` or `w97`) to charge the model SU usage to, and also projects `qv56`, `ik11` and `hh5` to access the input files and payu - apply at https://my.nci.org.au/mancini/project-search if you need to.
 
-Download the experiment configuration to your home directory (since [this is backed up](http://climate-cms.wikis.unsw.edu.au/Storage))
+2. Decide on a name for your experiment, ideally one that's unique. _We'll use `1deg_jra55_ryf_demo` as an example here, but you should replace this with your own experiment name._
+
+3. Log in to `gadi.nci.org.au` and download the experiment configuration to your home directory (since [this is backed up](http://climate-cms.wikis.unsw.edu.au/Storage))
 ```{bash}
 mkdir -p ~/payu
 cd ~/payu
@@ -39,38 +44,90 @@ _**Optional**: if using a branch other than `master`, check it out now. E.g. for
 git checkout master+bgc
 ```
 
-Check out a branch for your run
+3. Check out a git branch for your experiment (same as your experiment name)
 ```
 git checkout -b 1deg_jra55_ryf_demo
 ```
 
-[Files on `/scratch` will be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so it's important to move your outputs to `/gdata` (this isn't backed up, but at least your files won't be auto-deleted).
+4. Model output will be saved on `/scratch` and [will be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so it's important to copy your outputs to `/gdata` (this isn't backed up, but at least your files won't be auto-deleted). To do this automatically,
+- Change `SYNCDIR` in `sync_data.sh` to a path in `/gdata` you have write access to. To save confusion this should end with your experiment name (`/1deg_jra55_ryf_demo` in our case). **Double check that this directory does not already exist, otherwise you could lose data!**
+- Uncomment the line `# postscript: sync_data.sh` at the end of `config.yaml`
 
-Edit the `shortpath` line in the `config.yaml` to reflect your ${PROJECT}. Then load the conda environment containing `payu` and run the model:
+5. Uncomment and modify the `project` and `shortpath` lines in `config.yaml` to reflect your compute project (optional if not different from default). 
 
-Make whatever other configuration changes you'd like, and `git commit` them with an informative message.
+6. Make whatever other configuration changes you'd like, e.g.
+- run length (`restart_period` in `accessom2.nml`), timestep (`ice_ocean_timestep` in `accessom2.nml`), walltime limit (`walltime` in `config.yaml`)
+- ocean diagnostic outputs (`cd ocean`, edit `diag_table_source.yaml`, run `./make_diag_table.py`; for more info see https://github.com/COSIMA/make_diag_table)
+- sea ice diagnostic outputs in `ice/cice_in.nml` (`f_*` fields; 'd'=daily mean, 'm'=monthly mean, 'x'=no output)
+- ocean parameters in `ocean/input.nml`
+- sea ice parameters in `ice/*.nml`
 
-Now run the model:
-```{bash}
+7. Edit `metadata.yaml` to describe your experiment. Not strictly needed, but a good idea.
+
+8. git commit your changes with an informative message: `git commit -am "initial setup for experiment to test... bla bla"`
+
+9. load the conda environment containing `payu`
+```
 module use /g/data/hh5/public/modules
 module load conda/analysis3
+```
+
+10. Run the model:
+```{bash}
 payu run
 ```
 
-This uses the [payu](https://github.com/payu-org/payu) workflow management tool to prepare the run and submit it as a job to the PBS job queue. See the [Raijin User Guide](https://opus.nci.org.au/display/Help/Raijin+User+Guide) to learn about job management.
+This uses the [payu](https://github.com/payu-org/payu) workflow management tool to prepare the run and submit it as a job to the PBS job queue. See the [Gadi User Guide](https://opus.nci.org.au/display/Help/Gadi+User+Guide) to learn more about PBS job management.
 
-You can now skip to the end of this page: [Checking model output](#checking-and-examining-your-results).
+Check the status of the job (state 'Q'=waiting in queue, 'R'=running, 'E'=exiting, 'H'=held) with
+```
+uqstat -c
+```
+while it's running, you can get an idea of where it's up to with
+```
+grep cur_exp-datetime work/atmosphere/log/matmxx.pe00000.log
+```
+
+To kill the run early, do `qdel N`, where N is the job number (first column given by `uqstat`). If you kill the job (or it crashes), a `work` directory will be left behind after the job has disappeared from `uqstat` and you'll need to do `payu sweep` before you can run again.
+
+When your run has finished successfully, its output will be in `archive/output000`, and a new job will start to sync this data to `SYNCDIR` with `sync_data.sh`. When complete, this will also generate a `run_summary*.csv` file (best viewed in a spreadsheet program) containing a log of the runs in your experiment.
+
+To do another run, just type `payu run` again. To do (say) 10 runs, do `payu run -n 10` and they'll automatically be submitted one after the other.
+
+The outputs from each run will be in numbered subdirectories in `archive` and also in `SYNCDIR`.
+
+Each run creates a `restart` directory in `archive` which is used as the initial condition for the next run. These restarts can accumulate and consume disk space, but only the most recent one is needed (unless you plan to restart a new experiment from an intermediate state). `tidy_restarts.py` can be used to clean them up - see `./tidy_restarts.py -h` for usage information.
+
+**WARNING** restarts are stored on `/scratch` (so will be deleted after 100 days) and are not automatically copied to `SYNCDIR`. If you plan to continue your run in the future you'll need to store the necessary restarts somewhere safe. To copy restarts to `SYNCDIR`, first wait for all jobs to finish, tidy them with `tidy_restarts.py` (if desired - see above), then do
+```
+./sync_data.sh -r -u
+```
+The most recent ocean restarts will be uncollated. If you'd like them to be collated, wait for the model run to finish, check for uncollated outputs with `ls archive/restart*/ocean/*.nc.0000` and do `payu collate -d archive/restartN/ocean` for any N with uncollated restarts. When the collation job has finished (check with `uqstat` and `ls archive/restart*/ocean/*.nc.0000`) you can then sync the restarts with just 
+```
+./sync_data.sh -r
+```
+
+**ANOTHER WARNING** sometimes collation of the MOM output fails, and `sync_data.sh` won't automatically copy uncollated files to `SYNCDIR`. So to avoid auto-deletion on `/scratch`, wait for all jobs to finish, then check for uncollated outputs with `ls archive/output*/ocean/*.nc.0000`. If you find any, collate them with `payu collate -i N` where N is the output directory number. When the collation jobs have finished (check with `uqstat` and `ls archive/output*/ocean/*.nc.0000`), copy the collated outputs to `SYNCDIR` with `./sync_data.sh`.
+
+## Using model output
+
+The output data will be in NetCDF format (`.nc` files). The quickest way to look at it is ncview, e.g.
+```
+module load ncview
+ncview archive/output123/ocean/whatever.nc &
+```
+
+To do any serious plotting or analysis, you should use the [COSIMA Cookbook](https://cosima-cookbook.readthedocs.io/en/latest/). You'll probably need to [make your own database](https://cosima-recipes.readthedocs.io/en/latest/tutorials/Make_Your_Own_Database.html#gallery-tutorials-make-your-own-database-ipynb) to access our output data copied to `SYNCDIR`.
 
 ## Downloading ACCESS-OM2 and understanding the repository layout
 
-As the previous section showed, on Raijin only the experiment configuration needs to be downloaded to use ACCESS-OM2. This is because, by default, the configurations reference pre-existing executables and inputs. However, if you wish to dig into the details of the model, modify input or code, or set it up on a different machine, then it is necessary to download and familiarise yourself with the entire ACCESS-OM2 repository.
+As the previous section showed, on Gadi only the experiment configuration needs to be downloaded to use ACCESS-OM2. This is because, by default, the configurations reference pre-existing executables and inputs. However, if you wish to dig into the details of the model, modify input or code, or set it up on a different machine, then it is necessary to download and familiarise yourself with the entire ACCESS-OM2 repository.
 
 ### Downloading the ACCESS-OM2 repository
 
 First, to download the entire ACCESS-OM2 repository, including all of the configurations and source code:
 
 ```{bash}
-cd /short/${PROJECT}/${USER}
 git clone --recursive https://github.com/COSIMA/access-om2.git
 ```
 
@@ -160,7 +217,7 @@ If the run is unsuccessful you can find output in `$EXP_DIR/access-om2.err` and 
 
 Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for further information that may need to be integrated into this page.
 
-## Running on gadi
+## Migration from raijin to gadi
 **This is a work in progress. Instructions here are (very) incomplete!**
 
 General gadi transition info is here: https://opus.nci.org.au/display/Help/Preparing+for+Gadi
