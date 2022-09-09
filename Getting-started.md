@@ -107,7 +107,7 @@ The most recent ocean restarts will be uncollated. If you'd like them to be coll
 ./sync_data.sh -r
 ```
 
-**ANOTHER WARNING** `sync_data.sh` won't automatically copy uncollated files to `SYNCDIR`, so may omit the most recent outputs if they haven't finished collating. To avoid auto-deletion from `/scratch`, do `sync_data.sh` after all jobs have finished. Also, sometimes collation of MOM output fails. To detect this, wait for all jobs to finish, then check for uncollated outputs with `ls archive/output*/ocean/*.nc.0000`. If you find any, collate them with `payu collate -i N` where N is the output directory number. When the collation jobs have finished (check with `uqstat` and `ls archive/output*/ocean/*.nc.0000`), copy the collated outputs to `SYNCDIR` with `./sync_data.sh`.
+**ANOTHER WARNING** `sync_data.sh` won't automatically copy uncollated files to `SYNCDIR`, so may omit the most recent outputs if they haven't finished collating. To avoid auto-deletion from `/scratch`, do `./sync_data.sh` after all jobs have finished. Also, sometimes collation of MOM output fails. To detect this, wait for all jobs to finish, then check for uncollated outputs with `ls archive/output*/ocean/*.nc.0000`. If you find any, collate them with `payu collate -i N` where N is the output directory number. When the collation jobs have finished (check with `uqstat` and `ls archive/output*/ocean/*.nc.0000`), copy the collated outputs to `SYNCDIR` with `./sync_data.sh`.
 
 ## Using model output
 
