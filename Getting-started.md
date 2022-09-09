@@ -117,7 +117,7 @@ module load ncview
 ncview archive/output123/ocean/whatever.nc &
 ```
 
-To do any serious plotting or analysis, you should use the [COSIMA Cookbook](https://cosima-cookbook.readthedocs.io/en/latest/). You'll probably need to [make your own database](https://cosima-recipes.readthedocs.io/en/latest/tutorials/Make_Your_Own_Database.html#gallery-tutorials-make-your-own-database-ipynb) to access our output data copied to `SYNCDIR`.
+To do any serious plotting or analysis, you should use the [COSIMA Cookbook](https://cosima-cookbook.readthedocs.io/en/latest/). You'll probably need to [make your own database](https://cosima-recipes.readthedocs.io/en/latest/tutorials/Make_Your_Own_Database.html#gallery-tutorials-make-your-own-database-ipynb) to access your output data copied to `SYNCDIR`.
 
 ## Downloading ACCESS-OM2 and understanding the repository layout
 
