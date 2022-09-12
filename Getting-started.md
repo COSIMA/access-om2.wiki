@@ -90,9 +90,9 @@ grep cur_exp-datetime work/atmosphere/log/matmxx.pe00000.log
 
 To kill the run early, do `qdel N`, where N is the job number (first column given by `uqstat`). If you kill the job (or it crashes), a `work` directory will be left behind after the job has disappeared from `uqstat` and you'll need to do `payu sweep` before you can run again.
 
-When your run has finished successfully, its output will be in `archive/output000`, and a new job will start to sync this data to `SYNCDIR` with `sync_data.sh`. When complete, this will also generate a `run_summary*.csv` file (best viewed in a spreadsheet program) containing a log of the runs in your experiment.
+When your run has finished successfully, payu puts its output in `archive/output000` (ocean output in `archive/output000/ocean`, ice output in `archive/output000/ice/OUTPUT`), and starts a new job to copy these outputs to `SYNCDIR` with `sync_data.sh`. When complete, this will also generate a `run_summary*.csv` file (best viewed in a spreadsheet program) containing a log of the runs in your experiment. payu also records a log of your experiment in the git history, including the identity of the inputs and executables used (see the files in `manifests`).
 
-To do another run, just type `payu run` again. To do (say) 10 runs, do `payu run -n 10` and they'll automatically be submitted one after the other.
+To do another run, just type `payu run` again. Or to do (say) 10 runs, type `payu run -n 10` and they'll automatically be submitted one after the other.
 
 The outputs from each run will be in numbered subdirectories in `archive` and also in `SYNCDIR`.
 
@@ -212,10 +212,6 @@ On NCI, status of submitted runs can be checked with `qstat -u ${USER}`.
 If the run is successful output is stored in `$EXP_DIR/archive`. The [payu documentation](http://payu.readthedocs.io/en/latest/design.html) provides and explanation of where run output is stored.
 
 If the run is unsuccessful you can find output in `$EXP_DIR/access-om2.err` and any output from the run will be in `$EXP_DIR/work`.
-
-## Todo
-
-Please see this issue: https://github.com/COSIMA/access-om2/issues/10 for further information that may need to be integrated into this page.
 
 ## Migration from raijin to gadi
 **This is a work in progress. Instructions here are (very) incomplete!**
