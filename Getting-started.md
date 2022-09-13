@@ -49,8 +49,8 @@ git checkout master+bgc
 git checkout -b 1deg_jra55_ryf_demo
 ```
 
-4. Model output will be saved on `/scratch` and [will be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so it's important to copy your outputs to `/gdata` (this isn't backed up, but at least your files won't be auto-deleted). To do this automatically (but see warnings below),
-- Change `SYNCDIR` in `sync_data.sh` to a path in `/gdata` you have write access to. To save confusion this should end with your experiment name (`/1deg_jra55_ryf_demo` in our case). **Double check that this directory does not already exist, otherwise you could lose data!**
+4. Model output will be saved on `/scratch` and [will be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so it's important to copy your outputs to `/g/data` (this isn't backed up, but at least your files won't be auto-deleted). To do this automatically (but see warnings below),
+- Change `SYNCDIR` in `sync_data.sh` to a path in `/g/data` you have write access to. To save confusion this should end with your experiment name (`/1deg_jra55_ryf_demo` in our case). **Double check that this directory does not already exist, otherwise you could lose data!**
 - Uncomment the line `# postscript: sync_data.sh` at the end of `config.yaml`
 
 5. Uncomment and modify the `project` and `shortpath` lines in `config.yaml` to reflect your compute project (optional if not different from default). 
