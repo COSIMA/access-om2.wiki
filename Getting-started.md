@@ -44,35 +44,35 @@ _**Optional**: if using a branch other than `master`, check it out now. E.g. for
 git checkout master+bgc
 ```
 
-3. Check out a git branch for your experiment (same as your experiment name)
+4. Check out a git branch for your experiment (same as your experiment name)
 ```bash
 git checkout -b 1deg_jra55_ryf_demo
 ```
 
-4. Model output will be saved on `/scratch` and [will be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so it's important to copy your outputs to `/g/data` (this isn't backed up, but at least your files won't be auto-deleted). To do this automatically (but see warnings below),
+5. Model output will be saved on `/scratch` and [will be deleted if unread for 100 days](https://opus.nci.org.au/pages/viewpage.action?pageId=156434436), so it's important to copy your outputs to `/g/data` (this isn't backed up, but at least your files won't be auto-deleted). To do this automatically (but see warnings below),
 - Change `SYNCDIR` in `sync_data.sh` to a path in `/g/data` you have write access to. To save confusion this should end with your experiment name (`/1deg_jra55_ryf_demo` in our case). **Double check that this directory does not already exist, otherwise you could lose data!**
 - Uncomment the line `# postscript: sync_data.sh` at the end of `config.yaml`
 
-5. Uncomment and modify the `project` and `shortpath` lines in `config.yaml` to reflect your compute project (optional if not different from default). 
+6. Uncomment and modify the `project` and `shortpath` lines in `config.yaml` to reflect your compute project (optional if not different from default). 
 
-6. Make whatever other configuration changes you'd like, e.g.
+7. Make whatever other configuration changes you'd like, e.g.
 - run length (`restart_period` in `accessom2.nml`), timestep (`ice_ocean_timestep` in `accessom2.nml`), walltime limit (`walltime` in `config.yaml`)
 - ocean diagnostic outputs (`cd ocean`, edit `diag_table_source.yaml`, run `./make_diag_table.py`; for more info see https://github.com/COSIMA/make_diag_table)
 - sea ice diagnostic outputs in `ice/cice_in.nml` (`f_*` fields; 'd'=daily mean, 'm'=monthly mean, 'x'=no output)
 - ocean parameters in `ocean/input.nml`
 - sea ice parameters in `ice/*.nml`
 
-7. Edit `metadata.yaml` to describe your experiment. Not strictly needed, but a good idea.
+8. Edit `metadata.yaml` to describe your experiment. Not strictly needed, but a good idea.
 
-8. git commit your changes with an informative message: `git commit -am "initial setup for experiment to test... bla bla"`
+9. git commit your changes with an informative message: `git commit -am "initial setup for experiment to test... bla bla"`
 
-9. load the conda environment containing `payu`
+10. load the conda environment containing `payu`
 ```bash
 module use /g/data/hh5/public/modules
 module load conda/analysis3
 ```
 
-10. Run the model:
+11. Run the model:
 ```bash
 payu run
 ```
@@ -212,7 +212,7 @@ cd $ACCESS_OM2_DIR/control
 cp -r 1deg_jra55_ryf 1deg_jra55_ryf_demo
 cd 1deg_jra55_ryf_demo
 ```
-then proceed from step 3 in the [quick start](#quick-start) instructions.
+then proceed from step 4 in the [quick start](#quick-start) instructions.
 
 ## Migration from raijin to gadi
 **This is a work in progress. Instructions here are (very) incomplete!**
