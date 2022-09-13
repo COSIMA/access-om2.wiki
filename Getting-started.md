@@ -32,7 +32,7 @@ The following steps will run the 1 degree JRA55 RYF configuration `1deg_jra55_ry
 2. Decide on a name for your experiment, ideally one that's unique. _We'll use `1deg_jra55_ryf_demo` as an example here, but you should replace this with your own experiment name._
 
 3. Log in to `gadi.nci.org.au` and download the experiment configuration to your home directory (since [this is backed up](http://climate-cms.wikis.unsw.edu.au/Storage))
-```{bash}
+```bash
 mkdir -p ~/payu
 cd ~/payu
 git clone https://github.com/COSIMA/1deg_jra55_ryf.git 1deg_jra55_ryf_demo
@@ -40,12 +40,12 @@ cd 1deg_jra55_ryf_demo
 ```
 
 _**Optional**: if using a branch other than `master`, check it out now. E.g. for biogeochemistry, do_
-```
+```bash
 git checkout master+bgc
 ```
 
 3. Check out a git branch for your experiment (same as your experiment name)
-```
+```bash
 git checkout -b 1deg_jra55_ryf_demo
 ```
 
@@ -67,24 +67,24 @@ git checkout -b 1deg_jra55_ryf_demo
 8. git commit your changes with an informative message: `git commit -am "initial setup for experiment to test... bla bla"`
 
 9. load the conda environment containing `payu`
-```
+```bash
 module use /g/data/hh5/public/modules
 module load conda/analysis3
 ```
 
 10. Run the model:
-```{bash}
+```bash
 payu run
 ```
 
 This uses the [payu](https://github.com/payu-org/payu) workflow management tool to prepare the run and submit it as a job to the PBS job queue. See the [Gadi User Guide](https://opus.nci.org.au/display/Help/Gadi+User+Guide) to learn more about PBS job management.
 
 Check the status of the job (state 'Q'=waiting in queue, 'R'=running, 'E'=exiting, 'H'=held) with
-```
+```bash
 uqstat -c
 ```
 while it's running, you can get an idea of where it's up to with
-```
+```bash
 grep cur_exp-datetime work/atmosphere/log/matmxx.pe00000.log
 ```
 
@@ -98,12 +98,16 @@ The outputs from each run will be in numbered subdirectories in `archive` and al
 
 Each run creates a `restart` directory in `archive` which is used as the initial condition for the next run. These restarts can accumulate and consume disk space, but only the most recent one is needed (unless you plan to restart a new experiment from an intermediate state). `tidy_restarts.py` can be used to clean them up - see `./tidy_restarts.py -h` for usage information.
 
+See the [payu documentation](http://payu.readthedocs.io/en/latest/design.html) for more explanation of where run output is stored.
+
+If the run is unsuccessful you can find output in `access-om2.err` and any output from the run will be in `work`. You will need to do `payu sweep` before you will be able to do another `payu run`.
+
 **WARNING** restarts are stored on `/scratch` (so will be deleted after 100 days) and are not automatically copied to `SYNCDIR`. If you plan to continue your run in the future you'll need to store the necessary restarts somewhere safe. To copy restarts to `SYNCDIR`, first wait for all jobs to finish, tidy them with `tidy_restarts.py` (if desired - see above), then do
-```
+```bash
 ./sync_data.sh -r -u
 ```
 The most recent ocean restarts will be uncollated. If you'd like them to be collated, wait for the model run to finish, check for uncollated outputs with `ls archive/restart*/ocean/*.nc.0000` and do `payu collate -d archive/restartN/ocean` for any N with uncollated restarts. When the collation job has finished (check with `uqstat` and `ls archive/restart*/ocean/*.nc.0000`) you can then sync the restarts with just 
-```
+```bash
 ./sync_data.sh -r
 ```
 
@@ -111,8 +115,8 @@ The most recent ocean restarts will be uncollated. If you'd like them to be coll
 
 ## Using model output
 
-The output data will be in NetCDF format (`.nc` files). The quickest way to look at it is ncview, e.g.
-```
+The output data will be in NetCDF format (`.nc` files). You can inspect the metadata in `.nc` files with `ncdump -h`. The quickest way to look at it visually is `ncview`, e.g.
+```bash
 module load ncview
 ncview archive/output123/ocean/whatever.nc &
 ```
@@ -127,13 +131,13 @@ As the previous section showed, on Gadi only the experiment configuration needs 
 
 First, to download the entire ACCESS-OM2 repository, including all of the configurations and source code:
 
-```{bash}
+```bash
 git clone --recursive https://github.com/COSIMA/access-om2.git
 ```
 
 Then, to simplify future instructions we give this directory a short name with:
 
-```{bash}
+```bash
 cd access-om2
 export ACCESS_OM2_DIR=$(pwd)
 ```
@@ -144,7 +148,7 @@ If you already have an existing download and would like to update to the latest 
 
 The project is arranged into a collection of repositories that are linked together using [git submodules](http://git-scm.com/docs/git-submodule). The access-om2 repository is the parent, with other repositories embedded within it.
 
-```{bash}
+```bash
 cd $ACCESS_OM2_DIR
 tree -L 2 -d
 .
@@ -179,39 +183,36 @@ If this repository layout is particularly dis(agreeable) to you for any reason, 
 ## Building the models
 
 The easiest is simply
-```{bash}
+```bash
 cd $ACCESS_OM2_DIR
 ./install.sh
 ```
-which should will build executables for all models at all resolutions. The executables will be placed in the `$ACCESS_OM2_DIR/bin/` directory.
+which will build physics-only (non-BGC) executables for all model components at all resolutions (this might take ~30 min the first time, but will be faster if done again). The executables will be placed in the `$ACCESS_OM2_DIR/bin/` directory, and the `config.yaml` files in the `control` subdirectories will be modified to use your new executables.
 
-## Running a test case
+The executable names include the git hash of the `src` submodule they were built from. If you have made uncommitted changes in the source submodules the filenames will also include `modified`. Before any runs it is advisable to commit your changes to the source code before running `./install.sh`, so that the run will have a traceable provenance of the executables used.
 
-Each of the model configurations is run by [payu](https://github.com/payu-org/payu) from within its respective directory in `$ACCESS_OM2_DIR/control/`. The `config.yaml` within each of these subdirectories gives the PBS specification for the job, including executable names.
-
-You will need to edit `config.yaml` to set the `project:` and `shortpath:` settings appropriately.  If you have built your own executables or wish to use your own input then it will also be necessary to modify the `exe:` and `input:` settings.
-
-For example, to run the 1 degree JRA-55 RYF experiment:
-```{bash}
-export EXP_DIR=$ACCESS_OM2_DIR/control/1deg_jra55_ryf/
-cd $EXP_DIR
-module use /g/data/hh5/public/modules
-module load conda/analysis3
-payu run
+To build BGC executables, switch to the `master+bgc` branches of all the control directories
+```bash
+for d in $ACCESS_OM2_DIR/control/*; do cd $d; git checkout master+bgc; cd -; done
 ```
-
-or to do N runs:
-```{bash}
-payu run -n N
+edit `install.sh` to have
+```bash
+#export mom_type=ACCESS-OM
+export mom_type=ACCESS-OM-BGC
 ```
+and run `./install.sh` again. This will again update the executables used by the control configurations.
 
-On NCI, status of submitted runs can be checked with `qstat -u ${USER}`.
+### Running a test case
 
-## Checking model output
+Each of the model configurations is run by [payu](https://github.com/payu-org/payu) from within its respective directory in `$ACCESS_OM2_DIR/control/`. The `config.yaml` file within each of these subdirectories gives the PBS specification for the job, including updated executable names.
 
-If the run is successful output is stored in `$EXP_DIR/archive`. The [payu documentation](http://payu.readthedocs.io/en/latest/design.html) provides and explanation of where run output is stored.
-
-If the run is unsuccessful you can find output in `$EXP_DIR/access-om2.err` and any output from the run will be in `$EXP_DIR/work`.
+To run one of these configurations, first recursively copy the control directory to give it a unique name, e.g.
+```bash
+cd $ACCESS_OM2_DIR/control
+cp -r 1deg_jra55_ryf 1deg_jra55_ryf_demo
+cd 1deg_jra55_ryf_demo
+```
+then proceed from step 3 in the [quick start](#quick-start) instructions.
 
 ## Migration from raijin to gadi
 **This is a work in progress. Instructions here are (very) incomplete!**
@@ -244,7 +245,7 @@ https://github.com/COSIMA/025deg_jra55_iaf/commit/d19b5c86e0600f1b8d52cc35cb7dba
 and also replacing `/g/data1/` with `/g/data/` in these files.
 
 To try out a config, do this on gadi:
-```
+```bash
 git clone https://github.com/COSIMA/1deg_jra55_iaf.git my-test-run
 cd my-test-run
 git checkout gadi-transition
@@ -252,7 +253,7 @@ git checkout -b my-test-run
 ```
 then edit `accessom2.nml`, `sync_output_to_gdata.sh`, `config.yaml`
 and run with
-```
+```bash
 module use /g/data/hh5/public/modules
 module load conda/analysis3-unstable
 payu setup
@@ -288,7 +289,7 @@ It's a bit involved:
 Before embarking on the steps below, first check whether the changes between your versions and those on `gadi-transition` are significant enough to warrant recompiling the code. If not, just use the `gadi-transition` branch as above.
 
 2. Download and compile access-om2 on gadi:
-```
+```bash
 git clone --recursive https://github.com/COSIMA/access-om2.git
 cd access-om2
 git checkout gadi-transition
@@ -296,7 +297,7 @@ git checkout gadi-transition
 ```
 
 3. Check out the versions of the code you used on raijin, using the hashes you found in step 1 above (yours will probably differ):
-```
+```bash
 cd src/libaccessom2
 git checkout b6caeab
 git checkout -b "recompiling b6caeab for gadi"
@@ -326,7 +327,7 @@ You'll also need to set PBS flags in `config.yaml` and `sync_output_to_gdata.sh`
 *Don't* update `atmosphere/forcing.json` (there are small differences between the JRA55-do v1.3 in `/g/data/ua8` and v1.3.1 in `/g/data/qv56/replicas/input4MIPs/CMIP6/OMIP/MRI/MRI-JRA55-do-1-3`).
 
 9. Load a version of payu that works on gadi and do `payu setup`
-```
+```bash
 module use /g/data/hh5/public/modules
 module load conda/analysis3-unstable
 payu setup
@@ -337,14 +338,14 @@ payu setup
 
 #### Further notes:
 - payu v1.0.6 and later works on raijin and gadi. For the former the default location for laboratories is `/short/$PROJECT/$USER`  and for gadi it is `/scratch/$PROJECT/$USER`. payu v1.0.6 is available via the `conda/analysis3-unstable environment`. More info: http://climate-cms.wikis.unsw.edu.au/Payuongadi
-```
+```bash
 module use /g/data/hh5/public/modules
 module load conda/analysis3-unstable
 ```
 - you will need to be a member of projects `hh5`, `ik11`, `qv56` and `ua8`. Apply via [mancini](https://my.nci.org.au/mancini).
 - you might find useful information at https://accessdev.nci.org.au/trac/wiki/gadi
 - to build from the `gadi-transition` sources, do
-```
+```bash
 git clone --recursive https://github.com/COSIMA/access-om2.git
 cd access-om2
 git checkout gadi-transition
