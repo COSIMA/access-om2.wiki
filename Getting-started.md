@@ -182,14 +182,14 @@ If this repository layout is particularly dis(agreeable) to you for any reason, 
 
 ## Building the models
 
-The easiest is simply
+The easiest way is simply
 ```bash
 cd $ACCESS_OM2_DIR
 ./install.sh
 ```
-which will build physics-only (non-BGC) executables for all model components at all resolutions (this might take ~30 min the first time, but will be faster if done again). The executables will be placed in the `$ACCESS_OM2_DIR/bin/` directory, and the `config.yaml` files in the standard `control` subdirectories will be modified to use your new executables (but note that `config.yaml` will _not_ be updated for any additional subdirectories you might have added to `control`).
+which will build physics-only (non-BGC) executables for all model components at all resolutions (this might take ~30 min the first time, but will be faster if done again). The executables will be placed in the `$ACCESS_OM2_DIR/bin/` directory, and the `config.yaml` files in the standard `control` subdirectories will be modified to use your new executables (but note that `config.yaml` will _not_ be updated in any additional subdirectories you might have added to `control`).
 
-The executable names include the git hash of the `src` submodule they were built from. If you have made uncommitted changes in the source submodules the filenames will also include `modified`. Before any runs it is advisable to commit your changes to the source code before running `./install.sh`, so that the run will have a traceable provenance of the executables used.
+The executable names include the git hash of the `src` submodule they were built from. If you have made uncommitted changes in the source submodules the filenames will also include `modified`. Before any runs it is advisable to commit your changes to the source code before running `./install.sh`, so that the run will have a traceable provenance of the executables used. Because the model components are in submodules, you need to be in the relevant `src` subdirectory to commit changes. For example, if you've made changes to MOM, you need to `cd $ACCESS_OM2_DIR/src/mom` before you do `git commit -am "an informative message explaining my updates to mom"`.
 
 To build BGC executables, switch to the `master+bgc` branches of all the control directories
 ```bash
@@ -216,12 +216,12 @@ There's one small wrinkle - the `origin` remote in the original directory will b
 cd $ACCESS_OM2_DIR/control/1deg_jra55_ryf
 git remote -v
 ```
-says `origin` points to `https://github.com/COSIMA/1deg_jra55_ryf.git`. However, `origin` in your cloned directory points to the directory that was cloned, e.g.
+says `origin` points to `https://github.com/COSIMA/1deg_jra55_ryf.git`. However, `origin` in your cloned directory points to the directory that was cloned, e.g. see what you get with
 ```bash
 cd $ACCESS_OM2_DIR/control/1deg_jra55_ryf_demo
 git remote -v
 ```
-It saves confusion to make them them match, which you can do with this (or something analogous if you're using a different repository):
+It saves confusion to make them match, e.g. with
 ```bash
 cd $ACCESS_OM2_DIR/control/1deg_jra55_ryf_demo
 git remote set-url origin https://github.com/COSIMA/1deg_jra55_ryf.git
