@@ -206,13 +206,15 @@ and run `./install.sh` again. This will again update the executables used by the
 
 Each of the model configurations is run by [payu](https://github.com/payu-org/payu) from within its respective directory in `$ACCESS_OM2_DIR/control/`. The `config.yaml` file within each of these subdirectories gives the PBS specification for the job, including updated executable names.
 
-To run one of these configurations, first recursively copy the control directory to give it a unique name, e.g.
+To run one of these configurations, first clone the control directory to give it a unique name, e.g.
 ```bash
 cd $ACCESS_OM2_DIR/control
-cp -r 1deg_jra55_ryf 1deg_jra55_ryf_demo
+git clone --no-hardlinks 1deg_jra55_ryf 1deg_jra55_ryf_demo
 cd 1deg_jra55_ryf_demo
 ```
-then proceed from step 4 in the [quick start](#quick-start) instructions.
+View your git remotes with `git remote -v`. You may wish to fix origin if you don't want it to refer to the repository you cloned, e.g. `git remote set-url origin https://github.com/COSIMA/1deg_jra55_ryf.git` if you're using that config.
+
+You can now proceed from step 4 in the [quick start](#quick-start) instructions.
 
 ## Migration from raijin to gadi
 **This is a work in progress. Instructions here are (very) incomplete!**
