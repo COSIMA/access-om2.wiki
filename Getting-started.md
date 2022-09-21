@@ -212,7 +212,11 @@ cd $ACCESS_OM2_DIR/control
 git clone --no-hardlinks 1deg_jra55_ryf 1deg_jra55_ryf_demo
 cd 1deg_jra55_ryf_demo
 ```
-View your git remotes with `git remote -v`. You may wish to fix origin if you don't want it to refer to the repository you cloned, e.g. `git remote set-url origin https://github.com/COSIMA/1deg_jra55_ryf.git` if you're using that config.
+View your git remotes with `git remote -v`. You may wish to fix `origin` if you don't want it to refer to the repository you cloned. You can do this with
+```
+git remote set-url origin https://github.com/COSIMA/1deg_jra55_ryf.git
+```
+if you're using `1deg_jra55_ryf`.
 
 You can now proceed from step 4 in the [quick start](#quick-start) instructions.
 
