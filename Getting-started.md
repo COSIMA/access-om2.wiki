@@ -62,7 +62,7 @@ git checkout -b 1deg_jra55_ryf_demo
 - ocean parameters in `ocean/input.nml`
 - sea ice parameters in `ice/*.nml`
 
-8. Edit `metadata.yaml` to describe your experiment. Not strictly needed, but a good idea.
+8. Edit `metadata.yaml` to describe your experiment. This is important so that you and others will know what you did and why.
 
 9. git commit your changes with an informative message: `git commit -am "initial setup for experiment to test... bla bla"`
 
