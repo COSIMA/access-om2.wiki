@@ -47,8 +47,9 @@ module load conda/analysis3
 10. run `payu setup` to check the correct restart files are being picked up and added to `manifests/restart.yaml`
 11. make whatever other configuration changes you want - e.g. see step 7 [here](https://github.com/COSIMA/access-om2/wiki/Getting-started#quick-start)
 12. update `metadata.yaml` to document how your new experiment differs from `prev_control_dir`
-13. git commit your changes with an informative message: `git commit -am "initial setup for experiment to test... bla bla"`
-14. sweep with `payu sweep` and then run your experiment with `payu run`
+13. git commit your changes with an informative message: `git commit -am "rerun from date XXXX to ... bla bla"`
+14. sweep with `payu sweep` 
+15. run your experiment with `payu run`
 
 ### More complicated cases
 
