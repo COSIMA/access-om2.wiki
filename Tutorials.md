@@ -39,15 +39,15 @@ It's pretty straightforward if you want to continue from some restart in another
 6. change `SYNCDIR` in `sync_data.sh` (or `GDATADIR` in `sync_output_to_gdata.sh` in older configurations) to a currently non-existent path (for clarity it should match your branch name from the previous step) **CHANGING SYNCDIR/GDATADIR IS CRUCIAL TO PREVENT POSSIBLE DATA LOSS!**
 7. make an `archive`: do `payu setup && payu sweep` which will create an archive directory named the same as the control directory in the archive path (archive path is printed to the terminal during `setup`)
 8. copy (or link) the required restart and output directories from the previous experiment (say, `restart123` and `output123`) into the newly created archive directory (you will need the output directory due to this bug https://github.com/payu-org/payu/issues/193)
-9. run `payu setup` to check the correct restart files are being picked up and added to `manifests/restart.yaml`
-10. make whatever other configuration changes you want
-11. update `metadata.yaml` to document how your new experiment differs from `prev_control_dir`
-12. git commit your changes with an informative message: `git commit -am "initial setup for experiment to test... bla bla"`
-13. load the conda environment containing `payu`
+9. load the conda environment containing `payu`
 ```bash
 module use /g/data/hh5/public/modules
 module load conda/analysis3
 ```
+10. run `payu setup` to check the correct restart files are being picked up and added to `manifests/restart.yaml`
+11. make whatever other configuration changes you want - e.g. see step 7 [here](https://github.com/COSIMA/access-om2/wiki/Getting-started#quick-start)
+12. update `metadata.yaml` to document how your new experiment differs from `prev_control_dir`
+13. git commit your changes with an informative message: `git commit -am "initial setup for experiment to test... bla bla"`
 14. sweep with `payu sweep` and then run your experiment with `payu run`
 
 ### More complicated cases
