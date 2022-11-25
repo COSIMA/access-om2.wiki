@@ -41,8 +41,14 @@ It's pretty straightforward if you want to continue from some restart in another
 8. copy (or link) the required restart and output directories from the previous experiment (say, `restart123` and `output123`) into the newly created archive directory (you will need the output directory due to this bug https://github.com/payu-org/payu/issues/193)
 9. run `payu setup` to check the correct restart files are being picked up and added to `manifests/restart.yaml`
 10. make whatever other configuration changes you want
-11. update `metadata.yaml` if you want to document how your new experiment differs from `prev_control_dir`
-12. sweep and run your experiment with `payu sweep && payu run`
+11. update `metadata.yaml` to document how your new experiment differs from `prev_control_dir`
+12. git commit your changes with an informative message: `git commit -am "initial setup for experiment to test... bla bla"`
+13. load the conda environment containing `payu`
+```bash
+module use /g/data/hh5/public/modules
+module load conda/analysis3
+```
+14. sweep with `payu sweep` and then run your experiment with `payu run`
 
 ### More complicated cases
 
