@@ -113,3 +113,72 @@ The parsed output `out` is then filtered with `grep` to just list the lines with
 ```
    grep -e "^mom5" -e "= *register_diag_field" out > MOM_diags.txt
 ```
+
+## Outputting grid files with no processor land masking WARNING! UNFINISHED!
+
+MOM5 and CICE5 normally run with processor land masking (no processors allocated to tiles that are all-land), so grid data from production runs has regions which are NaN, which then causes problems with plotting and analysis.
+
+We therefore have separate grid files specially created by a 1-timestep run with no processor land masking:
+```
+/g/data/ik11/grids/ocean_grid_01.nc
+/g/data/ik11/grids/ocean_grid_025.nc
+/g/data/ik11/grids/ocean_grid_10.nc
+```
+
+Here's how to do it (using 1 deg as an example)
+
+1.
+```
+git clone https://github.com/COSIMA/1deg_jra55_ryf.git 1deg_jra55_ryf_grid
+cd 1deg_jra55_ryf_grid
+mkdir mom_1deg
+```
+
+2. open `config.yaml` to identify the [ocean input directory](https://github.com/COSIMA/1deg_jra55_ryf/blob/e9796f2c1617cbc47ba0e1ab25c30fc084779aff/config.yaml#L32), make a local symbolic copy of it, and remove `ocean_mask_table` so processor masking won't be used, e.g.
+```
+cp -rs /g/data/ik11/inputs/access-om2/input_20201102/mom_1deg .
+rm mom_1deg/ocean_mask_table
+```
+3. replace the ocean input directory in `config.yaml` with the full path of copy you just created.
+4. set `restart_period = 0, 0, 86400` in accessom2.nml`
+5. `cd ocean`, and edit `diag_table_source.yaml`:
+
+  - in the `defaults` section of `'static 2d grid data'`
+     - add `packing: 1` (for double precision)
+     - set `file_name_dimension` to the file name you want (e.g. `ocean_grid_10`)
+     - comment out everything but `file_name` in the `file_name_dimension` subsection
+  - include all the fields you want in the `fields section` of `'static 2d grid data'`, e.g.
+```
+         fields:
+            area_t:
+            area_u:
+            drag_coeff:
+            dxt:
+            dxu:
+            dyt:
+            dyu:
+            geolat_c:
+            geolat_t:
+            geolon_c:
+            geolon_t:
+            ht:
+            hu:
+            kmt:
+            kmu:
+```
+  - delete everything after this in `diag_table_source.yaml`
+6. do `./make_diag_table.py` and check that `diag_table` looks ok
+
+Try running it (`payu run`). It will fail with something like this in `access-om2.err`:
+```
+FATAL from PE     0: MPP_DEFINE_DOMAINS2D: incorrect number of PEs assigned for this layout and maskmap. Use      240 PEs for this domain decomposition for mom_domain
+```
+so use this to edit `config.yaml` to set the ocean `ncpus` to the number of PEs suggested.
+
+Run again
+```
+payu sweep
+payu run
+```
+
+Hopefully it will work this time! The grid data will be in `archive/output000/ocean/ocean_grid_10.nc`.
