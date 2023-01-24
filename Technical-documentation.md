@@ -114,7 +114,7 @@ The parsed output `out` is then filtered with `grep` to just list the lines with
    grep -e "^mom5" -e "= *register_diag_field" out > MOM_diags.txt
 ```
 
-## Outputting grid files with no processor land masking WARNING! UNFINISHED!
+## Outputting grid files with no processor land masking
 
 MOM5 and CICE5 normally run with processor land masking (no processors allocated to tiles that are all-land), so grid data from production runs has regions which are NaN, which then causes problems with plotting and analysis.
 
