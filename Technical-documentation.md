@@ -127,7 +127,7 @@ We therefore have separate grid files specially created by a 1-timestep run with
 
 Here's how to do it (using 1 deg as an example)
 
-1.
+1. clone the model repo
 ```
 git clone https://github.com/COSIMA/1deg_jra55_ryf.git 1deg_jra55_ryf_grid
 cd 1deg_jra55_ryf_grid
@@ -136,7 +136,7 @@ mkdir mom_1deg
 
 2. open `config.yaml` to identify the [ocean input directory](https://github.com/COSIMA/1deg_jra55_ryf/blob/e9796f2c1617cbc47ba0e1ab25c30fc084779aff/config.yaml#L32), make a local symbolic copy of it, and remove `ocean_mask_table` so processor masking won't be used, e.g.
 ```
-cp -rs /g/data/ik11/inputs/access-om2/input_20201102/mom_1deg .
+cp -s /g/data/ik11/inputs/access-om2/input_20201102/mom_1deg mom_1deg
 rm mom_1deg/ocean_mask_table
 ```
 3. replace the ocean input directory in `config.yaml` with the full path of copy you just created.
