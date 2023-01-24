@@ -146,8 +146,8 @@ rm mom_1deg/ocean_mask_table
   - in the `defaults` section of `'static 2d grid data'`
      - add `packing: 1` (for double precision)
      - set `file_name_dimension` to the file name you want (e.g. `ocean_grid_10`)
-     - comment out everything but `file_name` in the `file_name_dimension` subsection
-  - include all the fields you want in the `fields section` of `'static 2d grid data'`, e.g.
+     - comment out everything but `file_name_dimension` in the `file_name` subsection
+  - include all the fields you want in the `fields` section of `'static 2d grid data'`, e.g.
 ```
          fields:
             area_t:
@@ -181,4 +181,4 @@ payu sweep
 payu run
 ```
 
-Hopefully it will work this time! The grid data will be in `archive/output000/ocean/ocean_grid_10.nc`.
+Hopefully it will work this time! The grid data will be in `archive/output000/ocean/ocean_grid_10.nc` (or whatever filename you used).
