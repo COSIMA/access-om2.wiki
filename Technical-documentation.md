@@ -135,12 +135,11 @@ cd 1deg_jra55_ryf_grid
 
 2. open `config.yaml` to identify the [ocean input directory](https://github.com/COSIMA/1deg_jra55_ryf/blob/e9796f2c1617cbc47ba0e1ab25c30fc084779aff/config.yaml#L32), make a local symbolic copy of it, and remove `ocean_mask_table` so processor masking won't be used, e.g.
 ```
-mkdir mom_1deg
-cp -s /g/data/ik11/inputs/access-om2/input_20201102/mom_1deg mom_1deg
-rm mom_1deg/ocean_mask_table
+cp -sr /g/data/ik11/inputs/access-om2/input_20201102/mom_1deg mom_input
+rm mom_input/ocean_mask_table
 ```
-3. replace the ocean input directory in `config.yaml` with the full path of the copy you just created.
-4. set `restart_period = 0, 0, 86400` in `accessom2.nml`
+3. replace the ocean input directory in `config.yaml` with the full path of the `mom_input` directory you just created.
+4. set `restart_period = 0, 0, 86400` in `accessom2.nml` to run for 1 model day.
 5. `cd ocean`, and edit `diag_table_source.yaml`:
 
   - in the `defaults` section of `'static 2d grid data'`
@@ -167,7 +166,7 @@ rm mom_1deg/ocean_mask_table
             kmu:
 ```
   - delete everything after this in `diag_table_source.yaml`
-6. do `./make_diag_table.py` and check that `diag_table` looks ok
+6. do `./make_diag_table.py` to regenerate `diag_table`, and check that `diag_table` looks ok
 
 Try running it (`payu run`). It will fail with something like this in `access-om2.err`:
 ```
