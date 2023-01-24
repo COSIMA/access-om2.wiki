@@ -181,3 +181,5 @@ payu run
 ```
 
 Hopefully it will work this time! The grid data will be in `archive/output000/ocean/ocean_grid_10.nc` (or whatever filename you used).
+
+[This commit](https://github.com/COSIMA/1deg_jra55_ryf/commit/ff52b251a5fc973e8b644e5a02b2301ec60dbdcc) shows the changes that were made to generate the 1deg grid output.
