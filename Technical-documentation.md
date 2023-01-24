@@ -140,7 +140,7 @@ cp -s /g/data/ik11/inputs/access-om2/input_20201102/mom_1deg mom_1deg
 rm mom_1deg/ocean_mask_table
 ```
 3. replace the ocean input directory in `config.yaml` with the full path of copy you just created.
-4. set `restart_period = 0, 0, 86400` in accessom2.nml`
+4. set `restart_period = 0, 0, 86400` in `accessom2.nml`
 5. `cd ocean`, and edit `diag_table_source.yaml`:
 
   - in the `defaults` section of `'static 2d grid data'`
