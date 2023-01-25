@@ -151,7 +151,6 @@ rm mom_input/ocean_mask_table
          fields:
             area_t:
             area_u:
-            drag_coeff:
             dxt:
             dxu:
             dyt:
@@ -160,10 +159,6 @@ rm mom_input/ocean_mask_table
             geolat_t:
             geolon_c:
             geolon_t:
-            ht:
-            hu:
-            kmt:
-            kmu:
 ```
   - delete everything after this in `diag_table_source.yaml`
 6. do `./make_diag_table.py` to regenerate `diag_table`, and check that `diag_table` looks ok
