@@ -25,7 +25,12 @@ More details [here](https://github.com/COSIMA/access-om2/wiki/Contributing-to-mo
 
 ## Starting a new experiment using restarts from a previous experiment
 
-The first step is to work out which restart you want to begin from. [run_summary.py](https://github.com/aekiss/run_summary) can help - it will show you which run number corresponds to which date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`.
+The first step is to find the correct copy of the configuration files used for the previous experiment. There are a few options here:
+- If you are starting from a run that was archived using the `sync_data.sh` script, then there will be a copy of the configuration files within the `git-runlog` folder within the archive directory.
+- If you are starting from a standard COSIMA control run, more information can be found here: https://forum.access-hive.org.au/t/access-om2-control-runs/258/18
+- Otherwise, you can always ask the person who performed the previous experiment.
+
+The second step is to work out which restart you want to begin from. [run_summary.py](https://github.com/aekiss/run_summary) can help - it will show you which run number corresponds to which date - e.g. see `/g/data/hh5/tmp/cosima/access-om2-run-summaries`.
 
 ### Simple case: no date change
 
