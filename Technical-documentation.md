@@ -138,7 +138,7 @@ cd 1deg_jra55_ryf_grid
 cp -sr /g/data/ik11/inputs/access-om2/input_20201102/mom_1deg mom_input
 rm mom_input/ocean_mask_table
 ```
-3. replace the ocean input directory in `config.yaml` with the full path of the `mom_input` directory you just created.
+3. replace the ocean input directory in `config.yaml` with the full path of the `mom_input` directory you just created. Also use the ocean executable `/g/data/ik11/inputs/access-om2/bin/fms_ACCESS-OM_3256c3e_libaccessom2_d750b4b.x` which incorporates [these changes](https://github.com/mom-ocean/MOM5/commit/3256c3e970c51848e48b82efb14ef93a26cd34aa) to remove the land masking from dxt, dyt, dxu, dyu.
 4. set `restart_period = 0, 0, 86400` in `accessom2.nml` to run for 1 model day.
 5. `cd ocean`, and edit `diag_table_source.yaml`:
 
