@@ -289,7 +289,7 @@ This command produces the `JRA55_MOM1_conserve.nc` and `JRA55_MOM1_patch.nc` rem
 ```
 model: access-om2
 input:
-     - /short/e14/rmh561/access-om2/input/custom_topog_test/common_1deg_jra55
+     - /scratch/e14/rmh561/access-om2/input/custom_topog_test/common_1deg_jra55
      - /g/data/ik11/inputs/access-om2/input_236a3011/common_1deg_jra55
 ```
 
