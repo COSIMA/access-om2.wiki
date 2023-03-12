@@ -252,15 +252,15 @@ This tutorial describes the process to follow when changing the bathymetry and l
 
 ### 1. Make your changes to the MOM `topog.nc` file
 
-All changes to the bathymetry are made by creating a custom version of the `topog.nc` located in the MOM folder of the input (e.g. `/short/public/access-om2/input_236a3011/mom_1deg` for the 1-degree model). Any locations with a depth greater than 0 will be considered sea points subsequently for mask creation, while anything that has depth 0 (or negative depth) will be considered land. Place the new topography file in your own input folder (e.g. `/short/e14/rmh561/access-om2/input/custom_topog_test/mom_1deg/`). This new input folder needs to be refered to in your `config.yaml` in the mom submodule section *above* the default input folder (a similar line is needed to include the other custom input files below):
+All changes to the bathymetry are made by creating a custom version of the `topog.nc` located in the MOM folder of the input (e.g. `/g/data/ik11/inputs/access-om2/input_236a3011/mom_1deg` for the 1-degree model). Any locations with a depth greater than 0 will be considered sea points subsequently for mask creation, while anything that has depth 0 (or negative depth) will be considered land. Place the new topography file in your own input folder (e.g. `/scratch/e14/rmh561/access-om2/input/custom_topog_test/mom_1deg/`). This new input folder needs to be refered to in your `config.yaml` in the mom submodule section *above* the default input folder (a similar line is needed to include the other custom input files below):
 
 ```
     - name: ocean
       model: mom
-      exe: /short/e14/rmh561/access-om2/bin/fms_ACCESS-OM_1c1f23e_libaccessom2_b6caeab.x
+      exe: /g/data/ik11/inputs/access-om2/bin/fms_ACCESS-OM_1c1f23e_libaccessom2_b6caeab.x
       input:
-         - /short/e14/rmh561/access-om2/input/custom_topog_test/mom_1deg
-         - /short/public/access-om2/input_236a3011/mom_1deg
+         - /scratch/e14/rmh561/access-om2/input/custom_topog_test/mom_1deg
+         - /g/data/ik11/inputs/access-om2/input_236a3011/mom_1deg
 ```
 
 ### 2. Changing the associated land–sea masks
@@ -280,7 +280,7 @@ The OASIS coupler is in charge of feeding CICE with the correct atmospheric forc
 
 To remake the mapping files using the new land-sea masks use the script `make_remap_weights.py` in the `access-om2/tools/` directory. This script needs the `ocean_mask.nc` and `ocean_hgrid.nc` input files from mom, as well as the JRA55 data directories and the `yatm_1deg` directory (not sure why for this last one?). I used the following command from a qsub script (executed from my `custom_topog_test` input directory) to get this working (I'm not on `x77` so couldn't use Nic's directories):
 
-`../../tools/make_remap_weights.py ./ /g/data/ua8/JRA55-do/RYF/v1-3/ ../yatm_1deg/ --atm JRA55 --ocean MOM1 --npes 16`
+`../../tools/make_remap_weights.py ./ /g/data/ik11/inputs/JRA-55/RYF/v1-4/ ../yatm_1deg/ --atm JRA55 --ocean MOM1 --npes 16`
 
 (the `ocean_mask.nc` and `ocean_hgrid.nc` files must be in the `./mom_1deg` folder). Note that the 1/4-degree and 1/10-degree models likely require more resources and a longer processing time (see the `tools/make_remap_weights.sh` qsub script).
 
@@ -290,7 +290,7 @@ This command produces the `JRA55_MOM1_conserve.nc` and `JRA55_MOM1_patch.nc` rem
 model: access-om2
 input:
      - /short/e14/rmh561/access-om2/input/custom_topog_test/common_1deg_jra55
-     - /short/public/access-om2/input_236a3011/common_1deg_jra55
+     - /g/data/ik11/inputs/access-om2/input_236a3011/common_1deg_jra55
 ```
 
 Finally, the `ATMOSPHERE --->>> ICE` section of `namcouple` needs to be changed to refer to these new remap weights files. Replace all appearances of `rmp_jra55_cice_conserve.nc` with `JRA55_MOM1_conserve.nc` and `rmp_jra55_cice_smooth.nc` with `JRA55_MOM1_patch.nc`.
