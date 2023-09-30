@@ -9,6 +9,8 @@ Within the ACCESS-OM2 drivers the libaccessom2 libarary is used to acheive commo
 
 [[https://github.com/OceansAus/access-om2/blob/master/doc/static/ACCESSOM2_System_Architecture.png|alt="ACCESS-OM2 System Architecture"]]
 
+[[https://user-images.githubusercontent.com/31054815/81232150-b3101c80-9037-11ea-827f-abee1bfa4175.png]]
+
 ## Coupling strategy
 
 There are 10 atmospheric forcing fields (including river runoff) which are read from files and passed by YATM to CICE. See [forcing.json](https://github.com/OceansAus/1deg_jra55_iaf/blob/master/atmosphere/forcing.json) as an example specification of these fields. The frequency of the exchange depends on the time resolution of the forcings. For example, in the case of the JRA55 forcing it is every 3 hours, and for CORE2 it is 6 hours. There are 15 fields passed from CICE to MOM and 7 fields passed from MOM back to CICE. The lists of these fields can be found in [input.nml](https://github.com/OceansAus/1deg_jra55_iaf/blob/master/ocean/input.nml) and the [namcouple](https://github.com/OceansAus/1deg_jra55_iaf/blob/master/namcouple). The ice-ocean coupling field exchange happens on each ocean baroclinic timestep, which is the same as the ice thermodynamic timestep.
