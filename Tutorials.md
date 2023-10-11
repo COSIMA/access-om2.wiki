@@ -24,6 +24,7 @@ For that matter you could also put the experiment name as the first line of `$AC
 More details [here](https://github.com/COSIMA/access-om2/wiki/Contributing-to-model-configurations). 
 
 ## Starting a new experiment using restarts from a previous experiment
+**WARNING:** If re-running an identical experiment you _should_ get identical results; however [runs are occasionally not reproducible](https://forum.access-hive.org.au/t/how-do-i-start-a-new-perturbation-experiment/262/5) so you should **always do a test run to check for reproducibility** (identical md5 hashes in `manifests/restart.yaml` for everything but `ocean_barotropic.res.nc.*`).
 
 The first step is to find the correct copy of the configuration files used for the previous experiment. There are a few options here:
 - If you are starting from a run that was archived using the `sync_data.sh` script, then there will be a copy of the configuration files from the final state of the run within the `git-runlog` folder within the archive directory. This is also a git repository, so you can see the run history by changing to the `git-runlog` directory and doing `gitk --all &`.
