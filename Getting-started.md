@@ -182,6 +182,8 @@ If this repository layout is particularly dis(agreeable) to you for any reason, 
 
 ## Building the models
 
+[Note: at some point in the future this approach will be superseded by a [Spack-based build method](https://forum.access-hive.org.au/t/how-to-build-access-om2-on-gadi/1545).]
+
 The easiest way is simply
 ```bash
 cd $ACCESS_OM2_DIR
