@@ -20,7 +20,7 @@
 * [[Perturbing the forcing fields|Tutorials#Scaling-the-forcing-fields]]
 * [[Changing the bathymetry, land-sea mask and OASIS remapping weights|Tutorials#Changing-the-bathymetry,-land-sea-mask-and-OASIS-remapping-weights]]
 
-**[[System Desciption|System-description]]**
+**[[System Description|System-description]]**
 
 * [[Overview|System-description#overview]]
 * [[Coupling strategy|System-description#coupling-strategy]]
