@@ -230,7 +230,7 @@ All of the above five fields must be present in each perturbation element.
 
 The perturbation netcdf files specified by the `"value"` field should have the same structure (variable and dimension names and order) as the forcing file that it will scale, specified by `"filename"`. Note that the scaling fields only need to be defined for the forcing times they are required.
 
-The scaling values are arbitrary. See [this notebook](https://github.com/aekiss/notebooks/blob/master/make-jra55-scaling.ipynb) for examples of how to create them.
+The scaling values are arbitrary. See [this tutorial](https://github.com/rmholmes/cosima-scripts/blob/master/ACCESS-OM2_forcing_perturbation_tutorial.ipynb) and [this notebook](https://github.com/aekiss/notebooks/blob/master/make-jra55-scaling.ipynb) for examples of how to create them.
 
 There are a couple of things that can be done to sanity check a perturbations configuration. They are:
 
