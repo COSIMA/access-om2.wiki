@@ -161,26 +161,28 @@ The configuration should now be ready to run.
 
 ## Scaling the forcing fields
 
-YATM supports the scaling and offsetting of forcing (e.g. JRA55-do) fields. This can be useful for perturbation experiments or to eliminate occasional timestep-limiting storms. This is controlled by through the `forcing.json` YATM configuration file. A forcing field `f` is perturbed according to:
+YATM supports the scaling and offsetting of forcing (e.g. JRA55-do) fields at runtime in ACCESS-OM2. This can be useful for perturbation experiments or to eliminate occasional timestep-limiting storms. This is controlled by through the `atmosphere/forcing.json` YATM configuration file. See [these slides](https://forum.access-hive.org.au/uploads/short-url/pucjSjVlzIZjSor4dDJQN5OuOQ7.pdf) from [this presentation](https://forum.access-hive.org.au/t/cosima-working-group-announce/238/160) for more information.
 
+Each forcing field `f` can be independently perturbed according to:
 ```
-f = scaling(x,y,t)*f + offset(x,y,t)
+f_applied = (product of scalings)*f_JRA55 + (sum of offsets) + (sum of separable)
 ```
+(see [this code](https://github.com/COSIMA/libaccessom2/blob/master/libforcing/src/forcing_field.F90#L122-L237) for the actual implementation).
+The scaling and offset fields can be multiple, and any combination of:
 
-The scaling and offset fields can be multiple and any combination of:
+1. **constant** in both space and time, or
+2. arbitrary **temporal** variation (spatially constant), or
+3. an arbitrary **spatial** variation (temporally constant), or
+4. an arbitrary **spatiotemporal** variation
 
-1. An arbitrary spatiotemporal variation, or
-2. a sum of (arbitrary spatial patterns multiplied by arbitrary temporal variations), e.g. an EOF reconstruction, or
-3. an arbitrary spatial variation (temporally constant), or
-4. arbitrary temporal variation (spatially constant), or
-5. constant in both space and time
+**Separable** offsets are also supported. These are arbitrary spatial patterns multiplied by arbitrary temporal variations, i.e. `separable(x,y,t) = temporal(t)*spatial(x,y)`, (e.g. an component of an EOF reconstruction).
 
 Furthermore the temporal variation can be either:
 
-- referenced to the experiment calendar, allowing progressive changes spanning multiple RYF years (e.g. a ramp over several RYF years), or
-- referenced to the forcing calendar, and therefore repeating in each RYF year (e.g. to damp out a storm)
+- referenced to the **experiment calendar**, allowing progressive changes spanning multiple RYF years (e.g. a ramp over several RYF years), or
+- referenced to the **forcing calendar**, and therefore repeating in each RYF year (e.g. to damp out a storm)
 
-An example of the `forcing.json` syntax is as follows:
+An example of the `forcing.json` syntax for perturbations is as follows:
 
 ```
 {
@@ -196,24 +198,26 @@ An example of the `forcing.json` syntax is as follows:
           "dimension": "spatiotemporal",
           "value": "../test_data/scaling.RYF.rsds.1990_1991.nc",
           "calendar": "forcing",
-          "comment": ""
+          "comment": "Scale SW over particular places and times"
         },
         {
           "type": "offset",
           "dimension": "constant",
           "value": 5,
           "calendar": "forcing",
-          "comment": ""
+          "comment": "Add 5 Wm^2 to SW everywhere at all times"
         },
         {
           "type": "separable",
           "dimension": ["temporal", "spatial"],
           "value": ["../test_data/temporal.RYF.rsds.1990_1991.nc", "../test_data/spatial.RYF.rsds.1990_1991.nc"]
           "calendar": "forcing"
-          "comment": ""
+          "comment": "Add to SW over particular places and times"
         },
+... and any other perturbations to this field
       ]
     }
+... and the other input field dictionaries (which may also contain independent perturbations)
  ]
 }
 ```
@@ -221,16 +225,23 @@ An example of the `forcing.json` syntax is as follows:
 The `perturbations` list of elements each of which describes how to perform a scaling or offset. Within each element there are 5 configuration fields as follows:
 
 - `"type"`: This can be either `"scaling"`, `"offset"` or `"separable"`. 
-- `"dimension"`: This can be either `"spatial"`, `"temporal"`, `"spatiotemporal"`, `"constant"`, or `["temporal", "spatial"]`. The last option is only valid when the `"type"` is `"separable"`.
-- `"value"`: Can be a string, an integer/float or list depending on the value for `"dimension"`. For `"spatial"` this needs to be the path to a netcdf with a 2 dimensional variable. For dimension `"temporal"` the perturbation variable should be 1 dimensional. For dimension `"spatiotemporal"` the perturbation variable should be 3 dimensional. For dimension `"constant"` this should be a single float or integer. For dimension `["temporal", "spatial"]` this needs to be a 2-element list with first element being a filename that has a temporal dimension only and second element a filename with a spatial dimension only. 
+- `"dimension"`:
+  - if `"type"` is `"scaling"` or `"offset"`: either `"constant"`, `"temporal"`, `"spatial"`, or `"spatiotemporal"` 
+  - `["temporal", "spatial"]` if `"type"` is `"separable"`.
+- `"value"`: : this depends on "dimension":
+  - An integer or real number if `"dimension"` is `"constant"`
+  - Path to NetCDF file containing a 1-d variable depending only on time if `"dimension"` is `"temporal"`
+  - Path to NetCDF file containing a 2-d variable depending only on x and y if `"dimension"` is `"spatial"`
+  - Path to NetCDF file containing a 3-d variable depending on x, y and time if `"dimension"` is `"spatiotemporal"`
+  - A 2-element array `[ "path/to/temporal/NetCDF/file", "path/to/spatial/NetCDF/file" ]` if `"dimension"` is `"separable"`
 - `"calendar"`: This can be either `"forcing"` or `"experiment"`.
-- `"comment"`: This must be present, even if it is empty.
+- `"comment"`: This must be present, so use it to explain what the perturbation does.
 
 All of the above five fields must be present in each perturbation element.  
 
-The perturbation netcdf files specified by the `"value"` field should have the same structure (variable and dimension names and order) as the forcing file that it will scale, specified by `"filename"`. Note that the scaling fields only need to be defined for the forcing times they are required.
+The perturbation netcdf files specified by the `"value"` field should have the same structure (variable and dimension names and order) as the `"fieldname"` variable in the NetCDF forcing file `"filename"` that it will perturb. Note that the perturbation fields fields only need to be defined for the forcing times they are required.
 
-The scaling values are arbitrary. See [this tutorial](https://github.com/rmholmes/cosima-scripts/blob/master/ACCESS-OM2_forcing_perturbation_tutorial.ipynb) and [this notebook](https://github.com/aekiss/notebooks/blob/master/make-jra55-scaling.ipynb) for examples of how to create them.
+The perturbation values in the NetCDF files are arbitrary. See [this tutorial](https://github.com/rmholmes/cosima-scripts/blob/master/ACCESS-OM2_forcing_perturbation_tutorial.ipynb) and [this notebook](https://github.com/aekiss/notebooks/blob/master/make-jra55-scaling.ipynb) for examples of how to create them.
 
 There are a couple of things that can be done to sanity check a perturbations configuration. They are:
 
