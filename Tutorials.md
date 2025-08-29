@@ -161,7 +161,7 @@ The configuration should now be ready to run.
 
 ## Scaling the forcing fields
 
-YATM supports the scaling and offsetting of forcing (e.g. JRA55-do) fields at runtime in ACCESS-OM2. This can be useful for perturbation experiments or to eliminate occasional timestep-limiting storms. This is controlled by through the `atmosphere/forcing.json` YATM configuration file. See [these slides](https://forum.access-hive.org.au/uploads/short-url/pucjSjVlzIZjSor4dDJQN5OuOQ7.pdf) from [this presentation](https://forum.access-hive.org.au/t/cosima-working-group-announce/238/160) for more information.
+YATM supports the scaling and offsetting of forcing (e.g. JRA55-do) fields at runtime in ACCESS-OM2. This can be useful for perturbation experiments or to eliminate occasional timestep-limiting storms. This is controlled by through the `atmosphere/forcing.json` YATM configuration file. See [these slides](https://forum.access-hive.org.au/uploads/short-url/pucjSjVlzIZjSor4dDJQN5OuOQ7.pdf) from [this presentation](https://forum.access-hive.org.au/t/session-7-perturbation-experiments-in-access-om2-multiple-sensitivity-tests-using-experiment-generator-runner/5148) for more information.
 
 Each forcing field `f` can be independently perturbed according to:
 ```
